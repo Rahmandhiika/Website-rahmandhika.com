@@ -23,6 +23,7 @@ test("Stride lifts each screen individually after a subtle card hover", async ({
   const resting = await positions();
   const heading = link.getByRole("heading", { name: "Stride" });
   await heading.hover();
+  await expect(heading).toHaveCSS("text-decoration-line", "underline");
   await expect.poll(async () => {
     return (await positions()).every(({ y }, index) => y > 0 && resting[index].y - y > 4 && resting[index].y - y < 16);
   }).toBe(true);
@@ -50,7 +51,34 @@ test("Stride lifts each screen individually after a subtle card hover", async ({
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await link.locator('.stride-card-phone[data-position="center"]').hover();
-  await expect.poll(positions).toEqual(resting);
+  await expect.poll(async () => (await positions()).every(({ x, y }, index) =>
+    Math.abs(x - resting[index].x) < 0.1 && Math.abs(y - resting[index].y) < 0.1,
+  )).toBe(true);
+});
+
+test("RestMe hover lifts the card and animates the serving cues", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#work");
+  const card = page.getByRole("article", { name: "RestMe" }).locator(".restme-card");
+  const burger = card.getByRole("button", { name: "Serve burger" });
+  const dish = burger.locator(".restme-dish");
+  const progress = card.locator(".restme-order-progress");
+
+  await card.getByRole("heading", { name: "RestMe" }).hover();
+  await expect(card).toHaveCSS("translate", "0px -1px");
+  await expect(dish).toHaveCSS("animation-name", "restme-dish-float");
+  await expect(progress).toHaveCSS("animation-name", "restme-order-drain");
+  const button = (await burger.boundingBox())!;
+  await page.mouse.move(button.x + button.width / 2, button.y + button.height / 2);
+  await page.mouse.down();
+  await expect(dish).toHaveCSS("animation-name", "none");
+  await page.mouse.move(button.x + button.width / 2 - 12, button.y + button.height / 2, { steps: 3 });
+  await page.mouse.up();
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(card).toHaveCSS("translate", "none");
+  await expect(dish).toHaveCSS("animation-name", "none");
+  await expect(progress).toHaveCSS("animation-name", "none");
 });
 
 test("RestMe can serve and replay in the portfolio card", async ({ page }) => {

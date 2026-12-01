@@ -29,14 +29,14 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
   return (
     <article aria-labelledby={id} className="group">
       {playable ? (
-        <div className={cardStyle}>
+        <div className={`restme-card ${cardStyle} motion-safe:transition-transform motion-safe:hover:-translate-y-px`}>
           <RestMeCardGame />
           <Link href="/work/restme" className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink hover:[&_h3]:underline">
             {details}
           </Link>
         </div>
       ) : (
-        <Link href={`/work/${project.slug}`} className={`project-card-link ${cardStyle} transition-transform ${project.slug === "stride" ? "motion-safe:hover:-translate-y-px" : "motion-safe:hover:-translate-y-1"}`}>
+        <Link href={`/work/${project.slug}`} className={`project-card-link ${cardStyle} transition-transform ${project.slug === "stride" ? "motion-safe:hover:-translate-y-px hover:[&_h3]:underline focus-visible:[&_h3]:underline" : "motion-safe:hover:-translate-y-1"}`}>
           <ProjectArtwork project={project} small={!large} />
           {details}
         </Link>

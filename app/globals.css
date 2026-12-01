@@ -174,6 +174,19 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .restme-card:hover .restme-dish {
+    animation: restme-dish-float 1.4s ease-in-out 3;
+  }
+
+  .restme-card button:active .restme-dish,
+  .restme-card button[style] .restme-dish {
+    animation: none;
+  }
+
+  .restme-card:hover .restme-order-progress {
+    animation: restme-order-drain 4.2s linear forwards;
+  }
+
   .project-card-link:hover .stride-card-phone {
     transform: translate(var(--spread, 0%), -4%) rotate(var(--rest-angle, 0deg));
   }
@@ -186,6 +199,14 @@
     transform: translate(var(--lift-x, 0%), -18%) rotate(var(--lift-angle, 0deg)) scale(1.06);
     box-shadow: 0 17px 28px rgb(14 37 78 / 27%);
   }
+}
+
+@keyframes restme-dish-float {
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes restme-order-drain {
+  to { transform: scaleX(0.36); }
 }
 
 .project-evidence {

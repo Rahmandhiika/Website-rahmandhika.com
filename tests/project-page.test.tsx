@@ -72,6 +72,13 @@ describe("project pages", () => {
     expect(screen.getByText(/original demo backend is now offline/i)).toBeInTheDocument();
   });
 
+  test("shows Meander’s quest decision with the before and after evidence", async () => {
+    render(await Page(params("meander")));
+    const caseStudy = screen.getByRole("region", { name: "Six quests became three" });
+    expect(within(caseStudy).getByText(/I suggested cutting the route/)).toBeInTheDocument();
+    expect(within(caseStudy).getByRole("link", { name: /full-size Meander quest comparison/i })).toHaveAttribute("href", "/work/meander/feedback.webp");
+  });
+
   test("unknown slug calls notFound", async () => {
     await expect(Page(params("nope"))).rejects.toThrow("NEXT_NOT_FOUND");
     expect(notFound).toHaveBeenCalled();

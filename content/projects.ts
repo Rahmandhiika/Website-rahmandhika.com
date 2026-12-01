@@ -113,7 +113,7 @@ export const projects: Project[] = [
     "title": "Meander",
     "subtitle": "Quests for city explorers",
     "oneLiner": "Follow quests to discover places and community events nearby.",
-    "story": "Meander helps people discover places and community events through local quests. I led design for a six-person team, divided the work, and guided teammates who were new to design. We spent two days interviewing people on the street. After three rounds of redesign based on user testing, we cut the number of quests from six to three.",
+    "story": "Meander was an iPhone prototype for discovering local places and community events on foot. I led design for our six-person team, divided the work, and guided teammates who were new to design. We interviewed people on the street and used feedback on the prototype to revise the experience.",
     "chips": {
       "role": "Design Lead",
       "period": "Jun – Jul 2026",
@@ -149,8 +149,8 @@ export const projects: Project[] = [
         "src": "/work/meander/feedback.webp",
       "width": 1600,
       "height": 900,
-        "alt": "Slide showing how user feedback changed Meander's screens",
-        "caption": "How feedback shaped Meander"
+        "alt": "Meander at The Breeze BSD, with six quest cards on the left and three quests with location photos on the right",
+        "caption": "The Breeze BSD route before and after testing"
       }
     ],
     "featured": true,

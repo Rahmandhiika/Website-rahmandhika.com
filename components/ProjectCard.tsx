@@ -5,12 +5,14 @@ import { ChipRow } from "./ChipRow";
 import { ProjectArtwork } from "./ProjectArtwork";
 import { RestMeCardGame } from "./RestMeCardGame";
 import { ChainGOCardPreview } from "./ChainGOCardPreview";
+import { MeanderCardPreview } from "./MeanderCardPreview";
 
 export function ProjectCard({ project, size = "large" }: { project: Project; size?: "large" | "small" }) {
   const id = `card-${project.slug}`;
   const large = size === "large";
   const restMe = project.slug === "restme";
-  const interactive = restMe || project.slug === "chaingo";
+  const meander = project.slug === "meander";
+  const interactive = restMe || meander || project.slug === "chaingo";
   const hasIcon = restMe || project.slug === "stride";
   const cardStyle = "flex h-full flex-col gap-5 rounded-[32px] border-2 border-ink bg-white p-4 md:p-5";
   const details = (
@@ -32,7 +34,7 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
     <article aria-labelledby={id} className="group">
       {interactive ? (
         <div className={`${restMe ? "restme-card" : ""} ${cardStyle} hover:[&_h3]:underline motion-safe:transition-transform motion-safe:hover:-translate-y-px`}>
-          {restMe ? <RestMeCardGame /> : <ChainGOCardPreview />}
+          {restMe ? <RestMeCardGame /> : meander ? <MeanderCardPreview /> : <ChainGOCardPreview />}
           <Link href={`/work/${project.slug}`} className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink focus-visible:[&_h3]:underline">
             {details}
           </Link>

@@ -247,6 +247,29 @@ test("ChainGO plays in view and pauses at the iPhone alert", async ({ page }) =>
   await expect(preview.getByRole("button", { name: "Sudah ditangani" })).toBeVisible();
 });
 
+test("Meander starts at the Academy pin and turns the three quest photos into a strip", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/#work");
+  const card = page.getByRole("article", { name: "Meander" });
+  const preview = card.getByRole("region", { name: "Meander quest preview" });
+  await preview.getByRole("button", { name: "Apple Developer Academy" }).press("Enter");
+  await expect(preview.getByText("0 / 3 found")).toBeVisible();
+
+  for (const [index, stop] of ["The entrance", "The garden", "The storefront"].entries()) {
+    await preview.getByRole("button", { name: stop }).click();
+    await preview.getByRole("button", { name: "Use sample photo" }).click();
+    await expect(preview.getByText(`${index + 1} / 3 found`)).toBeVisible();
+  }
+
+  await preview.getByRole("button", { name: "View result" }).click();
+  await expect(preview.getByRole("heading", { name: "Your photo strip" })).toBeVisible();
+  await expect(preview.getByRole("img")).toHaveCount(3);
+  await preview.getByRole("button", { name: "Walk again" }).click();
+  await expect(preview.getByRole("button", { name: "Apple Developer Academy" })).toBeVisible();
+  await card.getByRole("link").click();
+  await expect(page).toHaveURL(/\/work\/meander$/);
+});
+
 test("BadminKuy’s title fits on one line across viewport sizes", async ({ page }) => {
   await page.goto("/work/badminkuy");
   await page.evaluate(() => document.fonts.ready);

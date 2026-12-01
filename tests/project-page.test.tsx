@@ -53,11 +53,14 @@ describe("project pages", () => {
     expect(screen.getByRole("region", { name: /bring warnings onto the map/i })).toBeInTheDocument();
   });
 
-  test("keeps the regular project visuals for RestMe", async () => {
+  test("shows RestMe gameplay and links to its source", async () => {
     render(await Page(params("restme")));
     const visuals = screen.getByRole("region", { name: "Project visuals" });
-    expect(within(visuals).getByRole("img", { name: /served to the fire-fox/i })).toBeInTheDocument();
-    expect(screen.queryByRole("navigation", { name: "In this case study" })).not.toBeInTheDocument();
+    expect(within(visuals).getByRole("img", { name: /patty on the grill/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /watch gameplay/i })).toHaveAttribute("href", "#restme-gameplay");
+    const gameplay = screen.getByRole("region", { name: /from tapping to dragging/i });
+    expect(within(gameplay).getByLabelText("RestMe serving gameplay").querySelector("source")).toHaveAttribute("src", "/work/restme/serving-demo.mp4");
+    expect(within(gameplay).getByRole("link", { name: /view source on github/i })).toHaveAttribute("href", "https://github.com/Rahmandhiika/Restaurant-Tamer-RestMe-");
   });
 
   test("unknown slug calls notFound", async () => {

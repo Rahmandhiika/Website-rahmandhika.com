@@ -10,6 +10,7 @@ import { DisplayTitle } from "@/components/DisplayTitle";
 import { StoryCard } from "@/components/StoryCard";
 import { ProjectArtwork } from "@/components/ProjectArtwork";
 import { StrideCaseStudy } from "@/components/StrideCaseStudy";
+import { RestMeCaseStudy } from "@/components/RestMeCaseStudy";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -55,6 +56,11 @@ export default async function ProjectPage({ params }: Props) {
                 View on the App Store →
               </a>
             )}
+            {project.slug === "restme" && (
+              <a href="#restme-gameplay" className="mt-5 inline-flex min-h-11 items-center rounded-full border-2 border-ink bg-ink px-5 font-bold text-white hover:bg-white hover:text-ink">
+                Watch gameplay ↓
+              </a>
+            )}
           </div>
           <figure className="min-w-0">
             <ProjectArtwork project={project} detail />
@@ -63,6 +69,7 @@ export default async function ProjectPage({ params }: Props) {
         </header>
         <StoryCard story={project.story} chips={project.chips} stats={project.stats} />
         {fieldPhoto && <StrideCaseStudy fieldPhoto={fieldPhoto} />}
+        {project.slug === "restme" && <RestMeCaseStudy />}
         {!fieldPhoto && visuals.length > 0 && (
           <section aria-labelledby="project-visuals" className="mt-14 border-t border-ink/20 pt-8">
             <h2 id="project-visuals" className="mb-5 font-display text-2xl uppercase md:text-3xl">Project visuals</h2>

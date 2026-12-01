@@ -216,8 +216,8 @@ export const projects: Project[] = [
     "slug": "restme",
     "title": "RestMe",
     "subtitle": "Pixel-art cooking game",
-    "oneLiner": "Grill, assemble, and serve a hungry fox’s order before time runs out.",
-    "story": "RestMe is a tap-to-cook game I made solo in 10 days. I decided what players could cook, how orders are scored, and what made it into the game. I built it with SwiftUI and SpriteKit, using AI for technical guidance and debugging.",
+    "oneLiner": "An iOS cooking game I built to learn SpriteKit. Time the grill, assemble a burger, and drag the plate to a hungry monster.",
+    "story": "For the Academy’s 10-day challenge, I chose to make a game so I could learn how iOS games work. I built RestMe solo and kept it to one recipe so I could focus on touch input, cooking timers, and the steps in an order.",
     "chips": {
       "role": "Solo: design + build",
       "period": "Sep 2026",
@@ -244,18 +244,18 @@ export const projects: Project[] = [
     "footerRight": "Apple Developer Academy",
     "accent": "yellow",
     "cover": {
-      "src": "/work/restme/grill.webp",
+      "src": "/work/restme/serve.webp",
       "width": 1600,
       "height": 900,
-      "alt": "RestMe kitchen with a burger patty on the grill and the fire-fox customer"
+      "alt": "A plated burger ready to serve to the hungry monster in RestMe"
     },
     "gallery": [
       {
-        "src": "/work/restme/serve.webp",
+        "src": "/work/restme/grill.webp",
       "width": 1600,
       "height": 900,
-        "alt": "RestMe order served to the fire-fox on time",
-        "caption": "Order served on time"
+        "alt": "RestMe kitchen with a burger patty on the grill and the hungry monster",
+        "caption": "Timing the grill"
       }
     ],
     "featured": true,

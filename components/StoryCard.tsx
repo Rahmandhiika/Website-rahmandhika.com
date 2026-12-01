@@ -1,13 +1,27 @@
 import type { Chips, Stat } from "@/content/types";
-import { ChipRow } from "./ChipRow";
 import { StatRow } from "./StatRow";
 
 export function StoryCard({ story, chips, stats }: { story: string; chips: Chips; stats: Stat[] }) {
   return (
-    <div className="flex flex-col gap-6 rounded-[40px] bg-white p-7 shadow-[0_14px_30px_rgba(22,24,29,0.18)] md:p-10">
-      <ChipRow chips={chips} />
-      <p className="text-lg leading-relaxed md:text-xl">{story}</p>
-      <StatRow stats={stats} />
-    </div>
+    <section aria-labelledby="project-contribution" className="mt-12 grid gap-8 border-t border-ink/20 pt-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)] lg:gap-14">
+      <div>
+        <h2 id="project-contribution" className="font-display text-2xl uppercase md:text-3xl">My contribution</h2>
+        <p className="mt-4 max-w-prose text-lg leading-relaxed md:text-xl">{story}</p>
+      </div>
+      <div className="rounded-3xl border border-ink/15 bg-white px-4 py-5 sm:px-6">
+        <h2 className="mb-4 text-lg font-bold">At a glance</h2>
+        <StatRow stats={stats} />
+        <dl className="mt-4 flex flex-col gap-2 border-t border-ink/15 pt-4 text-sm">
+          <div className="flex flex-wrap items-baseline gap-x-3">
+            <dt className="min-w-16 font-bold">Timeline</dt>
+            <dd>{chips.period}</dd>
+          </div>
+          <div className="flex flex-wrap items-baseline gap-x-3">
+            <dt className="min-w-16 font-bold">Tools</dt>
+            <dd>{chips.tools.join(", ")}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
   );
 }

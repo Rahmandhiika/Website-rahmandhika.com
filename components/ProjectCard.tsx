@@ -1,14 +1,7 @@
 import Link from "next/link";
-import type { Accent, Project } from "@/content/types";
+import type { Project } from "@/content/types";
 import { ChipRow } from "./ChipRow";
 import { ProjectArtwork } from "./ProjectArtwork";
-
-export const accentBg: Record<Accent, string> = {
-  blue: "bg-blue",
-  yellow: "bg-yellow",
-  orange: "bg-orange",
-  green: "bg-[#1f6b45]",
-};
 
 export function ProjectCard({ project, size = "large" }: { project: Project; size?: "large" | "small" }) {
   const id = `card-${project.slug}`;

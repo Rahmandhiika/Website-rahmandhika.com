@@ -37,6 +37,19 @@ describe("project pages", () => {
     expect(hrefs).not.toContain("/work/stride");
   });
 
+  test("keeps Stride’s product screens in the hero and field-test evidence below the contribution", async () => {
+    const { container } = render(await Page(params("stride")));
+    const hero = within(container.querySelector("main > header") as HTMLElement);
+    const contribution = screen.getByRole("region", { name: "My contribution" });
+    const evidence = screen.getByRole("region", { name: "Project visuals" });
+
+    expect(hero.getAllByRole("img")).toHaveLength(2);
+    expect(hero.getByRole("img", { name: /tour details screen/i })).toBeInTheDocument();
+    expect(hero.getByRole("img", { name: /rider is off route/i })).toBeInTheDocument();
+    expect(within(evidence).getByRole("img", { name: /test ride to Anyer/i })).toBeInTheDocument();
+    expect(contribution.compareDocumentPosition(evidence) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   test("unknown slug calls notFound", async () => {
     await expect(Page(params("nope"))).rejects.toThrow("NEXT_NOT_FOUND");
     expect(notFound).toHaveBeenCalled();

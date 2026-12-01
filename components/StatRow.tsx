@@ -2,11 +2,11 @@ import type { Stat } from "@/content/types";
 
 export function StatRow({ stats }: { stats: Stat[] }) {
   return (
-    <ul className="grid grid-cols-3 gap-4 text-center">
+    <ul className="grid grid-cols-3 gap-2 sm:gap-4">
       {stats.map((s) => (
-        <li key={s.label} className="flex flex-col gap-1">
-          <span className="font-display text-4xl leading-none md:text-5xl">{s.value}</span>
-          <span className="text-sm font-bold">{s.label}</span>
+        <li key={s.label} className="flex min-w-0 flex-col gap-1">
+          <span className="font-display text-[clamp(1.3rem,6vw,2rem)] leading-none">{s.value}</span>
+          <span className="text-sm leading-tight text-muted">{s.label}</span>
         </li>
       ))}
     </ul>

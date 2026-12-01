@@ -3,11 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/content/projects";
+import { projectArtwork } from "@/content/project-artwork";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { DisplayTitle } from "@/components/DisplayTitle";
 import { StoryCard } from "@/components/StoryCard";
-import { accentBg } from "@/components/ProjectCard";
+import { ProjectArtwork } from "@/components/ProjectArtwork";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,44 +26,56 @@ export default async function ProjectPage({ params }: Props) {
   const project = getProject((await params).slug);
   if (!project) notFound();
   const others = projects.filter((p) => p.slug !== project.slug).sort((a, b) => a.order - b.order);
-  const shots = [project.cover, ...project.gallery];
+  const heroShots = projectArtwork(project);
+  const visuals = [project.cover, ...project.gallery].filter((img) => !heroShots.includes(img));
+  const heroCaption = project.slug === "stride" ? "Tour details and an off-route alert" : heroShots[0].caption;
 
   return (
     <>
       <Nav />
-      <main className="mx-auto max-w-6xl overflow-x-clip px-6 pb-20 pt-12 md:px-12">
-        <Link href="/#work" className="font-bold underline decoration-2 underline-offset-4 hover:text-blue">← All work</Link>
-        <div className="mt-8 grid items-start gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <div className="flex min-w-0 flex-col gap-6">
-            <h1 className="sr-only">{project.title}</h1>
-            <div aria-hidden="true">
-              <DisplayTitle text={project.title} shadow="yellow" className="text-[clamp(2.25rem,11vw,6rem)] break-words" />
-            </div>
-            <p className="font-display text-xl uppercase text-orange md:text-2xl">{project.subtitle}</p>
-            <StoryCard story={project.story} chips={project.chips} stats={project.stats} />
+      <main className="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 lg:px-12">
+        <Link href="/#work" className="inline-flex min-h-11 items-center font-bold underline decoration-2 underline-offset-4 hover:text-rust">← All work</Link>
+        <header className="mt-5 grid items-center gap-7 lg:grid-cols-[minmax(0,0.84fr)_minmax(0,1fr)] lg:gap-14">
+          <div className="min-w-0">
+            <DisplayTitle
+              text={project.title}
+              shadow="yellow"
+              as="h1"
+              className="break-words text-[clamp(2.25rem,10vw,4.75rem)] lg:text-[clamp(3rem,5.7vw,4.75rem)]"
+            />
+            <p className="mt-5 max-w-md text-[clamp(1.2rem,3vw,1.65rem)] leading-snug">{project.oneLiner}</p>
+            <p className="mt-5 border-l-4 border-yellow pl-3">
+              <span className="block font-bold">{project.chips.role}</span>
+              <span className="text-sm text-muted">{project.footerRight}</span>
+            </p>
             {project.appStoreUrl && (
-              <a href={project.appStoreUrl} className="w-fit font-bold underline decoration-2 underline-offset-4">
+              <a href={project.appStoreUrl} className="mt-5 inline-flex min-h-11 items-center rounded-full border-2 border-ink bg-ink px-5 font-bold text-white hover:bg-white hover:text-ink">
                 View on the App Store →
               </a>
             )}
           </div>
-          <div className={`relative min-w-0 rounded-[40px] p-6 md:-rotate-2 md:p-8 ${accentBg[project.accent]}`}>
-            <div className="flex flex-col gap-6 md:rotate-2">
-              {shots.map((img) => (
-                <figure key={img.src} className="overflow-hidden rounded-[24px] bg-white p-3 shadow-[0_14px_30px_rgba(22,24,29,0.18)]">
-                  <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 768px) 45vw, 90vw" className="mx-auto h-auto max-h-[720px] w-auto" />
-                  {img.caption && <figcaption className="mt-2 font-hand text-2xl">{img.caption}</figcaption>}
+          <figure className="min-w-0">
+            <ProjectArtwork project={project} detail />
+            {heroCaption && <figcaption className="mt-2 text-sm text-muted">{heroCaption}</figcaption>}
+          </figure>
+        </header>
+        <StoryCard story={project.story} chips={project.chips} stats={project.stats} />
+        {visuals.length > 0 && (
+          <section aria-labelledby="project-visuals" className="mt-14 border-t border-ink/20 pt-8">
+            <h2 id="project-visuals" className="mb-5 font-display text-2xl uppercase md:text-3xl">Project visuals</h2>
+            <div className={visuals.length > 1 ? "grid gap-5 md:grid-cols-2" : "max-w-4xl"}>
+              {visuals.map((img) => (
+                <figure key={img.src} className={`project-evidence ${visuals.length === 1 ? "project-evidence--single" : ""}`}>
+                  <div className="project-evidence-image">
+                    <Image src={img.src} alt={img.alt} width={img.width} height={img.height} sizes="(min-width: 1024px) 540px, 90vw" />
+                  </div>
+                  <figcaption className="min-w-0 text-lg font-bold">{img.caption ?? img.alt}</figcaption>
                 </figure>
               ))}
             </div>
-          </div>
-        </div>
-        <p className="mt-16 flex items-center gap-4 font-bold">
-          <span>{project.footerLeft}</span>
-          <span className="h-0.5 flex-1 bg-ink" aria-hidden="true" />
-          <span>{project.footerRight}</span>
-        </p>
-        <nav aria-label="More work" className="mt-16">
+          </section>
+        )}
+        <nav aria-label="More work" className="mt-14 border-t border-ink/20 pt-8">
           <h2 className="mb-6 font-display text-3xl uppercase">More work</h2>
           <ul className="flex flex-wrap gap-3">
             {others.map((p) => (

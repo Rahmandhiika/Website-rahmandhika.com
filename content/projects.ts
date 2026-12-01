@@ -259,13 +259,13 @@ export const projects: Project[] = [
     "title": "TriVoi",
     "subtitle": "Voice + karaoke prototype",
     "oneLiner": "A voice and karaoke prototype set in a top-down pixel-art world.",
-    "story": "For my first solo Academy project, I designed TriVoi, a top-down prototype where you can record your voice or sing karaoke. I created six pixel-art characters in Aseprite by tracing references I made with Gemini.",
+    "story": "I built TriVoi as a keepsake for my first mentoring group at the Apple Developer Academy. I turned our group into pixel-art characters in a top-down world and added voice recording and karaoke.",
     "chips": {
-      "role": "Solo designer",
+      "role": "Solo designer & prototype developer",
       "period": "Mar – Apr 2026",
       "tools": [
-        "Pixel art",
-        "Prototype"
+        "Aseprite",
+        "Swift"
       ]
     },
     "stats": [
@@ -278,8 +278,8 @@ export const projects: Project[] = [
         "label": "Weeks"
       },
       {
-        "value": "6",
-        "label": "Pixel-art characters"
+        "value": "2",
+        "label": "Recording modes"
       }
     ],
     "footerLeft": "UI/UX Design",
@@ -290,7 +290,7 @@ export const projects: Project[] = [
       "width": 752,
       "height": 330,
       "alt": "Four pixel-art TriVoi characters standing on their bases",
-      "caption": "Four of the six characters"
+      "caption": "Four characters inspired by the mentoring group"
     },
     "gallery": [
       {

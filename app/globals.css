@@ -423,6 +423,8 @@
 
 .meander-preview {
   min-height: clamp(442px, 36vw, 490px);
+  contain: size;
+  grid-template-rows: minmax(0, 1fr);
 }
 
 .meander-map {

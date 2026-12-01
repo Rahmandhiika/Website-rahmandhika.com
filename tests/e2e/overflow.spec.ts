@@ -252,6 +252,7 @@ test("Meander starts at the Academy pin and turns the three quest photos into a 
   await page.goto("/#work");
   const card = page.getByRole("article", { name: "Meander" });
   const preview = card.getByRole("region", { name: "Meander quest preview" });
+  const initialHeight = await preview.evaluate((element) => element.clientHeight);
   await preview.getByRole("button", { name: "Apple Developer Academy" }).press("Enter");
   await expect(preview.getByText("0 / 3 found")).toBeVisible();
 
@@ -259,7 +260,11 @@ test("Meander starts at the Academy pin and turns the three quest photos into a 
   for (const [index, stop] of ["Quest 1", "Quest 2", "Quest 3"].entries()) {
     await preview.getByRole("button", { name: stop }).click();
     await expect(preview.getByRole("img", { name: `Reference photo for ${stop}` })).toBeVisible();
-    await preview.getByRole("button", { name: "Use sample photo" }).click();
+    const upload = preview.getByRole("button", { name: /Use sample photo/ });
+    await expect(upload).toBeVisible();
+    await expect(upload).toHaveCSS("border-top-style", "dashed");
+    expect(await preview.evaluate((element) => element.clientHeight)).toBe(initialHeight);
+    await upload.click();
     await expect(preview.getByText(`${index + 1} / 3 found`)).toBeVisible();
   }
 
@@ -268,6 +273,7 @@ test("Meander starts at the Academy pin and turns the three quest photos into a 
   const photoStrip = preview.getByRole("img", { name: /Original Meander quest reward/ });
   await expect(photoStrip).toBeVisible();
   await photoStrip.evaluate((image: HTMLImageElement) => image.decode());
+  expect(await preview.evaluate((element) => element.clientHeight)).toBe(initialHeight);
   const bounds = await photoStrip.boundingBox();
   expect(bounds!.height).toBeGreaterThan(bounds!.width * 2.4);
   await preview.getByRole("button", { name: "Walk again" }).click();

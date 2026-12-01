@@ -76,7 +76,7 @@ export function MeanderCardPreview() {
             </div>
           ) : stage === "quest" ? (
             <div className="flex flex-1 flex-col gap-2">
-              <div className="relative aspect-[2.28/1] max-h-[170px] shrink-0 overflow-hidden rounded-xl bg-[#20476d]">
+              <div className="relative aspect-[2.28/1] max-h-[190px] w-full shrink-0 overflow-hidden rounded-xl bg-[#20476d]">
                 <Image src={`/work/meander/card-clue-${selected + 1}.webp`} alt={`Reference photo for ${stops[selected].name}`} fill sizes="(min-width: 768px) 440px, 85vw" className="object-cover" />
               </div>
               <h4 className="font-bold">{stops[selected].name}</h4>
@@ -84,8 +84,12 @@ export function MeanderCardPreview() {
               <button type="button" onClick={() => {
                 if (!found) setCompleted(selected + 1);
                 setStage("route");
-              }} className="mt-2 grid min-h-[84px] w-full place-content-center gap-1 rounded-xl border-2 border-dashed border-[#496c9f] bg-[#e7efff] px-3 py-2 text-center hover:bg-[#dbe8ff] focus-visible:outline-2 focus-visible:outline-offset-2">
-                <span aria-hidden="true" className="mx-auto grid size-6 place-items-center rounded border border-current text-base leading-none">{found ? "✓" : "+"}</span>
+              }} className="mt-2 flex min-h-24 w-full flex-1 flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-[#496c9f] bg-[#e7efff] px-3 py-3 text-center hover:bg-[#dbe8ff] focus-visible:outline-2 focus-visible:outline-offset-2">
+                <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded border border-current text-base leading-none">
+                  {found ? "✓" : (
+                    <span className="relative size-3 before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:rounded-full before:bg-current after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:rounded-full after:bg-current" />
+                  )}
+                </span>
                 <span className="text-sm font-bold">{found ? "Back to quests" : "Use sample photo"}</span>
                 <span className="text-xs text-[#39577e]">{found ? "Sample photo added" : "Demo photo upload"}</span>
               </button>

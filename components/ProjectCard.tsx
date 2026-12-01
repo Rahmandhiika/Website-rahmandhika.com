@@ -35,7 +35,7 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
       {interactive ? (
         <div className={`${restMe ? "restme-card" : ""} ${cardStyle} hover:[&_h3]:underline motion-safe:transition-transform motion-safe:hover:-translate-y-px`}>
           {restMe ? <RestMeCardGame /> : meander ? <MeanderCardPreview /> : <ChainGOCardPreview />}
-          <Link href={`/work/${project.slug}`} className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink focus-visible:[&_h3]:underline">
+          <Link href={`/work/${project.slug}`} className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink focus-visible:[&_h3]:underline">
             {details}
           </Link>
         </div>

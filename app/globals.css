@@ -422,7 +422,7 @@
 }
 
 .meander-preview {
-  min-height: clamp(340px, 36vw, 490px);
+  min-height: clamp(442px, 36vw, 490px);
 }
 
 .meander-map {

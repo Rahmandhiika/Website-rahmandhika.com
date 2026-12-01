@@ -32,14 +32,14 @@ export function MeanderCardPreview() {
   }
 
   return (
-    <section aria-label="Meander quest preview" className="meander-preview relative isolate grid shrink-0 overflow-hidden rounded-[20px] border border-[#c7d2bf] bg-[#edf0e3] text-[#132e58]">
+    <section aria-label="Meander quest preview" className="meander-preview relative isolate grid flex-1 overflow-hidden rounded-[20px] border border-[#c7d2bf] bg-[#edf0e3] text-[#132e58]">
       {stage === "map" ? (
         <div className="meander-map relative isolate grid h-full grid-rows-[auto_1fr_auto] gap-3 p-3 sm:p-4">
           <p className="w-fit rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold shadow-sm">BSD City · Tangerang</p>
           <div className="grid place-items-center">
             <button ref={(element) => { stageHeading.current = element; }} type="button" onClick={openRoute} className="group/pin relative flex max-w-full flex-col items-center gap-2 rounded-xl px-2 py-1 text-center focus-visible:outline-2 focus-visible:outline-offset-4">
               <span aria-hidden="true" className="meander-map-pin grid size-14 place-items-center overflow-hidden rounded-[16px] border border-[#132e58]/15 bg-white shadow-lg">
-                <Image src="/work/meander/app-icon.webp" alt="" width={56} height={56} />
+                <Image src="/work/meander/app-icon.webp" alt="Meander logo" width={56} height={56} />
               </span>
               <span className="rounded-lg bg-white px-3 py-2 text-sm font-bold shadow-md group-hover/pin:bg-[#fce99e]">Apple Developer Academy</span>
             </button>
@@ -85,12 +85,9 @@ export function MeanderCardPreview() {
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center gap-2">
               <h4 className="font-bold">Your photo strip</h4>
-              <div className="grid w-full max-w-[200px] gap-1.5 bg-[#173468] p-2 shadow-md">
-                {stops.map(({name}, index) => (
-                  <div key={name} className="relative aspect-[3.25/1] overflow-hidden">
-                    <Image src={`/work/meander/card-stop-${index + 1}.webp`} alt={name} fill sizes="200px" className="object-cover" />
-                  </div>
-                ))}
+              <div className="relative my-2 w-[96px] rotate-[2.68deg] sm:w-[128px]">
+                <Image src="/work/meander/card-photo-strip.webp" alt="Original Meander quest reward with three photos in a tall blue strip with pink and yellow decorations" width={500} height={1499} sizes="(min-width: 640px) 128px, 96px" className="rounded-[14%/4.7%] shadow-md" />
+                <span aria-hidden="true" className="absolute -top-1 left-[38%] h-3 w-[29%] rotate-4 rounded-[2px] bg-[#f4d51f]/90" />
               </div>
             </div>
           )}

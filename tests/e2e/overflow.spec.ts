@@ -220,8 +220,9 @@ test("ChainGO follows a crate through both hardware units and acknowledges the i
   await preview.getByRole("button", { name: "Next step" }).click();
   await expect(preview.getByText("17.3 °C · Target 10–13 °C")).toBeVisible();
   await preview.getByRole("button", { name: "Next step" }).click();
+  await expect(preview.getByText("Action required", { exact: true })).toBeVisible();
   await expect(preview.getByText(/Check the cooler lid/)).toBeVisible();
-  await preview.getByRole("button", { name: "Sudah ditangani" }).press("Enter");
+  await preview.getByRole("button", { name: "Mark as checked" }).press("Enter");
   await expect(preview.getByText("Alert handled", { exact: true })).toBeVisible();
   await preview.getByRole("button", { name: "Replay shipment" }).click();
   await expect(preview.getByText("Temperature above target")).toBeVisible();
@@ -242,9 +243,9 @@ test("ChainGO plays in view and pauses at the iPhone alert", async ({ page }) =>
   await page.clock.runFor(3100);
   await expect(preview.getByText("Shipment detail", { exact: true })).toBeVisible();
   await page.clock.runFor(3100);
-  await expect(preview.getByRole("button", { name: "Sudah ditangani" })).toBeVisible();
+  await expect(preview.getByRole("button", { name: "Mark as checked" })).toBeVisible();
   await page.clock.runFor(6000);
-  await expect(preview.getByRole("button", { name: "Sudah ditangani" })).toBeVisible();
+  await expect(preview.getByRole("button", { name: "Mark as checked" })).toBeVisible();
 });
 
 test("Meander starts at the Academy pin and turns the three quest photos into a strip", async ({ page }) => {

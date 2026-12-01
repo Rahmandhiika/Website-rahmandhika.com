@@ -12,8 +12,9 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
   const large = size === "large";
   const restMe = project.slug === "restme";
   const meander = project.slug === "meander";
-  const interactive = restMe || meander || project.slug === "chaingo";
-  const hasIcon = restMe || meander || project.slug === "stride";
+  const chainGo = project.slug === "chaingo";
+  const interactive = restMe || meander || chainGo;
+  const hasIcon = interactive || project.slug === "stride";
   const cardStyle = "flex h-full flex-col gap-5 rounded-[32px] border-2 border-ink bg-white p-4 md:p-5";
   const details = (
     <div className="flex flex-col gap-3">

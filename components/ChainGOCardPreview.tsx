@@ -18,6 +18,7 @@ const instruction = "Check the cooler lid and close it securely if it’s open."
 
 export function ChainGOCardPreview() {
   const preview = useRef<HTMLElement>(null);
+  const replayButton = useRef<HTMLButtonElement>(null);
   const [step, setStep] = useState(0);
   const [inView, setInView] = useState(false);
   const [playing, setPlaying] = useState<boolean | null>(null);
@@ -48,6 +49,10 @@ export function ChainGOCardPreview() {
     const timer = window.setTimeout(() => setStep(step + 1), 3000);
     return () => window.clearTimeout(timer);
   }, [inView, auto, last, handled, step]);
+
+  useEffect(() => {
+    if (handled) replayButton.current?.focus({ preventScroll: true });
+  }, [handled]);
 
   function select(next: number) {
     setPlaying(false);
@@ -80,48 +85,58 @@ export function ChainGOCardPreview() {
         </button>
       </header>
 
-      <div className="chaingo-preview-stage relative isolate grid min-h-[246px] place-items-center overflow-hidden px-3 py-4 sm:px-4" data-stage={handled ? "handled" : stage.label}>
+      <div className="chaingo-preview-stage relative isolate grid min-h-[306px] place-items-center overflow-hidden px-3 py-4 sm:px-4" data-stage={handled ? "handled" : stage.label}>
         <div key={handled ? "handled" : step} className="chaingo-preview-scene w-full max-w-[400px]">
           {step === 1 || step === 2 ? (
             <figure className="relative mx-auto max-w-[350px] overflow-hidden rounded-xl border border-white/35 bg-[#213e33] shadow-lg">
               <Image src={step === 1 ? "/work/chaingo/iot-cargo.webp" : "/work/chaingo/iot-cab.webp"}
                 alt={step === 1 ? "The original cargo sensor enclosure assembled for the rear of the truck" : "The original front-cab enclosure with its GPS antenna"}
-                width={480} height={360} sizes="(min-width: 768px) 400px, 85vw" className="h-[206px] w-full object-cover" />
+                width={480} height={360} sizes="(min-width: 768px) 400px, 85vw" className="h-[254px] w-full object-cover" />
               <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-[#173229]/95 px-3 py-2 text-xs font-bold text-white">
                 <span>{step === 1 ? "Cargo sensor" : "Front-cab unit"}</span>
                 <span className="flex items-center gap-2"><span aria-hidden="true" className="chaingo-signal size-2 rounded-full bg-[#cbe987]" />{step === 1 ? reading : "Relaying reading"}</span>
               </figcaption>
             </figure>
           ) : step === 4 ? (
-            <div className="mx-auto max-w-[248px] rounded-[22px] border-[5px] border-[#142e26] bg-[#faf7ef] p-2.5 shadow-lg">
-              <div aria-hidden="true" className="mx-auto mb-2 h-2 w-12 rounded-full bg-[#142e26]" />
-              <p className="text-[11px] font-bold uppercase tracking-wide text-[#8b3d17]">{delivery} · {crate}</p>
-              <p className="mb-2 text-sm font-bold">Dalam perjalanan</p>
-              <div className="rounded-lg border border-[#e8b6a5] bg-white p-2.5">
-                <p className="text-xs font-bold text-[#9c381f]">Temperature alert</p>
-                <p className="my-0.5 text-2xl font-bold leading-tight text-[#9c381f]">{reading}</p>
-                <p className="text-xs leading-snug">{instruction}</p>
+            <div className="mx-auto max-w-[255px] rounded-[24px] border-[4px] border-[#192d25] bg-[#e8f1ed] p-2.5 shadow-lg">
+              <div aria-hidden="true" className="mx-auto mb-2 h-1.5 w-11 rounded-full bg-[#192d25]" />
+              <p className="text-[10px] font-bold tracking-wider text-[#176743]">MONITORING · {delivery}</p>
+              <p className="text-base leading-tight font-extrabold">BIKI ALERT</p>
+              <div className="mt-2 rounded-xl bg-white px-2.5 py-1.5 text-[11px] font-bold shadow-sm">Shipment in transit</div>
+              <p className="mt-2 rounded-lg bg-[#fadddc] px-2.5 py-1.5 text-[11px] font-bold text-[#882c2b]">Action required</p>
+              <div className="mt-1.5 rounded-xl bg-white px-2.5 py-2 shadow-sm">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                  <span className="rounded-full bg-[#fce9e8] px-2 py-0.5 text-[#9c302d]">Temperature alert</span>
+                  <span>{crate}</span>
+                </div>
+                <p className="mt-1 text-sm"><strong className="mr-2 text-xl leading-none text-[#b02e2b]">{reading}</strong><span className="whitespace-nowrap text-[11px]">Target 10–13 °C</span></p>
+                <p className="mt-1 text-xs leading-snug">{instruction}</p>
+                <button type="button" onClick={advance} className="mt-2 min-h-11 w-full rounded-lg bg-[#9bd2b7] px-2 text-xs font-bold hover:bg-[#b6e1c9] focus-visible:outline-2 focus-visible:outline-offset-2">Mark as checked</button>
               </div>
             </div>
           ) : (
-            <div className="overflow-hidden rounded-xl border border-[#b6c6b6] bg-[#faf7ef] shadow-lg">
-              <div className="flex items-center gap-1.5 border-b border-[#d7dfd1] px-3 py-2">
-                <span aria-hidden="true" className="size-2 rounded-full bg-[#d16c54]" />
-                <span aria-hidden="true" className="size-2 rounded-full bg-[#d69f47]" />
-                <span aria-hidden="true" className="size-2 rounded-full bg-[#62915d]" />
-                <span className="ml-auto text-[11px] font-bold">ChainGO · macOS</span>
+            <div className="overflow-hidden rounded-xl border border-[#cfcfc1] bg-[#f8f5ee] shadow-lg">
+              <div className="flex items-center justify-between gap-2 border-b border-[#e3e1d6] px-2.5 py-2">
+                <Image src="/work/chaingo/app-icon.webp" alt="ChainGO light app icon" width={24} height={24} className="shrink-0 rounded-md" />
+                <p className="text-[11px] font-bold">ChainGO · macOS</p>
+                <span className="rounded-md bg-white px-2 py-1 text-[10px] font-bold">{step === 3 ? "Shipments" : "Overview"}</span>
               </div>
-              <div className="p-3">
-                <div className="rounded-lg bg-[#164936] px-3 py-2 text-white">
-                  <p className="text-[11px] font-bold tracking-wide text-[#d0e5bb]">{delivery} · In transit</p>
-                  <p className="text-sm font-bold">{step === 3 ? "Shipment detail" : "Shipments overview"}</p>
+              <div className="space-y-2 p-2.5">
+                <div className={`relative isolate overflow-hidden rounded-lg px-3 py-2 ${step === 3 ? "bg-white text-[#195a3d]" : "bg-[#075039] text-white"}`}>
+                  <span aria-hidden="true" className="absolute -right-6 -top-8 -z-10 size-28 rounded-full bg-[#74bc89]/20" />
+                  <p className="text-[10px] font-bold tracking-wide">{delivery} · In transit</p>
+                  <p className="text-lg leading-tight font-extrabold">{step === 3 ? "Shipment detail" : "Shipments overview"}</p>
+                  <span className="mt-2 inline-block rounded-full bg-[#ffae73] px-2 py-0.5 text-[10px] font-bold text-[#50260d]">{handled ? "Check recorded" : "Temperature monitoring"}</span>
                 </div>
-                <div className={`mt-2 rounded-lg border px-3 py-2 ${handled ? "border-[#b9d2bc] bg-[#eaf4e8]" : "border-[#e8b6a5] bg-[#ffede5]"}`}>
-                  <div className="flex items-center justify-between gap-2 text-xs font-bold">
-                    <span>{crate}</span>
-                    <span className={handled ? "text-[#1c563c]" : "text-[#9c381f]"}>{handled ? "Alert handled" : "Needs attention"}</span>
+                <div className="rounded-lg bg-white p-2">
+                  <p className="mb-1 text-[11px] font-bold">{step === 3 ? "Crate readings" : "Latest alerts"}</p>
+                  <div className={`rounded-md border-l-[3px] px-2 py-1.5 ${handled ? "border-[#4f9468] bg-[#e9f3e8]" : "border-[#df6e59] bg-[#fce5df]"}`}>
+                    <div className="flex flex-wrap items-center justify-between gap-x-2 text-xs font-bold">
+                      <span>{crate}</span>
+                      <span className={handled ? "text-[#1c563c]" : "text-[#9c381f]"}>{handled ? "Alert handled" : "Needs attention"}</span>
+                    </div>
+                    <p className="mt-0.5 text-xs leading-snug">{handled ? "Truck assistant acknowledged the alert." : step === 3 ? `${reading} · Target 10–13 °C` : "Temperature above target"}</p>
                   </div>
-                  <p className="mt-1 text-sm">{handled ? "Truck assistant acknowledged the alert." : step === 3 ? `${reading} · Target 10–13 °C` : "Temperature above target"}</p>
                 </div>
               </div>
             </div>
@@ -144,10 +159,10 @@ export function ChainGOCardPreview() {
           <p className="text-base font-bold leading-tight">{handled ? "Alert acknowledged" : stage.heading}</p>
           <p className="mt-1 text-sm leading-snug text-[#39594a]">{handled ? "The dashboard records the acknowledgement for KRT-B03." : stage.caption}</p>
         </div>
-        <button type="button" onClick={advance}
+        {!last && <button ref={replayButton} type="button" onClick={advance}
           className="min-h-11 w-full rounded-lg bg-[#173e31] px-3 text-sm font-bold text-white hover:bg-[#245a42] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#173e31]">
-          {handled ? "Replay shipment" : last ? "Sudah ditangani" : "Next step"}
-        </button>
+          {handled ? "Replay shipment" : "Next step"}
+        </button>}
       </div>
     </section>
   );

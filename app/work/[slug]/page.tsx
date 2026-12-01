@@ -42,12 +42,14 @@ export default async function ProjectPage({ params }: Props) {
       <main className="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 lg:px-12">
         <Link href="/#work" className="inline-flex min-h-11 items-center font-bold underline decoration-2 underline-offset-4 hover:text-rust">← All work</Link>
         <header className="mt-5 grid items-center gap-7 lg:grid-cols-[minmax(0,0.84fr)_minmax(0,1fr)] lg:gap-14">
-          <div className="min-w-0">
+          <div className="min-w-0 @container">
             <DisplayTitle
               text={project.title}
               shadow="yellow"
               as="h1"
-              className="break-words text-[clamp(2.25rem,10vw,4.75rem)] lg:text-[clamp(3rem,5.7vw,4.75rem)]"
+              className={project.slug === "badminkuy"
+                ? "whitespace-nowrap text-[min(13cqi,4.75rem)]"
+                : "break-words text-[clamp(2.25rem,10vw,4.75rem)] lg:text-[clamp(3rem,5.7vw,4.75rem)]"}
             />
             <p className="mt-5 max-w-md text-[clamp(1.2rem,3vw,1.65rem)] leading-snug">{project.oneLiner}</p>
             <p className="mt-5 border-l-4 border-yellow pl-3">

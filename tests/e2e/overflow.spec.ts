@@ -7,6 +7,25 @@ const viewports = [
   { width: 1440, height: 900 },
 ];
 
+test("BadminKuy’s title fits on one line across viewport sizes", async ({ page }) => {
+  await page.goto("/work/badminkuy");
+  await page.evaluate(() => document.fonts.ready);
+  const title = page.getByRole("heading", { name: "BadminKuy", exact: true });
+  for (const width of [320, 390, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 850 });
+    const result = await title.evaluate((heading) => {
+      const range = document.createRange();
+      range.selectNodeContents(heading);
+      return {
+        lines: range.getClientRects().length,
+        spareWidth: heading.getBoundingClientRect().right - range.getBoundingClientRect().right,
+      };
+    });
+    expect(result.lines, `${width}px`).toBe(1);
+    expect(result.spareWidth, `${width}px`).toBeGreaterThan(0);
+  }
+});
+
 for (const vp of viewports) {
   for (const path of paths) {
     test(`${path} fits a ${vp.width}px screen`, async ({ page }) => {

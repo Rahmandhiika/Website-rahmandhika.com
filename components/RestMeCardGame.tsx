@@ -7,7 +7,7 @@ export function RestMeCardGame() {
   const start = useRef<{ x: number; y: number } | null>(null);
   const dragged = useRef(false);
   const [offset, setOffset] = useState<{ x: number; y: number } | null>(null);
-  const [result, setResult] = useState<"ready" | "missed" | "served">("ready");
+  const [result, setResult] = useState<"ready" | "missed" | "served" | "replayed">("ready");
   const served = result === "served";
 
   function grab(event: PointerEvent<HTMLButtonElement>) {
@@ -65,14 +65,15 @@ export function RestMeCardGame() {
           onPointerDown={grab} onPointerMove={move} onPointerUp={drop} onPointerCancel={resetDrag} onLostPointerCapture={resetDrag}
           onClick={(event) => {
             if (event.detail > 0 && dragged.current) return;
-            setResult(served ? "ready" : "served");
+            setResult(served ? "replayed" : "served");
           }}
           aria-label={served ? "Play again" : "Serve burger"}
+          data-dragging={offset !== null || undefined}
           className={`absolute right-[6.6%] top-[67%] z-10 min-h-11 touch-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white ${served
             ? "rounded-full bg-yellow px-4 text-sm font-bold text-ink"
             : "aspect-[27/20] w-[16.3%] min-w-11 cursor-grab rounded-xl active:cursor-grabbing"}`}
           style={offset ? { transform: `translate(${offset.x}px, ${offset.y}px)` } : undefined}>
-          {served ? "Play again" : <span aria-hidden="true" className="restme-dish pointer-events-none absolute inset-0 bg-[url('/work/restme/card-dish.webp')] bg-contain bg-center bg-no-repeat" />}
+          {served ? "Play again" : <span aria-hidden="true" data-replay={result === "replayed" || undefined} className="restme-dish pointer-events-none absolute inset-0 bg-[url('/work/restme/card-dish.webp')] bg-contain bg-center bg-no-repeat" />}
         </button>
       </div>
       <p aria-live="polite" className="px-3 py-2.5 text-center text-sm font-bold text-white">

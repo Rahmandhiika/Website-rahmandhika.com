@@ -64,7 +64,10 @@ test("RestMe hover lifts the card and animates the serving cues", async ({ page 
   const dish = burger.locator(".restme-dish");
   const progress = card.locator(".restme-order-progress");
 
-  await card.getByRole("heading", { name: "RestMe" }).hover();
+  const heading = card.getByRole("heading", { name: "RestMe" });
+  await expect(heading).toHaveCSS("text-decoration-line", "none");
+  await card.getByTestId("restme-monster").hover();
+  await expect(heading).toHaveCSS("text-decoration-line", "underline");
   await expect(card).toHaveCSS("translate", "0px -1px");
   await expect(dish).toHaveCSS("animation-name", "restme-dish-float");
   await expect(progress).toHaveCSS("animation-name", "restme-order-drain");
@@ -105,7 +108,9 @@ test("RestMe can serve and replay in the portfolio card", async ({ page }) => {
   await page.mouse.up();
   await expect(preview.getByText("Burger served!")).toBeVisible();
 
+  await page.getByRole("button", { name: "All", exact: true }).hover();
   await preview.getByRole("button", { name: "Play again" }).press("Enter");
+  await expect(burger.locator(".restme-dish")).toHaveCSS("animation-name", "restme-dish-float");
   await burger.press("Space");
   await expect(preview.getByText("Burger served!")).toBeVisible();
   await card.getByRole("link").click();
@@ -119,6 +124,9 @@ test("RestMe can be served with a tap on a touch screen", async ({ browser }) =>
     const preview = phone.getByRole("group", { name: "RestMe playable preview" });
     await preview.getByRole("button", { name: "Serve burger" }).tap();
     await expect(preview.getByText("Burger served!")).toBeVisible();
+    await preview.getByRole("button", { name: "Play again" }).tap();
+    const dish = preview.getByRole("button", { name: "Serve burger" }).locator(".restme-dish");
+    await expect(dish).toHaveCSS("animation-name", "restme-dish-float");
   } finally {
     await phone.close();
   }

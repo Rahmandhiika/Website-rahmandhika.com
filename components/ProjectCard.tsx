@@ -29,9 +29,9 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
   return (
     <article aria-labelledby={id} className="group">
       {playable ? (
-        <div className={`restme-card ${cardStyle} motion-safe:transition-transform motion-safe:hover:-translate-y-px`}>
+        <div className={`restme-card ${cardStyle} hover:[&_h3]:underline motion-safe:transition-transform motion-safe:hover:-translate-y-px`}>
           <RestMeCardGame />
-          <Link href="/work/restme" className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink hover:[&_h3]:underline">
+          <Link href="/work/restme" className="rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink focus-visible:[&_h3]:underline">
             {details}
           </Link>
         </div>

@@ -178,11 +178,6 @@
     animation: restme-dish-float 1.4s ease-in-out 3;
   }
 
-  .restme-card button:active .restme-dish,
-  .restme-card button[style] .restme-dish {
-    animation: none;
-  }
-
   .restme-card:hover .restme-order-progress {
     animation: restme-order-drain 4.2s linear forwards;
   }
@@ -198,6 +193,17 @@
   .stride-card-phone:hover .stride-card-screen {
     transform: translate(var(--lift-x, 0%), -18%) rotate(var(--lift-angle, 0deg)) scale(1.06);
     box-shadow: 0 17px 28px rgb(14 37 78 / 27%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .restme-dish[data-replay] {
+    animation: restme-dish-float 1.4s ease-in-out 3;
+  }
+
+  .restme-card button:active .restme-dish,
+  .restme-card button[data-dragging] .restme-dish {
+    animation: none;
   }
 }
 

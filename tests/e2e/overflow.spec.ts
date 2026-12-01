@@ -7,28 +7,37 @@ const viewports = [
   { width: 1440, height: 900 },
 ];
 
-test("Stride’s alert rises past its card on hover and keyboard focus", async ({ page }) => {
+test("Stride’s three screens fan out on hover and keyboard focus", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#work");
-  const card = page.getByRole("article", { name: "Stride" });
-  const link = card.getByRole("link");
-  const alert = card.getByRole("img", { name: /rider is off route/i });
-  const topOffset = () => alert.evaluate((img) =>
-    img.getBoundingClientRect().top - img.closest("a")!.getBoundingClientRect().top
-  );
+  const link = page.getByRole("article", { name: "Stride" }).getByRole("link");
+  const phones = link.locator(".stride-card-phone");
+  await expect(phones).toHaveCount(3);
 
-  expect(await topOffset()).toBeGreaterThan(0);
+  const positions = () => phones.evaluateAll((images) => images.map((img) => {
+    const phone = img.getBoundingClientRect();
+    const card = img.closest("a")!.getBoundingClientRect();
+    return { x: phone.x + phone.width / 2 - card.x, y: phone.top - card.top };
+  }));
+
+  const resting = await positions();
   await link.hover();
-  await expect.poll(topOffset).toBeLessThan(0);
+  await expect.poll(async () => {
+    const [left, center, right] = await positions();
+    return left.x < resting[0].x - 8 && left.y < resting[0].y - 8
+      && Math.abs(center.x - resting[1].x) < 2 && center.y < 0
+      && right.x > resting[2].x + 8 && right.y < resting[2].y - 8;
+  }).toBe(true);
+
   await page.getByRole("button", { name: "All", exact: true }).hover();
-  await expect.poll(topOffset).toBeGreaterThan(0);
+  await expect.poll(positions).toEqual(resting);
   await page.keyboard.press("Tab");
   await link.focus();
-  await expect.poll(topOffset).toBeLessThan(0);
+  await expect.poll(async () => (await positions())[1].y).toBeLessThan(0);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await link.hover();
-  await expect.poll(topOffset).toBeGreaterThan(0);
+  await expect.poll(positions).toEqual(resting);
 });
 
 test("BadminKuy’s title fits on one line across viewport sizes", async ({ page }) => {

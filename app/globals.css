@@ -109,33 +109,69 @@
   box-shadow: none;
 }
 
-.stride-tour-screen {
-  transform: translateY(8%);
+.stride-card-art {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 50% 25%, #eef5ff 10%, #d8e6fb 74%, #b4ccef);
+}
+
+.stride-card-phone {
+  position: absolute;
+  top: 13%;
+  width: 26%;
+  height: auto;
+  border: clamp(2px, 0.45vw, 5px) solid #192131;
+  border-radius: 15% / 7%;
+  background: #192131;
+  box-shadow: 0 9px 18px rgb(14 37 78 / 24%);
+  transform: rotate(var(--rest-angle, 0deg));
+  pointer-events: none;
+}
+
+.stride-card-phone[data-position="left"] {
+  --rest-angle: -10deg;
+  --hover-x: -15%;
+  --hover-y: -24%;
+  --hover-angle: -15deg;
+  left: 15%;
+  top: 17%;
+}
+
+.stride-card-phone[data-position="center"] {
+  --hover-x: 0%;
+  --hover-y: -32%;
+  --hover-angle: 0deg;
+  left: 37%;
+  z-index: 1;
+}
+
+.stride-card-phone[data-position="right"] {
+  --rest-angle: 10deg;
+  --hover-x: 15%;
+  --hover-y: -24%;
+  --hover-angle: 15deg;
+  left: 59%;
+  top: 17%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .stride-card-art :is(.stride-alert-screen, .stride-tour-screen) {
-    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms ease;
+  .stride-card-phone {
+    transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 420ms ease;
   }
 
-  .project-card-link:focus-visible .stride-card-art .stride-alert-screen {
-    transform: translateY(-18%) rotate(-5deg) scale(1.12);
-    box-shadow: 0 16px 30px rgb(9 24 50 / 32%);
-  }
-
-  .project-card-link:focus-visible .stride-card-art .stride-tour-screen {
-    transform: translate(9%, 7%) rotate(4deg);
+  .project-card-link:focus-visible .stride-card-phone {
+    transform: translate(var(--hover-x), var(--hover-y)) rotate(var(--hover-angle)) scale(1.04);
+    box-shadow: 0 17px 28px rgb(14 37 78 / 27%);
   }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .project-card-link:hover .stride-card-art .stride-alert-screen {
-    transform: translateY(-18%) rotate(-5deg) scale(1.12);
-    box-shadow: 0 16px 30px rgb(9 24 50 / 32%);
-  }
-
-  .project-card-link:hover .stride-card-art .stride-tour-screen {
-    transform: translate(9%, 7%) rotate(4deg);
+  .project-card-link:hover .stride-card-phone {
+    transform: translate(var(--hover-x), var(--hover-y)) rotate(var(--hover-angle)) scale(1.04);
+    box-shadow: 0 17px 28px rgb(14 37 78 / 27%);
   }
 }
 

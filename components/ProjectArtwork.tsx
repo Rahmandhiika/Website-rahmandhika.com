@@ -2,6 +2,12 @@ import Image from "next/image";
 import { projectArtwork } from "@/content/project-artwork";
 import type { Project } from "@/content/types";
 
+const strideCardScreens = [
+  { position: "left", src: "navigation-light", width: 402, height: 874, alt: "Live group positions on the Stride navigation map" },
+  { position: "center", src: "offline-prompt", width: 302, height: 656, alt: "Stride prompts riders to switch to offline mode" },
+  { position: "right", src: "off-route", width: 402, height: 874, alt: "Stride warns that a rider is off route" },
+] as const;
+
 export function ProjectArtwork({
   project,
   small = false,
@@ -12,10 +18,20 @@ export function ProjectArtwork({
   detail?: boolean;
 }) {
   const images = projectArtwork(project);
+  if (project.slug === "stride" && !detail) {
+    return (
+      <div className="stride-card-art">
+        {strideCardScreens.map(({ position, src, width, height, alt }) => (
+          <Image key={position} data-position={position} src={`/work/stride/${src}.webp`} alt={alt}
+            width={width} height={height} sizes="(min-width: 768px) 150px, 25vw" className="stride-card-phone" />
+        ))}
+      </div>
+    );
+  }
   if (project.slug === "stride") {
     const [tour, alert] = images;
     return (
-      <div className={`relative isolate grid aspect-[4/3] grid-cols-[0.42fr_1fr_0.8fr] grid-rows-[minmax(0,1fr)] items-center gap-[4%] rounded-[20px] bg-[#0e254e] px-[7%] py-[5%] ${detail ? "" : "stride-card-art"}`}>
+      <div className="relative isolate grid aspect-[4/3] grid-cols-[0.42fr_1fr_0.8fr] grid-rows-[minmax(0,1fr)] items-center gap-[4%] rounded-[20px] bg-[#0e254e] px-[7%] py-[5%]">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
           <div className="absolute -left-[8%] top-[58%] h-[58%] w-[120%] -rotate-12 border-y border-white/15 bg-[#204f9b]" />
         </div>
@@ -23,7 +39,7 @@ export function ProjectArtwork({
         {[alert, tour].map((shot, index) => (
           <Image key={shot.src} src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(min-width: 1024px) 200px, 30vw"
             loading={detail ? "eager" : undefined} fetchPriority={detail && index === 0 ? "high" : undefined}
-            className={`mx-auto w-auto max-w-full rounded-[9%] border-2 border-[#101827] object-contain shadow-xl sm:border-[3px] ${index === 0 ? "stride-alert-screen z-10 h-full" : "stride-tour-screen h-[80%]"}`} />
+            className={`mx-auto w-auto max-w-full rounded-[9%] border-2 border-[#101827] object-contain shadow-xl sm:border-[3px] ${index === 0 ? "z-10 h-full" : "h-[80%] translate-y-[8%]"}`} />
         ))}
       </div>
     );

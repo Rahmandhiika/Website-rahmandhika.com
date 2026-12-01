@@ -7,7 +7,7 @@ export function RestMeCardGame() {
   const start = useRef<{ x: number; y: number } | null>(null);
   const dragged = useRef(false);
   const [offset, setOffset] = useState<{ x: number; y: number } | null>(null);
-  const [result, setResult] = useState<"ready" | "missed" | "served" | "replayed">("ready");
+  const [result, setResult] = useState<"ready" | "missed" | "served">("ready");
   const served = result === "served";
 
   function grab(event: PointerEvent<HTMLButtonElement>) {
@@ -54,7 +54,7 @@ export function RestMeCardGame() {
           : "bg-[url('/work/restme/card-waiting.webp')]"}`} />
         {!served && <div aria-hidden="true" className="absolute left-[28.3%] top-[8.6%] w-[32%]">
           <div className="mx-auto mb-[2%] aspect-[14/1] w-[94%] overflow-hidden rounded-full bg-[#aeaeae]">
-            <div className="restme-order-progress h-full w-[73%] origin-left bg-[#fff13b]" />
+            <div className="restme-order-progress h-full origin-left bg-[#fff13b]" />
           </div>
           <div className="relative aspect-[2.64/1] bg-[url('/work/restme/card-order.webp')] bg-size-[100%_100%] bg-no-repeat">
             <div className="absolute left-[38%] top-[8%] aspect-[225/230] w-[24%] bg-[url('/work/restme/card-order-burger.webp')] bg-contain bg-no-repeat" />
@@ -65,7 +65,7 @@ export function RestMeCardGame() {
           onPointerDown={grab} onPointerMove={move} onPointerUp={drop} onPointerCancel={resetDrag} onLostPointerCapture={resetDrag}
           onClick={(event) => {
             if (event.detail > 0 && dragged.current) return;
-            setResult(served ? "replayed" : "served");
+            setResult(served ? "ready" : "served");
           }}
           aria-label={served ? "Play again" : "Serve burger"}
           data-dragging={offset !== null || undefined}
@@ -73,7 +73,7 @@ export function RestMeCardGame() {
             ? "rounded-full bg-yellow px-4 text-sm font-bold text-ink"
             : "aspect-[27/20] w-[16.3%] min-w-11 cursor-grab rounded-xl active:cursor-grabbing"}`}
           style={offset ? { transform: `translate(${offset.x}px, ${offset.y}px)` } : undefined}>
-          {served ? "Play again" : <span aria-hidden="true" data-replay={result === "replayed" || undefined} className="restme-dish pointer-events-none absolute inset-0 bg-[url('/work/restme/card-dish.webp')] bg-contain bg-center bg-no-repeat" />}
+          {served ? "Play again" : <span aria-hidden="true" className="restme-dish pointer-events-none absolute inset-0 bg-[url('/work/restme/card-dish.webp')] bg-contain bg-center bg-no-repeat" />}
         </button>
       </div>
       <p aria-live="polite" className="px-3 py-2.5 text-center text-sm font-bold text-white">

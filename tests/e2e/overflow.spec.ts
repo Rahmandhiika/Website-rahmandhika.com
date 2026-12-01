@@ -56,7 +56,7 @@ test("Stride lifts each screen individually after a subtle card hover", async ({
   )).toBe(true);
 });
 
-test("RestMe hover lifts the card and animates the serving cues", async ({ page }) => {
+test("RestMe loops its serving cues at rest and lifts on hover", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#work");
   const card = page.getByRole("article", { name: "RestMe" }).locator(".restme-card");
@@ -66,6 +66,21 @@ test("RestMe hover lifts the card and animates the serving cues", async ({ page 
 
   const heading = card.getByRole("heading", { name: "RestMe" });
   await expect(heading).toHaveCSS("text-decoration-line", "none");
+  await expect(dish).toHaveCSS("animation-iteration-count", "infinite");
+  await expect(progress).toHaveCSS("animation-iteration-count", "infinite");
+  const barWidths = await progress.evaluate((bar) => {
+    const [animation] = bar.getAnimations();
+    const duration = animation.effect!.getComputedTiming().duration as number;
+    animation.pause();
+    return [0, 0.5, 0.98, 1.01].map((cycle) => {
+      animation.currentTime = duration * cycle;
+      return new DOMMatrix(getComputedStyle(bar).transform).a;
+    });
+  });
+  expect(barWidths[0]).toBe(1);
+  expect(barWidths[1]).toBeGreaterThan(0);
+  expect(barWidths[1]).toBeLessThan(1);
+  expect(barWidths.slice(2)).toEqual([0, 1]);
   await card.getByTestId("restme-monster").hover();
   await expect(heading).toHaveCSS("text-decoration-line", "underline");
   await expect(card).toHaveCSS("translate", "0px -1px");
@@ -122,10 +137,12 @@ test("RestMe can be served with a tap on a touch screen", async ({ browser }) =>
   try {
     await phone.goto("/#work");
     const preview = phone.getByRole("group", { name: "RestMe playable preview" });
-    await preview.getByRole("button", { name: "Serve burger" }).tap();
+    const burger = preview.getByRole("button", { name: "Serve burger" });
+    const dish = burger.locator(".restme-dish");
+    await expect(dish).toHaveCSS("animation-iteration-count", "infinite");
+    await burger.tap();
     await expect(preview.getByText("Burger served!")).toBeVisible();
     await preview.getByRole("button", { name: "Play again" }).tap();
-    const dish = preview.getByRole("button", { name: "Serve burger" }).locator(".restme-dish");
     await expect(dish).toHaveCSS("animation-name", "restme-dish-float");
   } finally {
     await phone.close();

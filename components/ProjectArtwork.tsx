@@ -15,13 +15,15 @@ export function ProjectArtwork({
   if (project.slug === "stride") {
     const [tour, alert] = images;
     return (
-      <div className="relative isolate grid aspect-[4/3] grid-cols-[0.42fr_1fr_0.8fr] grid-rows-[minmax(0,1fr)] items-center gap-[4%] overflow-hidden rounded-[20px] bg-[#0e254e] px-[7%] py-[5%]">
-        <div aria-hidden="true" className="pointer-events-none absolute -left-[8%] top-[58%] -z-10 h-[58%] w-[120%] -rotate-12 border-y border-white/15 bg-[#204f9b]" />
+      <div className={`relative isolate grid aspect-[4/3] grid-cols-[0.42fr_1fr_0.8fr] grid-rows-[minmax(0,1fr)] items-center gap-[4%] rounded-[20px] bg-[#0e254e] px-[7%] py-[5%] ${detail ? "" : "stride-card-art"}`}>
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
+          <div className="absolute -left-[8%] top-[58%] h-[58%] w-[120%] -rotate-12 border-y border-white/15 bg-[#204f9b]" />
+        </div>
         <Image src="/work/stride/app-icon.webp" alt="Stride app icon" width={192} height={192} sizes="(min-width: 1024px) 80px, 56px" className="self-start rounded-[23%] shadow-lg" />
         {[alert, tour].map((shot, index) => (
           <Image key={shot.src} src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(min-width: 1024px) 200px, 30vw"
             loading={detail ? "eager" : undefined} fetchPriority={detail && index === 0 ? "high" : undefined}
-            className={`mx-auto w-auto max-w-full rounded-[9%] border-2 border-[#101827] object-contain shadow-xl sm:border-[3px] ${index === 0 ? "h-full" : "h-[80%] translate-y-[8%]"}`} />
+            className={`mx-auto w-auto max-w-full rounded-[9%] border-2 border-[#101827] object-contain shadow-xl sm:border-[3px] ${index === 0 ? "stride-alert-screen z-10 h-full" : "stride-tour-screen h-[80%]"}`} />
         ))}
       </div>
     );

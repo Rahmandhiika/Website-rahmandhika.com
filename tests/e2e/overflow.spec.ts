@@ -7,6 +7,30 @@ const viewports = [
   { width: 1440, height: 900 },
 ];
 
+test("Stride’s alert rises past its card on hover and keyboard focus", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#work");
+  const card = page.getByRole("article", { name: "Stride" });
+  const link = card.getByRole("link");
+  const alert = card.getByRole("img", { name: /rider is off route/i });
+  const topOffset = () => alert.evaluate((img) =>
+    img.getBoundingClientRect().top - img.closest("a")!.getBoundingClientRect().top
+  );
+
+  expect(await topOffset()).toBeGreaterThan(0);
+  await link.hover();
+  await expect.poll(topOffset).toBeLessThan(0);
+  await page.getByRole("button", { name: "All", exact: true }).hover();
+  await expect.poll(topOffset).toBeGreaterThan(0);
+  await page.keyboard.press("Tab");
+  await link.focus();
+  await expect.poll(topOffset).toBeLessThan(0);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await link.hover();
+  await expect.poll(topOffset).toBeGreaterThan(0);
+});
+
 test("BadminKuy’s title fits on one line across viewport sizes", async ({ page }) => {
   await page.goto("/work/badminkuy");
   await page.evaluate(() => document.fonts.ready);

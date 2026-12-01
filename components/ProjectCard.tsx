@@ -8,7 +8,7 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
   const large = size === "large";
   return (
     <article aria-labelledby={id} className="group">
-      <Link href={`/work/${project.slug}`} className="flex h-full flex-col gap-5 rounded-[32px] border-2 border-ink bg-white p-4 transition-transform motion-safe:hover:-translate-y-1 md:p-5">
+      <Link href={`/work/${project.slug}`} className="project-card-link flex h-full flex-col gap-5 rounded-[32px] border-2 border-ink bg-white p-4 transition-transform motion-safe:hover:-translate-y-1 md:p-5">
         <ProjectArtwork project={project} small={!large} />
         <div className="flex flex-col gap-3">
           <h3 id={id} className={`font-display uppercase leading-none ${large ? "text-3xl md:text-4xl" : "text-2xl"}`}>

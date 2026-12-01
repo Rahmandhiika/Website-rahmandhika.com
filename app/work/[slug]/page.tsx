@@ -40,6 +40,11 @@ export default async function ProjectPage({ params }: Props) {
             </div>
             <p className="font-display text-xl uppercase text-orange md:text-2xl">{project.subtitle}</p>
             <StoryCard story={project.story} chips={project.chips} stats={project.stats} />
+            {project.appStoreUrl && (
+              <a href={project.appStoreUrl} className="w-fit font-bold underline decoration-2 underline-offset-4">
+                View on the App Store →
+              </a>
+            )}
           </div>
           <div className={`relative min-w-0 rounded-[40px] p-6 md:-rotate-2 md:p-8 ${accentBg[project.accent]}`}>
             <div className="flex flex-col gap-6 md:rotate-2">

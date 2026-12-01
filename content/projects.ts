@@ -1,13 +1,14 @@
 import type { Project } from "./types";
 
-// Copied verbatim from the "Porto 2026" slides in Figma (Page 1, frames 05-15).
+// Project summaries are shared with the portfolio slides in Figma.
 export const projects: Project[] = [
   {
     "slug": "stride",
     "title": "Stride",
     "subtitle": "Group ride companion app",
     "oneLiner": "On a group motorcycle tour, riders get split up and lose signal.",
-    "story": "On a group motorcycle tour, riders get split up and lose signal. Stride keeps the whole group on one map, warns anyone who drifts off route, and keeps everyone talking even without signal. I was the Product Designer: I led the UI and design system, interviewed riders, and tested it on a real tour.",
+    "story": "On a group motorcycle tour, riders can get split up and lose signal. Stride helps riders stay together and talk offline. I led the UI and design system. Our team interviewed eight people during research and spoke with two more during a field test on a group ride.",
+    "appStoreUrl": "https://apps.apple.com/id/app/stride-touring-app/id6835531980",
     "chips": {
       "role": "Product Designer",
       "period": "Sep 2026 – now",
@@ -25,8 +26,8 @@ export const projects: Project[] = [
         "label": "Real tour test"
       },
       {
-        "value": "Beta",
-        "label": "In beta testing"
+        "value": "Live",
+        "label": "On the App Store"
       }
     ],
     "footerLeft": "Product Design",
@@ -62,7 +63,7 @@ export const projects: Project[] = [
     "title": "ChainGO",
     "subtitle": "Fruit delivery monitoring",
     "oneLiner": "Fruit often spoils on the way to the store, and nobody finds out until it arrives.",
-    "story": "Fruit often spoils on the way to the store, and nobody finds out until it arrives. ChainGO puts sensors in each fruit crate on the truck and shows its temperature, humidity, and ripeness live. Our 6-person team, TariOT, built it in 20 days. I designed the Mac dashboard the head office uses and helped code it in SwiftUI.",
+    "story": "ChainGO uses sensors to monitor fruit in transit and shows temperature, humidity, and ripeness on a Mac dashboard. Our six-person team built it in 20 days. I designed the dashboard and helped build reusable SwiftUI components.",
     "chips": {
       "role": "Designer + SwiftUI",
       "period": "Jul – Aug 2026",
@@ -264,8 +265,8 @@ export const projects: Project[] = [
     "slug": "trivoi",
     "title": "TriVoi",
     "subtitle": "Voice + karaoke prototype",
-    "oneLiner": "My first solo project at the Academy: a voice interaction concept, built from scratch with no step-by-step guide.",
-    "story": "My first solo project at the Academy: a voice interaction concept, built from scratch with no step-by-step guide. A top-down 2D world where each teammate appears as a pixel-art character, and you record your voice or sing karaoke. I made the concept, drew every character and pose, and designed the interactive prototype.",
+    "oneLiner": "A voice and karaoke prototype set in a top-down pixel-art world.",
+    "story": "TriVoi is my first solo project at the Academy. I designed a voice and karaoke prototype set in a top-down world. I created six pixel-art characters in Aseprite by tracing references I made with Gemini. Four are shown here.",
     "chips": {
       "role": "Solo designer",
       "period": "Mar – Apr 2026",
@@ -285,7 +286,7 @@ export const projects: Project[] = [
       },
       {
         "value": "6",
-        "label": "Characters drawn"
+        "label": "Pixel-art characters"
       }
     ],
     "footerLeft": "UI/UX Design",
@@ -314,7 +315,7 @@ export const projects: Project[] = [
     "title": "Cashier System",
     "subtitle": "Live client project · Retail",
     "oneLiner": "A family-owned retail business with several branches ran its sales by hand.",
-    "story": "A family-owned retail business with several branches ran its sales by hand. On a paid contract, I designed the cashier and stock system and built its front end with a back-end developer. It has run in their stores since August 2026, and I handle deployment and fixes. The client now has me leading the UI on a second system for their gym.",
+    "story": "I refined the front end of a retail cashier and inventory system that has been live since August 2026. For the same client, I designed a gym cashier and membership system in Figma and worked on its front end. Both are live. My tickets can involve front-end or back-end changes.",
     "chips": {
       "role": "Designer + Front-End",
       "period": "Jul 2026 – now",
@@ -335,7 +336,7 @@ export const projects: Project[] = [
       },
       {
         "value": "2",
-        "label": "Systems, same client"
+        "label": "Live systems"
       }
     ],
     "footerLeft": "Client Work",

@@ -24,9 +24,13 @@ describe("project pages", () => {
   test("stride page shows title, story, chips, stats and links to the other 8", async () => {
     render(await Page(params("stride")));
     expect(screen.getByRole("heading", { level: 1, name: "Stride" })).toBeInTheDocument();
-    expect(screen.getByText(/On a group motorcycle tour/)).toBeInTheDocument();
+    expect(screen.getByText(/interviewed eight people during research and spoke with two more during a field test/)).toBeInTheDocument();
     expect(screen.getByText("Product Designer")).toBeInTheDocument();
-    expect(screen.getByText("In beta testing")).toBeInTheDocument();
+    expect(screen.getByText("On the App Store")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /view on the app store/i })).toHaveAttribute(
+      "href",
+      "https://apps.apple.com/id/app/stride-touring-app/id6835531980",
+    );
     const more = within(screen.getByRole("navigation", { name: "More work" }));
     const hrefs = more.getAllByRole("link").map((a) => a.getAttribute("href"));
     expect(hrefs).toHaveLength(8);

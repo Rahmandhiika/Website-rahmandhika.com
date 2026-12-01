@@ -9,6 +9,7 @@ export type Project = {
   subtitle: string;
   oneLiner: string;
   story: string;
+  appStoreUrl?: string;
   chips: Chips;
   stats: Stat[];
   footerLeft: string;

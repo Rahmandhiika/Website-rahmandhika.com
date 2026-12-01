@@ -53,6 +53,48 @@ test("Stride lifts each screen individually after a subtle card hover", async ({
   await expect.poll(positions).toEqual(resting);
 });
 
+test("RestMe can serve and replay in the portfolio card", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#work");
+  const card = page.getByRole("article", { name: "RestMe" });
+  const preview = card.getByRole("group", { name: "RestMe playable preview" });
+  const burger = preview.getByRole("button", { name: "Serve burger" });
+  await preview.scrollIntoViewIfNeeded();
+  const kitchen = (await preview.boundingBox())!;
+  const plate = (await burger.boundingBox())!;
+  const origin = { x: plate.x + plate.width / 2, y: plate.y + plate.height / 2 };
+
+  await page.mouse.move(origin.x, origin.y);
+  await page.mouse.down();
+  await page.mouse.move(kitchen.x + kitchen.width * 0.15, kitchen.y + kitchen.height * 0.7, { steps: 6 });
+  await page.mouse.up();
+  await expect(preview.getByText("Drop the burger on the monster to serve it.")).toBeVisible();
+
+  await page.mouse.move(origin.x, origin.y);
+  await page.mouse.down();
+  await page.mouse.move(kitchen.x + kitchen.width * 0.405, kitchen.y + kitchen.height * 0.345, { steps: 8 });
+  await page.mouse.up();
+  await expect(preview.getByText("Burger served!")).toBeVisible();
+
+  await preview.getByRole("button", { name: "Play again" }).press("Enter");
+  await burger.press("Space");
+  await expect(preview.getByText("Burger served!")).toBeVisible();
+  await card.getByRole("link").click();
+  await expect(page).toHaveURL(/\/work\/restme$/);
+});
+
+test("RestMe can be served with a tap on a touch screen", async ({ browser }) => {
+  const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  try {
+    await phone.goto("/#work");
+    const preview = phone.getByRole("group", { name: "RestMe playable preview" });
+    await preview.getByRole("button", { name: "Serve burger" }).tap();
+    await expect(preview.getByText("Burger served!")).toBeVisible();
+  } finally {
+    await phone.close();
+  }
+});
+
 test("BadminKuy’s title fits on one line across viewport sizes", async ({ page }) => {
   await page.goto("/work/badminkuy");
   await page.evaluate(() => document.fonts.ready);

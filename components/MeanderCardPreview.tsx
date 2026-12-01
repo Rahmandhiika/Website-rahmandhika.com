@@ -58,7 +58,9 @@ export function MeanderCardPreview() {
             <button type="button" onClick={() => setStage(stage === "route" ? "map" : "route")} className="min-h-11 rounded-lg px-2 text-xs font-bold hover:bg-white focus-visible:outline-2">
               ← {stage === "route" ? "Map" : "Quests"}
             </button>
-            <p ref={(element) => { stageHeading.current = element; }} tabIndex={-1} className="text-sm font-bold">The Breeze BSD</p>
+            <p ref={(element) => { stageHeading.current = element; }} tabIndex={-1} className="text-center text-sm leading-tight font-bold">
+              {stage === "result" ? "Apple Developer Academy" : "The Breeze BSD"}
+            </p>
             <span className="shrink-0 text-xs font-bold">{completed} / {stops.length} found</span>
           </header>
 
@@ -95,11 +97,13 @@ export function MeanderCardPreview() {
               </button>
             </div>
           ) : (
-            <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-3">
-              <h4 className="font-bold">Your photo strip</h4>
-              <div className="relative w-20 shrink-0 rotate-[2.68deg] xl:w-24">
-                <Image src="/work/meander/card-photo-strip.webp" alt="Original Meander quest reward with three photos in a tall blue strip with pink and yellow decorations" width={500} height={1499} sizes="(min-width: 1280px) 96px, 80px" className="h-auto w-full rounded-[14%/4.7%] shadow-md" />
-                <span aria-hidden="true" className="absolute -top-1 left-[38%] h-3 w-[29%] rotate-4 rounded-[2px] bg-[#f4d51f]/90" />
+            <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-2">
+              <h4 className="text-center text-lg leading-snug font-bold sm:text-xl">Your photo strip</h4>
+              <div className="grid place-items-center [container-type:size]">
+                <div className="relative w-[min(124px,calc((100cqh-14px)/3))] rotate-[2.68deg]">
+                  <Image src="/work/meander/card-photo-strip.webp" alt="Original Meander quest reward with three photos in a tall blue strip with pink and yellow decorations" width={500} height={1499} sizes="124px" className="h-auto w-full rounded-[14%/4.7%] shadow-md" />
+                  <span aria-hidden="true" className="absolute -top-1 left-[38%] h-3 w-[29%] rotate-4 rounded-[2px] bg-[#f4d51f]/90" />
+                </div>
               </div>
             </div>
           )}

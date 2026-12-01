@@ -269,6 +269,7 @@ test("Meander starts at the Academy pin and turns the three quest photos into a 
   }
 
   await preview.getByRole("button", { name: "View result" }).click();
+  await expect(preview.getByText("Apple Developer Academy", { exact: true })).toBeVisible();
   await expect(preview.getByRole("heading", { name: "Your photo strip" })).toBeVisible();
   const photoStrip = preview.getByRole("img", { name: /Original Meander quest reward/ });
   await expect(photoStrip).toBeVisible();

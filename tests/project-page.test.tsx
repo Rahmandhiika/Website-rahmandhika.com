@@ -82,6 +82,14 @@ describe("project pages", () => {
     expect(within(caseStudy).getByRole("link", { name: /full-size Meander quest comparison/i })).toHaveAttribute("href", "/work/meander/feedback.webp");
   });
 
+  test("shows BadminKuy’s solo serving indicator separately from its team concept", async () => {
+    render(await Page(params("badminkuy")));
+    expect(screen.getByRole("region", { name: /from two iphones to one/i })).toBeInTheDocument();
+    const serve = screen.getByRole("region", { name: /who serves next/i });
+    expect(within(serve).getByRole("img", { name: /Service dari Kiri/i })).toBeInTheDocument();
+    expect(within(serve).getByRole("img", { name: /Service dari Kanan/i })).toBeInTheDocument();
+  });
+
   test("unknown slug calls notFound", async () => {
     await expect(Page(params("nope"))).rejects.toThrow("NEXT_NOT_FOUND");
     expect(notFound).toHaveBeenCalled();

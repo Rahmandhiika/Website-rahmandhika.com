@@ -161,9 +161,9 @@ export const projects: Project[] = [
     "title": "BadminKuy",
     "subtitle": "Hands-free badminton scoring",
     "oneLiner": "Keep score on an iPhone during badminton using hand gestures.",
-    "story": "Casual badminton players lose track of the score mid-rally. BadminKuy keeps score without touching the phone: a player shows a hand sign and the iPhone camera reads it. In a 6-person team I was Project Manager and Designer. Later, working solo, I learned SwiftUI from zero and built a feature that shows which side serves next.",
+    "story": "BadminKuy helps doubles players keep score with hand gestures. I handled project management and design in the team challenge. In a later solo Tech challenge, I built a SwiftUI feature that shows who serves next and from which side.",
     "chips": {
-      "role": "PM, Designer, iOS Dev",
+      "role": "Team PM & Designer · Solo SwiftUI",
       "period": "Apr – May 2026",
       "tools": [
         "SwiftUI",

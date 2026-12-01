@@ -62,6 +62,7 @@ test("RestMe can serve and replay in the portfolio card", async ({ page }) => {
   await preview.scrollIntoViewIfNeeded();
   const kitchen = (await preview.boundingBox())!;
   const plate = (await burger.boundingBox())!;
+  const monster = (await preview.getByTestId("restme-monster").boundingBox())!;
   const origin = { x: plate.x + plate.width / 2, y: plate.y + plate.height / 2 };
 
   await page.mouse.move(origin.x, origin.y);
@@ -72,7 +73,7 @@ test("RestMe can serve and replay in the portfolio card", async ({ page }) => {
 
   await page.mouse.move(origin.x, origin.y);
   await page.mouse.down();
-  await page.mouse.move(kitchen.x + kitchen.width * 0.405, kitchen.y + kitchen.height * 0.345, { steps: 8 });
+  await page.mouse.move(monster.x + monster.width / 2, monster.y + monster.height / 2, { steps: 8 });
   await page.mouse.up();
   await expect(preview.getByText("Burger served!")).toBeVisible();
 

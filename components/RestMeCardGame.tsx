@@ -45,25 +45,37 @@ export function RestMeCardGame() {
 
   return (
     <div role="group" aria-label="RestMe playable preview"
-      className="relative isolate aspect-[4/3] shrink-0 overflow-hidden rounded-[20px] border border-ink/20 bg-[#683b2c] bg-[url('/work/restme/card-kitchen.webp')] bg-cover bg-center">
-      <div ref={monster} aria-hidden="true"
-        className="absolute left-[28%] top-[19%] h-[31%] w-[25%] rounded-full bg-[url('/work/restme/card-monster.webp')] bg-contain bg-center bg-no-repeat"
-        style={{ imageRendering: "pixelated" }} />
-      {served && <span aria-hidden="true" className="absolute left-[46%] top-[13%] rounded-lg bg-white px-2 py-1 font-bold text-[#87350c]">♥</span>}
-      <button type="button"
-        onPointerDown={grab} onPointerMove={move} onPointerUp={drop} onPointerCancel={resetDrag} onLostPointerCapture={resetDrag}
-        onClick={(event) => {
-          if (event.detail > 0 && dragged.current) return;
-          setResult(served ? "ready" : "served");
-        }}
-        aria-label={served ? "Play again" : "Serve burger"}
-        className={`absolute z-10 touch-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${served
-          ? "bottom-[25%] right-[10%] min-h-11 rounded-full bg-yellow px-4 text-sm font-bold text-ink"
-          : "bottom-[22%] right-[12%] aspect-square w-[25%] max-w-28 cursor-grab rounded-xl bg-[url('/work/restme/card-burger.webp')] bg-contain bg-center bg-no-repeat active:cursor-grabbing"}`}
-        style={offset ? { transform: `translate(${offset.x}px, ${offset.y}px)`, imageRendering: "pixelated" } : { imageRendering: "pixelated" }}>
-        {served && "Play again"}
-      </button>
-      <p aria-live="polite" className="absolute inset-x-0 bottom-0 bg-[#20150f] px-3 py-2.5 text-center text-sm font-bold text-white">
+      className="shrink-0 overflow-hidden rounded-[20px] border border-ink/20 bg-[#20150f]">
+      <div className="relative isolate aspect-[655/488] bg-[#683b2c] bg-[url('/work/restme/card-scene.webp')] bg-cover [image-rendering:pixelated]">
+        <div ref={monster} data-testid="restme-monster" aria-hidden="true"
+          className="absolute left-[4.8%] top-[13.5%] aspect-[192/222] w-[22%] bg-[url('/work/restme/card-monster.webp')] bg-contain bg-no-repeat" />
+        <div aria-hidden="true" className={`absolute left-[16.8%] top-[6.2%] aspect-square w-[5.8%] bg-contain ${served
+          ? "bg-[url('/work/restme/card-happy.webp')]"
+          : "bg-[url('/work/restme/card-waiting.webp')]"}`} />
+        {!served && <div aria-hidden="true" className="absolute left-[28.3%] top-[8.6%] w-[32%]">
+          <div className="mx-auto mb-[2%] aspect-[14/1] w-[94%] overflow-hidden rounded-full bg-[#aeaeae]">
+            <div className="h-full w-[73%] bg-[#fff13b]" />
+          </div>
+          <div className="relative aspect-[2.64/1] bg-[url('/work/restme/card-order.webp')] bg-size-[100%_100%] bg-no-repeat">
+            <div className="absolute left-[38%] top-[8%] aspect-[225/230] w-[24%] bg-[url('/work/restme/card-order-burger.webp')] bg-contain bg-no-repeat" />
+          </div>
+        </div>}
+        <div aria-hidden="true" className="absolute left-[15.7%] top-[57%] aspect-[470/437] w-[21%] bg-[url('/work/restme/card-pan.webp')] bg-contain bg-no-repeat" />
+        <button type="button"
+          onPointerDown={grab} onPointerMove={move} onPointerUp={drop} onPointerCancel={resetDrag} onLostPointerCapture={resetDrag}
+          onClick={(event) => {
+            if (event.detail > 0 && dragged.current) return;
+            setResult(served ? "ready" : "served");
+          }}
+          aria-label={served ? "Play again" : "Serve burger"}
+          className={`absolute right-[6.6%] top-[67%] z-10 min-h-11 touch-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-white ${served
+            ? "rounded-full bg-yellow px-4 text-sm font-bold text-ink"
+            : "aspect-[27/20] w-[16.3%] min-w-11 cursor-grab rounded-xl bg-[url('/work/restme/card-dish.webp')] bg-contain bg-center bg-no-repeat active:cursor-grabbing"}`}
+          style={offset ? { transform: `translate(${offset.x}px, ${offset.y}px)` } : undefined}>
+          {served && "Play again"}
+        </button>
+      </div>
+      <p aria-live="polite" className="px-3 py-2.5 text-center text-sm font-bold text-white">
         {served ? "Burger served!" : result === "missed" ? "Drop the burger on the monster to serve it." : "Drag the burger to the monster, or tap to serve."}
       </p>
     </div>

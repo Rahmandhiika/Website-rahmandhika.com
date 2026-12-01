@@ -22,8 +22,10 @@ export function ProjectArtwork({
     return (
       <div className="stride-card-art">
         {strideCardScreens.map(({ position, src, width, height, alt }) => (
-          <Image key={position} data-position={position} src={`/work/stride/${src}.webp`} alt={alt}
-            width={width} height={height} sizes="(min-width: 768px) 150px, 25vw" className="stride-card-phone" />
+          <div key={position} data-position={position} className="stride-card-phone">
+            <Image src={`/work/stride/${src}.webp`} alt={alt}
+              width={width} height={height} sizes="(min-width: 768px) 150px, 25vw" className="stride-card-screen" />
+          </div>
         ))}
       </div>
     );

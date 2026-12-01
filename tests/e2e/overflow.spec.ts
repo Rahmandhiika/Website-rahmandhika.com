@@ -7,11 +7,11 @@ const viewports = [
   { width: 1440, height: 900 },
 ];
 
-test("Stride’s three screens fan out on hover and keyboard focus", async ({ page }) => {
+test("Stride lifts each screen individually after a subtle card hover", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#work");
   const link = page.getByRole("article", { name: "Stride" }).getByRole("link");
-  const phones = link.locator(".stride-card-phone");
+  const phones = link.locator(".stride-card-screen");
   await expect(phones).toHaveCount(3);
 
   const positions = () => phones.evaluateAll((images) => images.map((img) => {
@@ -21,22 +21,35 @@ test("Stride’s three screens fan out on hover and keyboard focus", async ({ pa
   }));
 
   const resting = await positions();
-  await link.hover();
+  const heading = link.getByRole("heading", { name: "Stride" });
+  await heading.hover();
   await expect.poll(async () => {
-    const [left, center, right] = await positions();
-    return left.x < resting[0].x - 8 && left.y < resting[0].y - 8
-      && Math.abs(center.x - resting[1].x) < 2 && center.y < 0
-      && right.x > resting[2].x + 8 && right.y < resting[2].y - 8;
+    return (await positions()).every(({ y }, index) => y > 0 && resting[index].y - y > 4 && resting[index].y - y < 16);
   }).toBe(true);
+  await link.evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((animation) => animation.finished)));
+  const spread = await positions();
+
+  for (const [index, position] of ["left", "center", "right"].entries()) {
+    await link.locator(`.stride-card-phone[data-position="${position}"]`).hover();
+    await expect.poll(async () => {
+      const current = await positions();
+      const dx = current[index].x - spread[index].x;
+      const movesInDirection = index === 0 ? dx < -5 : index === 2 ? dx > 5 : Math.abs(dx) < 2;
+      return movesInDirection && spread[index].y - current[index].y > 28
+        && current.every(({ y }, other) => other === index || Math.abs(y - spread[other].y) < 2);
+    }).toBe(true);
+    await heading.hover();
+    await expect.poll(positions).toEqual(spread);
+  }
 
   await page.getByRole("button", { name: "All", exact: true }).hover();
   await expect.poll(positions).toEqual(resting);
   await page.keyboard.press("Tab");
   await link.focus();
-  await expect.poll(async () => (await positions())[1].y).toBeLessThan(0);
+  await expect.poll(positions).toEqual(spread);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await link.hover();
+  await link.locator('.stride-card-phone[data-position="center"]').hover();
   await expect.poll(positions).toEqual(resting);
 });
 

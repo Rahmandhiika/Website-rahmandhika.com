@@ -217,7 +217,7 @@ export const projects: Project[] = [
     "title": "RestMe",
     "subtitle": "Pixel-art cooking game",
     "oneLiner": "Grill, assemble, and serve a hungry fox’s order before time runs out.",
-    "story": "RestMe is a tap-to-cook game I made solo in 10 days. I decided what players could cook, how orders are scored, and what made it into the game. I built it with SwiftUI and SpriteKit and used AI to help with background art and debugging.",
+    "story": "RestMe is a tap-to-cook game I made solo in 10 days. I decided what players could cook, how orders are scored, and what made it into the game. I built it with SwiftUI and SpriteKit, using AI for technical guidance and debugging.",
     "chips": {
       "role": "Solo: design + build",
       "period": "Sep 2026",

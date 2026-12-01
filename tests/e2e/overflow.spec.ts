@@ -204,6 +204,49 @@ test("RestMe can be served with a tap on a touch screen", async ({ browser }) =>
   }
 });
 
+test("ChainGO follows a crate through both hardware units and acknowledges the iPhone alert", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#work");
+  const card = page.getByRole("article", { name: "ChainGO" });
+  const preview = card.getByRole("region", { name: "ChainGO shipment simulation" });
+  await expect(preview.getByText("Temperature above target")).toBeVisible();
+  await expect(preview.getByRole("button", { name: "Play preview" })).toBeEnabled();
+
+  await preview.getByRole("button", { name: "Next step" }).click();
+  await expect(preview.getByRole("img", { name: /original cargo sensor/ })).toBeVisible();
+  await preview.getByRole("button", { name: "Next step" }).click();
+  await expect(preview.getByRole("img", { name: /original front-cab/ })).toBeVisible();
+  await preview.getByRole("button", { name: "Next step" }).click();
+  await expect(preview.getByText("17.3 °C · Target 10–13 °C")).toBeVisible();
+  await preview.getByRole("button", { name: "Next step" }).click();
+  await expect(preview.getByText(/Check the cooler lid/)).toBeVisible();
+  await preview.getByRole("button", { name: "Sudah ditangani" }).press("Enter");
+  await expect(preview.getByText("Alert handled", { exact: true })).toBeVisible();
+  await preview.getByRole("button", { name: "Replay shipment" }).click();
+  await expect(preview.getByText("Temperature above target")).toBeVisible();
+  await card.getByRole("link").click();
+  await expect(page).toHaveURL(/\/work\/chaingo$/);
+});
+
+test("ChainGO plays in view and pauses at the iPhone alert", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.clock.install();
+  await page.goto("/#work");
+  const preview = page.getByRole("region", { name: "ChainGO shipment simulation" });
+  await preview.scrollIntoViewIfNeeded();
+  await expect(preview.getByRole("button", { name: "Pause preview" })).toBeVisible();
+  await expect(preview.getByText("Cargo sensor", { exact: true })).toBeVisible({ timeout: 5000 });
+  await page.clock.runFor(3100);
+  await expect(preview.getByText("Relaying reading", { exact: true })).toBeVisible();
+  await page.clock.runFor(3100);
+  await expect(preview.getByText("Shipment detail", { exact: true })).toBeVisible();
+  await page.clock.runFor(3100);
+  await expect(preview.getByRole("button", { name: "Sudah ditangani" })).toBeVisible();
+  await page.clock.runFor(6000);
+  await expect(preview.getByRole("button", { name: "Sudah ditangani" })).toBeVisible();
+});
+
 test("BadminKuy’s title fits on one line across viewport sizes", async ({ page }) => {
   await page.goto("/work/badminkuy");
   await page.evaluate(() => document.fonts.ready);

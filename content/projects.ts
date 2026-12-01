@@ -6,7 +6,7 @@ export const projects: Project[] = [
     "slug": "stride",
     "title": "Stride",
     "subtitle": "Group ride companion app",
-    "oneLiner": "On a group motorcycle tour, riders get split up and lose signal.",
+    "oneLiner": "An iPhone app that helps motorcycle groups stay on route and talk offline.",
     "story": "On a group motorcycle tour, riders can get split up and lose signal. Stride helps riders stay together and talk offline. I led the UI and design system. Our team interviewed eight people during research and spoke with two more during a field test on a group ride.",
     "appStoreUrl": "https://apps.apple.com/id/app/stride-touring-app/id6835531980",
     "chips": {
@@ -62,7 +62,7 @@ export const projects: Project[] = [
     "slug": "chaingo",
     "title": "ChainGO",
     "subtitle": "Fruit delivery monitoring",
-    "oneLiner": "Fruit often spoils on the way to the store, and nobody finds out until it arrives.",
+    "oneLiner": "A Mac dashboard that shows how fruit is holding up during delivery.",
     "story": "ChainGO uses sensors to monitor fruit in transit and shows temperature, humidity, and ripeness on a Mac dashboard. Our six-person team built it in 20 days. I designed the dashboard and helped build reusable SwiftUI components.",
     "chips": {
       "role": "Designer + SwiftUI",
@@ -84,7 +84,7 @@ export const projects: Project[] = [
       },
       {
         "value": "3",
-        "label": "Live sensors"
+        "label": "Readings tracked"
       }
     ],
     "footerLeft": "Product Design",
@@ -119,8 +119,8 @@ export const projects: Project[] = [
     "slug": "meander",
     "title": "Meander",
     "subtitle": "Quests for city explorers",
-    "oneLiner": "A city exploration app: quests lead you to hidden spots and local community events, so a walk becomes more than a trip to one place.",
-    "story": "A city exploration app: quests lead you to hidden spots and local community events, so a walk becomes more than a trip to one place. Our new 6-person team got an open theme, urban lifestyle. I was the design lead: I split the design work and guided teammates new to design. We ran 2 days of street interviews, and user testing led to 3 rounds of redesign, like cutting quests from 6 to 3.",
+    "oneLiner": "Follow quests to discover places and community events nearby.",
+    "story": "Meander helps people discover places and community events through local quests. I led design for a six-person team, divided the work, and guided teammates who were new to design. We spent two days interviewing people on the street. After three rounds of redesign based on user testing, we cut the number of quests from six to three.",
     "chips": {
       "role": "Design Lead",
       "period": "Jun – Jul 2026",
@@ -167,7 +167,7 @@ export const projects: Project[] = [
     "slug": "badminkuy",
     "title": "BadminKuy",
     "subtitle": "Hands-free badminton scoring",
-    "oneLiner": "Casual badminton players lose track of the score mid-rally.",
+    "oneLiner": "Keep score on an iPhone during badminton using hand gestures.",
     "story": "Casual badminton players lose track of the score mid-rally. BadminKuy keeps score without touching the phone: a player shows a hand sign and the iPhone camera reads it. In a 6-person team I was Project Manager and Designer. Later, working solo, I learned SwiftUI from zero and built a feature that shows which side serves next.",
     "chips": {
       "role": "PM, Designer, iOS Dev",
@@ -216,8 +216,8 @@ export const projects: Project[] = [
     "slug": "restme",
     "title": "RestMe",
     "subtitle": "Pixel-art cooking game",
-    "oneLiner": "A tap-to-cook game: a hungry pixel-art fire-fox orders food, and you grill it, assemble it, and serve it before time runs out.",
-    "story": "A tap-to-cook game: a hungry pixel-art fire-fox orders food, and you grill it, assemble it, and serve it before time runs out. A solo 10-day challenge. I set the scope, the game rules, and the grading, and built it in SwiftUI and SpriteKit, with AI helping on environment art and debugging.",
+    "oneLiner": "Grill, assemble, and serve a hungry fox’s order before time runs out.",
+    "story": "RestMe is a tap-to-cook game I made solo in 10 days. I decided what players could cook, how orders are scored, and what made it into the game. I built it with SwiftUI and SpriteKit and used AI to help with background art and debugging.",
     "chips": {
       "role": "Solo: design + build",
       "period": "Sep 2026",
@@ -266,7 +266,7 @@ export const projects: Project[] = [
     "title": "TriVoi",
     "subtitle": "Voice + karaoke prototype",
     "oneLiner": "A voice and karaoke prototype set in a top-down pixel-art world.",
-    "story": "TriVoi is my first solo project at the Academy. I designed a voice and karaoke prototype set in a top-down world. I created six pixel-art characters in Aseprite by tracing references I made with Gemini. Four are shown here.",
+    "story": "For my first solo Academy project, I designed TriVoi, a top-down prototype where you can record your voice or sing karaoke. I created six pixel-art characters in Aseprite by tracing references I made with Gemini.",
     "chips": {
       "role": "Solo designer",
       "period": "Mar – Apr 2026",
@@ -293,10 +293,11 @@ export const projects: Project[] = [
     "footerRight": "Apple Developer Academy",
     "accent": "yellow",
     "cover": {
-      "src": "/work/trivoi/characters.webp",
-      "width": 1322,
-      "height": 700,
-      "alt": "Four pixel-art TriVoi characters standing on their bases"
+      "src": "/work/trivoi/character-lineup.webp",
+      "width": 752,
+      "height": 330,
+      "alt": "Four pixel-art TriVoi characters standing on their bases",
+      "caption": "Four of the six characters"
     },
     "gallery": [
       {
@@ -314,7 +315,7 @@ export const projects: Project[] = [
     "slug": "cashier-system",
     "title": "Cashier System",
     "subtitle": "Live client project · Retail",
-    "oneLiner": "A family-owned retail business with several branches ran its sales by hand.",
+    "oneLiner": "A point-of-sale and inventory system used in multiple stores.",
     "story": "I refined the front end of a retail cashier and inventory system that has been live since August 2026. For the same client, I designed a gym cashier and membership system in Figma and worked on its front end. Both are live. My tickets can involve front-end or back-end changes.",
     "chips": {
       "role": "Designer + Front-End",
@@ -343,7 +344,7 @@ export const projects: Project[] = [
     "footerRight": "Paid contract · 2026",
     "accent": "yellow",
     "cover": {
-      "src": "/work/cashier-system/diagram.webp",
+      "src": "/work/cashier-system/system-overview.webp",
       "width": 885,
       "height": 866,
       "alt": "Diagram of how the cashier system works: three roles, web app, database, server, invoices, and login"
@@ -365,7 +366,7 @@ export const projects: Project[] = [
     "title": "MazDu",
     "subtitle": "Two-phone maze duel",
     "oneLiner": "A 1v1 maze duel for two iPhones that connect straight to each other, with no server or internet.",
-    "story": "A 1v1 maze duel for two iPhones that connect straight to each other, with no server or internet. Made for an Apple Developer Academy game jam with the theme Compact. Teams needed at least three people; I built it solo in a few weeks and ran the booth on my own at the exhibition.",
+    "story": "In MazDu, two players race through a maze on iPhones that connect directly, so the game works offline. I built it solo for the Apple Developer Academy’s Compact game jam and ran the booth at the exhibition.",
     "chips": {
       "role": "Solo: design + code",
       "period": "Sep 2026",
@@ -380,8 +381,8 @@ export const projects: Project[] = [
         "label": "Person team"
       },
       {
-        "value": "3",
-        "label": "Min. team size"
+        "value": "0",
+        "label": "Servers needed"
       },
       {
         "value": "2",
@@ -441,7 +442,7 @@ export const projects: Project[] = [
       },
       {
         "value": "100%",
-        "label": "Put a site online"
+        "label": "Published a project"
       }
     ],
     "footerLeft": "Teaching",

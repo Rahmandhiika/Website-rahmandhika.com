@@ -1,15 +1,20 @@
-import { projects } from "@/content/projects";
+"use client";
+
+import { useState } from "react";
 import { site } from "@/content/site";
+import { matchesFilter, workFilters, workProjects, type WorkFilter } from "@/content/work";
 import { DisplayTitle } from "./DisplayTitle";
 import { ProjectCard } from "./ProjectCard";
 
 export function WorkSection() {
-  const sorted = [...projects].sort((a, b) => a.order - b.order);
-  const featured = sorted.filter((p) => p.featured);
-  const more = sorted.filter((p) => !p.featured);
+  const [filter, setFilter] = useState<WorkFilter>("All");
+  const all = filter === "All";
+  const visible = workProjects.filter((project) => matchesFilter(project.slug, filter));
+  const featured = all ? visible.filter((project) => project.featured) : visible;
+  const more = all ? visible.filter((project) => !project.featured) : [];
   return (
     <section id="work" className="mx-auto max-w-6xl scroll-mt-28 px-6 py-20 md:px-12">
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <DisplayTitle text="Selected work" shadow="yellow" className="text-5xl md:text-7xl" />
         <a
           className="font-bold underline decoration-2 underline-offset-4 hover:text-blue"
@@ -17,15 +22,36 @@ export function WorkSection() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Download portfolio PDF
+          View portfolio PDF ↗
         </a>
       </div>
-      <div className="grid gap-8 md:grid-cols-2">
-        {featured.map((p) => <ProjectCard key={p.slug} project={p} />)}
+      <div role="group" aria-label="Filter projects" className="mb-7 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+        {workFilters.map((option) => (
+          <button
+            key={option}
+            type="button"
+            aria-pressed={filter === option}
+            aria-controls="work-projects"
+            onClick={() => setFilter(option)}
+            className="min-h-11 cursor-pointer rounded-full border-2 border-ink bg-white px-4 py-2 font-bold hover:bg-yellow aria-pressed:bg-ink aria-pressed:text-white"
+          >
+            {option}
+          </button>
+        ))}
       </div>
-      <h3 className="sr-only">More work</h3>
-      <div className="mt-8 grid gap-6 md:grid-cols-3">
-        {more.map((p) => <ProjectCard key={p.slug} project={p} size="small" />)}
+      <p role="status" className="sr-only">{visible.length} projects shown</p>
+      <div id="work-projects">
+        <div className="grid gap-8 md:grid-cols-2">
+          {featured.map((project) => <ProjectCard key={project.slug} project={project} />)}
+        </div>
+        {more.length > 0 && (
+          <>
+            <h3 className="mb-5 mt-12 font-display text-xl uppercase">More work</h3>
+            <div className="grid gap-6 md:grid-cols-3">
+              {more.map((project) => <ProjectCard key={project.slug} project={project} size="small" />)}
+            </div>
+          </>
+        )}
       </div>
     </section>
   );

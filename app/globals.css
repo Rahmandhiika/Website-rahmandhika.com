@@ -5,6 +5,7 @@
   --color-ink: #16181d;
   --color-blue: #0c8ce9;
   --color-orange: #e8571e;
+  --color-rust: #aa3614;
   --color-yellow: #ffd23f;
   --color-muted: #4a4d55;
   --font-display: var(--font-bowlby);
@@ -41,6 +42,159 @@
 
 .float {
   animation: float 6s ease-in-out infinite;
+}
+
+.project-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 22px;
+  background-color: var(--art-background, var(--color-cream));
+}
+
+.project-art-main,
+.project-art-inset {
+  position: absolute;
+  overflow: hidden;
+}
+
+.project-art-main {
+  inset: var(--art-main, 12% 7%);
+  border: var(--art-border, 4px solid white);
+  border-radius: var(--art-radius, 12px);
+  transform: rotate(var(--art-tilt, -4deg));
+  background-color: var(--art-paper, white);
+  box-shadow: var(--art-shadow, 0 8px 18px rgb(22 24 29 / 22%));
+}
+
+.project-art-main img {
+  object-fit: var(--art-fit, cover);
+  object-position: var(--art-focus, center);
+}
+
+.project-art-inset {
+  right: 7%;
+  bottom: 9%;
+  width: 33%;
+  aspect-ratio: 5 / 4;
+  border: 5px solid white;
+  border-bottom-width: 12px;
+  border-radius: 4px;
+  background-color: white;
+  transform: rotate(9deg);
+  box-shadow: 0 6px 14px rgb(22 24 29 / 26%);
+}
+
+.project-art-inset img {
+  object-fit: cover;
+}
+
+.project-art[data-project="stride"] {
+  --art-background: #0c8ce9;
+  --art-main: -40% 24% 12% 7%;
+  --art-focus: center bottom;
+  --art-radius: 22px;
+  --art-border: 5px solid #16181d;
+  --art-tilt: -8deg;
+}
+
+.project-art[data-project="restme"] {
+  --art-background: #ffd23f;
+  --art-main: 9% -7% 7% 5%;
+  --art-focus: 30% center;
+  --art-tilt: 4deg;
+  --art-border: 5px solid #16181d;
+}
+
+.project-art[data-project="chaingo"] {
+  --art-background: #1f6b45;
+  --art-main: 9% -24% 2% 7%;
+  --art-focus: left top;
+  --art-tilt: -4deg;
+}
+
+.project-art[data-project="chaingo"] .project-art-main img {
+  transform: scale(1.12);
+  transform-origin: top left;
+}
+
+.project-art[data-project="chaingo"] .project-art-inset {
+  width: 24%;
+  aspect-ratio: 1;
+}
+
+.project-art[data-project="chaingo"] .project-art-inset img {
+  object-fit: contain;
+}
+
+.project-art[data-project="meander"] {
+  --art-background: #94d5ff;
+  --art-main: 7% -19% 0% 8%;
+  --art-focus: 50% 72%;
+  --art-tilt: 5deg;
+}
+
+.project-art[data-project="meander"] .project-art-main img {
+  transform: scale(1.36);
+  transform-origin: 48% 68%;
+}
+
+.project-art[data-project="badminkuy"] {
+  --art-background: #ffd23f;
+  --art-main: 13% -3% 9% 6%;
+  --art-tilt: -5deg;
+  --art-border: 5px solid #16181d;
+}
+
+.project-art[data-project="trivoi"] {
+  --art-background: #f5f2ec;
+  --art-main: 3% 3% 26%;
+  --art-fit: contain;
+  --art-tilt: 0deg;
+  --art-paper: #f5f2ec;
+  --art-border: none;
+  --art-radius: 0;
+  --art-shadow: none;
+}
+
+.project-art[data-project="trivoi"] .project-art-inset {
+  right: 8%;
+  bottom: 7%;
+  width: 84%;
+  aspect-ratio: 4;
+  border-bottom-width: 5px;
+  background-color: var(--color-yellow);
+  transform: rotate(-3deg);
+}
+
+.project-art[data-project="trivoi"] .project-art-inset img {
+  object-fit: contain;
+}
+
+.project-art[data-project="cashier-system"] {
+  --art-background: #ffd23f;
+  --art-main: 10% -9% 5% 7%;
+  --art-tilt: -4deg;
+}
+
+.project-art[data-project="mazdu"] {
+  --art-background: #e8571e;
+  --art-main: -3% 18% -9% 8%;
+  --art-focus: center 68%;
+  --art-tilt: -6deg;
+}
+
+.project-art[data-project="mazdu"] .project-art-inset {
+  width: 30%;
+  aspect-ratio: 3 / 5;
+}
+
+.project-art[data-project="mentoring"] {
+  --art-background: #94d5ff;
+  --art-main: 12% -8% 7% 6%;
+  --art-focus: 63% center;
+  --art-tilt: 4deg;
 }
 
 @media (prefers-reduced-motion: reduce) {

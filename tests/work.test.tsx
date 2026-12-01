@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { WorkSection } from "@/components/WorkSection";
 import { projects } from "@/content/projects";
 
@@ -30,5 +30,27 @@ describe("WorkSection", () => {
     const { container } = render(<WorkSection />);
     expect(container.querySelector("section#work")).not.toBeNull();
     expect(screen.getByRole("link", { name: /portfolio pdf/i })).toHaveAttribute("href", "/Rahmandhika-Portfolio.pdf");
+  });
+
+  test("filters by overlapping categories and restores the default order", () => {
+    render(<WorkSection />);
+    const titles = () => screen.getAllByRole("article").map((article) =>
+      within(article).getByRole("heading").textContent,
+    );
+    const filters = within(screen.getByRole("group", { name: "Filter projects" }));
+
+    fireEvent.click(filters.getByRole("button", { name: "Games" }));
+    expect(filters.getByRole("button", { name: "Games", pressed: true })).toBeVisible();
+    expect(titles()).toEqual(["RestMe", "MazDu"]);
+    expect(screen.getByRole("status")).toHaveTextContent("2 projects shown");
+
+    fireEvent.click(filters.getByRole("button", { name: "Engineering" }));
+    expect(titles()).toEqual(["RestMe", "ChainGO", "BadminKuy", "Cashier System", "MazDu", "Mentoring"]);
+
+    fireEvent.click(filters.getByRole("button", { name: "Product Design" }));
+    expect(titles()).toEqual(["Stride", "ChainGO", "Meander", "BadminKuy", "TriVoi", "Cashier System"]);
+
+    fireEvent.click(filters.getByRole("button", { name: "All" }));
+    expect(titles()).toEqual(["Stride", "RestMe", "ChainGO", "Meander", "BadminKuy", "TriVoi", "Cashier System", "MazDu", "Mentoring"]);
   });
 });

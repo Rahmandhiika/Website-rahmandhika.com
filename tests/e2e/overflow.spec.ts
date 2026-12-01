@@ -255,8 +255,10 @@ test("Meander starts at the Academy pin and turns the three quest photos into a 
   await preview.getByRole("button", { name: "Apple Developer Academy" }).press("Enter");
   await expect(preview.getByText("0 / 3 found")).toBeVisible();
 
-  for (const [index, stop] of ["The entrance", "The garden", "The storefront"].entries()) {
+  await expect(preview.getByRole("button", { name: "Quest 2 Locked" })).toBeDisabled();
+  for (const [index, stop] of ["Quest 1", "Quest 2", "Quest 3"].entries()) {
     await preview.getByRole("button", { name: stop }).click();
+    await expect(preview.getByRole("img", { name: `Reference photo for ${stop}` })).toBeVisible();
     await preview.getByRole("button", { name: "Use sample photo" }).click();
     await expect(preview.getByText(`${index + 1} / 3 found`)).toBeVisible();
   }

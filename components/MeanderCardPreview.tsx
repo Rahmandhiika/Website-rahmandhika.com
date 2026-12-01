@@ -4,9 +4,9 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 const stops = [
-  { name: "The entrance", clue: "Look for the Community Area sign by the gate." },
-  { name: "The garden", clue: "Find the stone feature among the trees." },
-  { name: "The storefront", clue: "Spot the storefront from the reference photo." },
+  { name: "Quest 1", clue: "Find this spot and take a picture in front of the river. Do you know what is the name of the river?" },
+  { name: "Quest 2", clue: "Explore the same spot and recreate the photo with the same pose." },
+  { name: "Quest 3", clue: "Explore the same spot and recreate the photo with the same pose." },
 ];
 
 export function MeanderCardPreview() {
@@ -14,8 +14,8 @@ export function MeanderCardPreview() {
   const interacted = useRef(false);
   const [stage, setStage] = useState<"map" | "route" | "quest" | "result">("map");
   const [selected, setSelected] = useState(0);
-  const [completed, setCompleted] = useState<number[]>([]);
-  const found = completed.includes(selected);
+  const [completed, setCompleted] = useState(0);
+  const found = selected < completed;
 
   useEffect(() => {
     if (interacted.current) stageHeading.current?.focus({ preventScroll: true });
@@ -27,7 +27,7 @@ export function MeanderCardPreview() {
   }
 
   function reset() {
-    setCompleted([]);
+    setCompleted(0);
     setStage("map");
   }
 
@@ -38,7 +38,9 @@ export function MeanderCardPreview() {
           <p className="w-fit rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold shadow-sm">BSD City · Tangerang</p>
           <div className="grid place-items-center">
             <button ref={(element) => { stageHeading.current = element; }} type="button" onClick={openRoute} className="group/pin relative flex max-w-full flex-col items-center gap-2 rounded-xl px-2 py-1 text-center focus-visible:outline-2 focus-visible:outline-offset-4">
-              <span aria-hidden="true" className="meander-map-pin grid size-12 place-items-center rounded-full border-[3px] border-white bg-[#174789] text-lg font-bold text-white shadow-lg">M</span>
+              <span aria-hidden="true" className="meander-map-pin grid size-14 place-items-center overflow-hidden rounded-[16px] border border-[#132e58]/15 bg-white shadow-lg">
+                <Image src="/work/meander/app-icon.webp" alt="" width={56} height={56} />
+              </span>
               <span className="rounded-lg bg-white px-3 py-2 text-sm font-bold shadow-md group-hover/pin:bg-[#fce99e]">Apple Developer Academy</span>
             </button>
           </div>
@@ -57,24 +59,25 @@ export function MeanderCardPreview() {
               ← {stage === "route" ? "Map" : "Quests"}
             </button>
             <p ref={(element) => { stageHeading.current = element; }} tabIndex={-1} className="text-sm font-bold">The Breeze BSD</p>
-            <span className="shrink-0 text-xs font-bold">{completed.length} / {stops.length} found</span>
+            <span className="shrink-0 text-xs font-bold">{completed} / {stops.length} found</span>
           </header>
 
           {stage === "route" ? (
             <div className="grid flex-1 grid-rows-3 gap-1.5">
               {stops.map(({name}, index) => (
-                <button type="button" key={name} onClick={() => { setSelected(index); setStage("quest"); }} className="relative flex min-h-11 items-end overflow-hidden rounded-lg bg-[#20476d] px-2.5 py-1.5 text-left text-sm font-bold text-white outline-offset-2 focus-visible:outline-2">
+                <button type="button" key={name} disabled={index > completed} onClick={() => { setSelected(index); setStage("quest"); }} className="relative flex min-h-11 items-end overflow-hidden rounded-lg bg-[#20476d] px-2.5 py-1.5 text-left text-sm font-bold text-white outline-offset-2 focus-visible:outline-2">
                   <Image src={`/work/meander/card-stop-${index + 1}.webp`} alt="" fill sizes="(min-width: 768px) 440px, 85vw" className="object-cover" />
                   <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
+                  {index > completed && <span className="absolute inset-0 bg-black/40" aria-hidden="true" />}
                   <span className="relative">{name}</span>
-                  {completed.includes(index) && <span className="relative ml-auto rounded-full bg-white px-2 py-0.5 text-xs text-[#153a37]">Found</span>}
+                  {index !== completed && <span className="relative ml-auto rounded-full bg-white px-2 py-0.5 text-xs text-[#153a37]">{index < completed ? "Found" : "Locked"}</span>}
                 </button>
               ))}
             </div>
           ) : stage === "quest" ? (
             <div className="flex flex-1 flex-col justify-center gap-2">
-              <div className="relative aspect-[2.7/1] overflow-hidden rounded-xl bg-[#20476d]">
-                <Image src={`/work/meander/card-stop-${selected + 1}.webp`} alt={stops[selected].name} fill sizes="(min-width: 768px) 440px, 85vw" className="object-cover" />
+              <div className="relative aspect-[2.28/1] overflow-hidden rounded-xl bg-[#20476d]">
+                <Image src={`/work/meander/card-clue-${selected + 1}.webp`} alt={`Reference photo for ${stops[selected].name}`} fill sizes="(min-width: 768px) 440px, 85vw" className="object-cover" />
               </div>
               <h4 className="font-bold">{stops[selected].name}</h4>
               <p className="text-sm leading-snug">{stops[selected].clue}</p>
@@ -93,10 +96,10 @@ export function MeanderCardPreview() {
           )}
 
           {stage === "quest" && <button type="button" onClick={() => {
-            if (!found) setCompleted([...completed, selected]);
+            if (!found) setCompleted(selected + 1);
             setStage("route");
           }} className="min-h-11 rounded-lg bg-[#13356d] px-3 text-sm font-bold text-white hover:bg-[#20488d] focus-visible:outline-2 focus-visible:outline-offset-2">{found ? "Back to quests" : "Use sample photo"}</button>}
-          {stage === "route" && completed.length === stops.length && <button type="button" onClick={() => setStage("result")} className="min-h-11 rounded-lg bg-[#13356d] px-3 text-sm font-bold text-white hover:bg-[#20488d] focus-visible:outline-2 focus-visible:outline-offset-2">View result</button>}
+          {stage === "route" && completed === stops.length && <button type="button" onClick={() => setStage("result")} className="min-h-11 rounded-lg bg-[#13356d] px-3 text-sm font-bold text-white hover:bg-[#20488d] focus-visible:outline-2 focus-visible:outline-offset-2">View result</button>}
           {stage === "result" && <button type="button" onClick={reset} className="min-h-11 rounded-lg bg-[#13356d] px-3 text-sm font-bold text-white hover:bg-[#20488d] focus-visible:outline-2 focus-visible:outline-offset-2">Walk again</button>}
         </div>
       )}

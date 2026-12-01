@@ -4,7 +4,7 @@ import type { Project } from "@/content/types";
 
 const strideCardScreens = [
   { position: "left", src: "navigation-light", width: 402, height: 874, alt: "Live group positions on the Stride navigation map" },
-  { position: "center", src: "offline-prompt", width: 302, height: 656, alt: "Stride prompts riders to switch to offline mode" },
+  { position: "center", src: "offline-prompt", width: 302, height: 656, alt: "When the signal drops, Stride prompts riders to switch to offline mode and keep talking to the group" },
   { position: "right", src: "off-route", width: 402, height: 874, alt: "Stride warns that a rider is off route" },
 ] as const;
 
@@ -21,12 +21,32 @@ export function ProjectArtwork({
   if (project.slug === "stride" && !detail) {
     return (
       <div className="stride-card-art">
-        {strideCardScreens.map(({ position, src, width, height, alt }) => (
-          <div key={position} data-position={position} className="stride-card-phone">
-            <Image src={`/work/stride/${src}.webp`} alt={alt}
-              width={width} height={height} sizes="(min-width: 768px) 150px, 25vw" className="stride-card-screen" />
-          </div>
-        ))}
+        {strideCardScreens.map(({ position, src, width, height, alt }) => {
+          const image = (
+            <Image src={`/work/stride/${src}.webp`} alt={alt} width={width} height={height}
+              sizes="(min-width: 768px) 150px, 25vw" className={position === "center" ? undefined : "stride-card-screen"} />
+          );
+          return (
+            <div key={position} data-position={position} className="stride-card-phone">
+              {position === "center" ? (
+                // Silent loop: group rides, signal drops, offline prompt, voice resumes offline.
+                <div className="stride-card-screen stride-live">
+                  <div className="stride-live-clip">
+                    {image}
+                    <span aria-hidden="true" className="stride-live-eta" />
+                    <span aria-hidden="true" className="stride-live-ring" />
+                    <span aria-hidden="true" className="stride-live-signal"><i /><i /><i /><i /></span>
+                    <span aria-hidden="true" className="stride-live-voice">
+                      <span className="stride-live-bars"><i /><i /><i /><i /><i /></span>
+                    </span>
+                  </div>
+                  <span aria-hidden="true" className="stride-live-prompt" />
+                  <span aria-hidden="true" className="stride-live-back-online" />
+                </div>
+              ) : image}
+            </div>
+          );
+        })}
       </div>
     );
   }

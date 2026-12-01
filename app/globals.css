@@ -104,10 +104,6 @@
   box-shadow: 0 7px 15px rgb(22 24 29 / 15%);
 }
 
-.project-art[data-project="stride"] .project-art-item img {
-  outline: 1px solid var(--color-ink);
-}
-
 .project-art[data-project="trivoi"] .project-art-item img {
   outline: 0;
   box-shadow: none;

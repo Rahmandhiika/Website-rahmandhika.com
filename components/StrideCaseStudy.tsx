@@ -57,25 +57,25 @@ const sectionClass = "scroll-mt-28 border-t border-ink/20 pt-8 sm:pt-10";
 const headingClass = "font-display text-2xl uppercase leading-tight sm:text-3xl";
 
 function ScreenComparison({ screens }: { screens: readonly (typeof navigation[number] | typeof alerts[number])[] }) {
-  const columns = screens.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
+  const columns = screens.length === 3 ? "sm:grid-cols-[0.86fr_1fr_1fr]" : "sm:grid-cols-[0.9fr_1.1fr]";
 
   return (
-    <div className={`mt-7 grid grid-cols-2 gap-3 sm:gap-4 ${columns}`}>
+    <div className={`mt-7 grid grid-cols-2 gap-3 rounded-[26px] bg-[#dcecff] p-2 sm:gap-4 sm:p-4 ${columns}`}>
       {screens.map((screen) => (
         <figure
           key={screen.src}
           className={`flex min-w-0 flex-col rounded-3xl border border-ink/15 bg-white p-2 sm:p-4 ${screen.src === "navigation-light" ? "col-span-2 max-sm:grid max-sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] max-sm:items-center max-sm:gap-3 sm:col-span-1" : ""}`}
         >
-          <div className="grid h-[clamp(12rem,56vw,17rem)] grid-rows-[minmax(0,1fr)] place-items-center rounded-[18px] bg-cream px-2 py-2 sm:h-80 sm:px-3 sm:py-4 lg:h-96">
+          <a href={`/work/stride/${screen.src}.webp`} aria-label={`Open full-size screen: ${screen.label}`} className={`grid h-[clamp(12rem,56vw,17rem)] grid-rows-[minmax(0,1fr)] place-items-center rounded-[18px] px-2 py-2 focus-visible:outline-2 focus-visible:outline-ink sm:h-96 sm:px-3 sm:py-4 lg:h-[29rem] ${screen.src.endsWith("before") ? "bg-cream" : "bg-[#0e254e]"}`}>
             <Image
               src={`/work/stride/${screen.src}.webp`}
               alt={screen.alt}
               width={screen.width}
               height={screen.height}
-              sizes="(min-width: 1024px) 175px, 145px"
+              sizes="(min-width: 1024px) 200px, (min-width: 640px) 165px, 140px"
               className="h-full w-auto max-w-full rounded-xl border border-ink/20 object-contain"
             />
-          </div>
+          </a>
           <figcaption className="px-1 pb-1 pt-3 sm:pt-4">
             <p className="text-sm font-bold sm:text-base">{screen.label}</p>
             <p className="mt-1 text-sm leading-relaxed text-muted">{screen.detail}</p>
@@ -112,23 +112,23 @@ export function StrideCaseStudy({ fieldPhoto }: { fieldPhoto: Img }) {
           <div>
             <h2 id="stride-field-test-title" className={headingClass}>What we tested on the road</h2>
             <p className="mt-4 max-w-prose text-lg leading-relaxed">On our BSD–Anyer ride, we deliberately left the planned route and used Airplane Mode to test a loss of cellular connection. Here’s what we observed on the iPhones we tested.</p>
-            <dl className="mt-6 divide-y divide-ink/15 rounded-3xl border border-ink/15 bg-white px-5 sm:px-6">
+            <dl className="mt-6 divide-y divide-white/20 rounded-3xl bg-[#0e254e] px-5 text-white sm:px-6">
               {observations.map(([scenario, result]) => (
                 <div key={scenario} className="py-4">
                   <dt className="font-bold">{scenario}</dt>
-                  <dd className="mt-1 text-muted">{result}</dd>
+                  <dd className="mt-1 text-[#dcecff]">{result}</dd>
                 </div>
               ))}
             </dl>
           </div>
-          <figure className="mx-auto rounded-3xl border border-ink/15 bg-white p-3">
+          <figure className="mx-auto w-full max-w-sm rounded-3xl border border-ink/15 bg-white p-3">
             <Image
               src={fieldPhoto.src}
               alt={fieldPhoto.alt}
               width={fieldPhoto.width}
               height={fieldPhoto.height}
-              sizes="255px"
-              className="mx-auto h-auto max-h-[28rem] w-auto max-w-full rounded-[18px]"
+              sizes="(min-width: 640px) 360px, 85vw"
+              className="aspect-[4/5] w-full rounded-[18px] object-cover object-[center_65%]"
             />
             <figcaption className="px-2 pb-1 pt-3 text-sm text-muted">The Stride team on the BSD–Anyer test ride.</figcaption>
           </figure>

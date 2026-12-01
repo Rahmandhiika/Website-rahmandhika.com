@@ -43,7 +43,8 @@ describe("project pages", () => {
     const contribution = screen.getByRole("region", { name: "My contribution" });
     const evidence = screen.getByRole("region", { name: "What we tested on the road" });
 
-    expect(hero.getAllByRole("img")).toHaveLength(2);
+    expect(hero.getAllByRole("img")).toHaveLength(3);
+    expect(hero.getByRole("img", { name: "Stride app icon" })).toBeInTheDocument();
     expect(hero.getByRole("img", { name: /tour details screen/i })).toBeInTheDocument();
     expect(hero.getByRole("img", { name: /rider is off route/i })).toBeInTheDocument();
     expect(within(evidence).getByRole("img", { name: /test ride to Anyer/i })).toBeInTheDocument();

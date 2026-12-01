@@ -16,7 +16,7 @@ describe("content", () => {
 
   test("featured projects are the six in agreed order", () => {
     const featured = projects.filter((p) => p.featured).sort((a, b) => a.order - b.order).map((p) => p.slug);
-    expect(featured).toEqual(["stride", "chaingo", "cashier-system", "meander", "badminkuy", "mazdu"]);
+    expect(featured).toEqual(["stride", "restme", "chaingo", "meander", "badminkuy", "trivoi"]);
   });
 
   test.each(SLUGS)("%s has chips, 3 stats, a story and alt text", (slug) => {

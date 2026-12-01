@@ -10,7 +10,7 @@ export const projects: Project[] = [
     "story": "On a group motorcycle tour, riders can get split up and lose signal. Stride helps riders stay together and talk offline. I led the UI and design system. Our team interviewed eight people during research and spoke with two more during a field test on a group ride.",
     "appStoreUrl": "https://apps.apple.com/id/app/stride-touring-app/id6835531980",
     "chips": {
-      "role": "Product Designer",
+      "role": "Lead Product Designer",
       "period": "Sep 2026 – now",
       "tools": [
         "Figma"
@@ -113,7 +113,7 @@ export const projects: Project[] = [
       }
     ],
     "featured": true,
-    "order": 2
+    "order": 3
   },
   {
     "slug": "meander",
@@ -258,8 +258,8 @@ export const projects: Project[] = [
         "caption": "Order served on time"
       }
     ],
-    "featured": false,
-    "order": 7
+    "featured": true,
+    "order": 2
   },
   {
     "slug": "trivoi",
@@ -307,8 +307,8 @@ export const projects: Project[] = [
         "caption": "Idle animation, frame by frame"
       }
     ],
-    "featured": false,
-    "order": 8
+    "featured": true,
+    "order": 6
   },
   {
     "slug": "cashier-system",
@@ -357,8 +357,8 @@ export const projects: Project[] = [
         "caption": "Recreated with made-up data to protect the client"
       }
     ],
-    "featured": true,
-    "order": 3
+    "featured": false,
+    "order": 7
   },
   {
     "slug": "mazdu",
@@ -413,8 +413,8 @@ export const projects: Project[] = [
         "caption": "In the maze"
       }
     ],
-    "featured": true,
-    "order": 6
+    "featured": false,
+    "order": 8
   },
   {
     "slug": "mentoring",

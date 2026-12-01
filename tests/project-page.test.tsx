@@ -25,7 +25,7 @@ describe("project pages", () => {
     render(await Page(params("stride")));
     expect(screen.getByRole("heading", { level: 1, name: "Stride" })).toBeInTheDocument();
     expect(screen.getByText(/interviewed eight people during research and spoke with two more during a field test/)).toBeInTheDocument();
-    expect(screen.getByText("Product Designer")).toBeInTheDocument();
+    expect(screen.getByText("Lead Product Designer")).toBeInTheDocument();
     expect(screen.getByText("On the App Store")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /view on the app store/i })).toHaveAttribute(
       "href",

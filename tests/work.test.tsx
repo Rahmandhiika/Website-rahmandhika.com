@@ -13,14 +13,17 @@ describe("WorkSection", () => {
   test("featured cards come first in agreed order", () => {
     render(<WorkSection />);
     const titles = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
-    expect(titles.slice(0, 6)).toEqual(["Stride", "ChainGO", "Cashier System", "Meander", "BadminKuy", "MazDu"]);
+    expect(titles).toEqual([
+      "Stride", "RestMe", "ChainGO", "Meander", "BadminKuy", "TriVoi",
+      "More work", "Cashier System", "MazDu", "Mentoring",
+    ]);
   });
 
   test("each featured card shows its one-liner and role", () => {
     render(<WorkSection />);
     const stride = screen.getByRole("article", { name: "Stride" });
     expect(within(stride).getByText(projects.find((p) => p.slug === "stride")!.oneLiner)).toBeInTheDocument();
-    expect(within(stride).getByText("Product Designer")).toBeInTheDocument();
+    expect(within(stride).getByText("Lead Product Designer")).toBeInTheDocument();
   });
 
   test("section is anchored and offers the portfolio PDF", () => {

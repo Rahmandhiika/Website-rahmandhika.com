@@ -69,6 +69,9 @@ describe("project pages", () => {
     const design = screen.getByRole("region", { name: /which shipment needs attention/i });
     expect(within(design).getByRole("link", { name: /early dashboard/i })).toHaveAttribute("href", "/work/chaingo/dashboard-before.webp");
     expect(within(design).getByRole("link", { name: /revised overview/i })).toHaveAttribute("href", "/work/chaingo/dashboard.webp");
+    const hardware = screen.getByRole("region", { name: /designing the hardware/i });
+    expect(within(hardware).getAllByRole("img")).toHaveLength(3);
+    expect(within(hardware).getByRole("link", { name: /simulated cargo setup/i })).toHaveAttribute("href", "/work/chaingo/iot-simulation.webp");
     expect(screen.getByText(/original demo backend is now offline/i)).toBeInTheDocument();
   });
 

@@ -62,10 +62,10 @@ export const projects: Project[] = [
     "slug": "chaingo",
     "title": "ChainGO",
     "subtitle": "Fruit delivery monitoring",
-    "oneLiner": "A Mac dashboard that helps logistics admins spot which mango crates need attention in transit.",
-    "story": "Our research pointed to a problem: mangoes could arrive overripe or damaged. Our team built a prototype that turned sensor readings into shelf-life estimates and crate-level warnings. I designed the macOS dashboard and helped build reusable SwiftUI components.",
+    "oneLiner": "An IoT prototype and Mac dashboard that help logistics admins spot which mango crates need attention in transit.",
+    "story": "Our research pointed to a problem: mangoes could arrive overripe or damaged. Our team built a prototype that turned sensor readings into shelf-life estimates and crate-level warnings. I designed the macOS dashboard and the physical IoT units, assembled and secured their components, and helped build reusable SwiftUI components.",
     "chips": {
-      "role": "macOS Dashboard Designer",
+      "role": "Product Designer · macOS & IoT",
       "period": "Jul – Aug 2026",
       "tools": [
         "SwiftUI",

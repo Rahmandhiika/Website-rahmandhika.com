@@ -14,6 +14,12 @@ const phoneScreens = [
   { name: "alerts", title: "Respond to alerts", note: "See the affected crate, the sensor reading, and what to check. Mark the alert as handled.", alt: "In-transit screen with crate alerts for temperature, humidity, and ethylene and Sudah ditangani buttons" },
 ];
 
+const prototypePhotos = [
+  { name: "iot-cargo", title: "Cargo compartment unit", note: "The prototype unit designed for the rear cargo compartment.", alt: "Wired sensor components mounted inside a clear enclosure" },
+  { name: "iot-simulation", title: "Simulated cargo setup", note: "We placed the cargo unit with mangoes in an insulated container to simulate the setup.", alt: "Prototype sensor unit beside mangoes inside an insulated container, with a second unit outside" },
+  { name: "iot-cab", title: "Front cab unit", note: "The second unit was designed for the front cab shared by the driver and truck assistant.", alt: "Clear prototype enclosure with mounted components and a GPS antenna beside it" },
+];
+
 export function ChainGOCaseStudy({ overview }: { overview: Img }) {
   return (
     <div className="mt-14 space-y-12 sm:space-y-16">
@@ -47,7 +53,28 @@ export function ChainGOCaseStudy({ overview }: { overview: Img }) {
         </h2>
         <div className="mt-4 grid max-w-5xl gap-4 text-lg leading-relaxed md:grid-cols-2 md:gap-10">
           <p>I paired color with a ripeness label and an estimate of days remaining. In the example above, the red card marks KRT-03 as overripe with three days left. The admin can open a crate to inspect its temperature, humidity, and ethylene readings.</p>
-          <p>In our team demo, a logistics admin could send instructions from the Mac dashboard to a truck assistant’s phone. I designed the Mac dashboard and helped build reusable SwiftUI components to move the interface work along. The original demo backend is now offline.</p>
+          <p>In our team demo, a logistics admin could send instructions from the Mac dashboard to a truck assistant’s phone. The original demo backend is now offline.</p>
+        </div>
+      </section>
+      <section id="chaingo-hardware" aria-labelledby="chaingo-hardware-title" className="scroll-mt-28 border-t border-ink/20 pt-8">
+        <h2 id="chaingo-hardware-title" className="font-display text-2xl uppercase leading-tight sm:text-3xl">
+          Designing the hardware for the truck
+        </h2>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed">
+          I designed the physical IoT units, arranged the components inside each enclosure, and secured them in place. One unit was intended for the cargo compartment and the other for the front cab.
+        </p>
+        <div className="mt-6 grid gap-5 sm:grid-cols-3">
+          {prototypePhotos.map(({ name, title, note, alt }) => (
+            <figure key={name} className="min-w-0 rounded-3xl border border-ink/15 bg-white p-3 sm:p-4">
+              <a href={`/work/chaingo/${name}.webp`} aria-label={`Open full-size photo: ${title}`} className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-cream focus-visible:outline-2 focus-visible:outline-ink">
+                <Image src={`/work/chaingo/${name}.webp`} alt={alt} fill sizes="(min-width: 1200px) 360px, (min-width: 640px) 30vw, 85vw" className="object-contain" />
+              </a>
+              <figcaption className="mt-3">
+                <p className="font-bold">{title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{note}</p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
       <section id="chaingo-ios" aria-labelledby="chaingo-ios-title" className="scroll-mt-28 border-t border-ink/20 pt-8">

@@ -1,0 +1,49 @@
+import Image from "next/image";
+import type { Img } from "@/content/types";
+
+const earlyDashboard = {
+  src: "/work/chaingo/dashboard-before.webp",
+  width: 1024,
+  height: 959,
+  alt: "Early ChainGO dashboard combining the shipment list, crates, sensor readings, and truck map on one screen",
+};
+
+export function ChainGOCaseStudy({ overview }: { overview: Img }) {
+  return (
+    <div className="mt-14 space-y-12 sm:space-y-16">
+      <section id="chaingo-design" aria-labelledby="chaingo-design-title" className="scroll-mt-28 border-t border-ink/20 pt-8">
+        <h2 id="chaingo-design-title" className="font-display text-2xl uppercase leading-tight sm:text-3xl">
+          Which shipment needs attention?
+        </h2>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed">
+          My first design put the shipment list, crate layout, sensor readings, and truck map on the same screen. After getting feedback to study data visualization, I redesigned the dashboard around the admin’s first decision: which shipment should I check?
+        </p>
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          {[
+            { image: earlyDashboard, title: "Early dashboard", note: "The overview and truck detail competed for attention on one screen." },
+            { image: overview, title: "Revised overview", note: "The home screen brings urgent alerts and active shipments forward. Crate readings live in the shipment detail." },
+          ].map(({ image, title, note }) => (
+            <figure key={image.src} className="flex min-w-0 flex-col rounded-3xl border border-ink/15 bg-white p-3 sm:p-4">
+              <a href={image.src} aria-label={`Open full-size image: ${title}`} className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-cream hover:bg-yellow/20 focus-visible:outline-2 focus-visible:outline-ink">
+                <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1200px) 540px, (min-width: 768px) 44vw, 90vw" className="object-contain p-2 sm:p-3" />
+              </a>
+              <figcaption className="px-1 pb-1 pt-3">
+                <p className="font-bold">{title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted">{note}</p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+      <section aria-labelledby="chaingo-crate-title" className="border-t border-ink/20 pt-8">
+        <h2 id="chaingo-crate-title" className="font-display text-2xl uppercase leading-tight sm:text-3xl">
+          Which crate should the admin check?
+        </h2>
+        <div className="mt-4 grid max-w-5xl gap-4 text-lg leading-relaxed md:grid-cols-2 md:gap-10">
+          <p>I paired color with a ripeness label and an estimate of days remaining. In the example above, the red card marks KRT-03 as overripe with three days left. The admin can open a crate to inspect its temperature, humidity, and ethylene readings.</p>
+          <p>In our team demo, a logistics admin could send instructions from the Mac dashboard to a truck assistant’s phone. I designed the Mac dashboard and helped build reusable SwiftUI components to move the interface work along. The original demo backend is now offline.</p>
+        </div>
+      </section>
+    </div>
+  );
+}

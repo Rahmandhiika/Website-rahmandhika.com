@@ -63,6 +63,15 @@ describe("project pages", () => {
     expect(within(gameplay).getByRole("link", { name: /view source on github/i })).toHaveAttribute("href", "https://github.com/Rahmandhiika/Restaurant-Tamer-RestMe-");
   });
 
+  test("shows ChainGO’s design comparison and qualifies the historical demo", async () => {
+    render(await Page(params("chaingo")));
+    expect(screen.getByRole("img", { name: /KRT-03 marked overripe/i })).toBeInTheDocument();
+    const design = screen.getByRole("region", { name: /which shipment needs attention/i });
+    expect(within(design).getByRole("link", { name: /early dashboard/i })).toHaveAttribute("href", "/work/chaingo/dashboard-before.webp");
+    expect(within(design).getByRole("link", { name: /revised overview/i })).toHaveAttribute("href", "/work/chaingo/dashboard.webp");
+    expect(screen.getByText(/original demo backend is now offline/i)).toBeInTheDocument();
+  });
+
   test("unknown slug calls notFound", async () => {
     await expect(Page(params("nope"))).rejects.toThrow("NEXT_NOT_FOUND");
     expect(notFound).toHaveBeenCalled();

@@ -11,6 +11,7 @@ import { StoryCard } from "@/components/StoryCard";
 import { ProjectArtwork } from "@/components/ProjectArtwork";
 import { StrideCaseStudy } from "@/components/StrideCaseStudy";
 import { RestMeCaseStudy } from "@/components/RestMeCaseStudy";
+import { ChainGOCaseStudy } from "@/components/ChainGOCaseStudy";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -70,7 +71,8 @@ export default async function ProjectPage({ params }: Props) {
         <StoryCard story={project.story} chips={project.chips} stats={project.stats} />
         {fieldPhoto && <StrideCaseStudy fieldPhoto={fieldPhoto} />}
         {project.slug === "restme" && <RestMeCaseStudy />}
-        {!fieldPhoto && visuals.length > 0 && (
+        {project.slug === "chaingo" && <ChainGOCaseStudy overview={project.gallery[0]} />}
+        {!fieldPhoto && project.slug !== "chaingo" && visuals.length > 0 && (
           <section aria-labelledby="project-visuals" className="mt-14 border-t border-ink/20 pt-8">
             <h2 id="project-visuals" className="mb-5 font-display text-2xl uppercase md:text-3xl">Project visuals</h2>
             <div className={visuals.length > 1 ? "grid gap-5 md:grid-cols-2" : "max-w-4xl"}>

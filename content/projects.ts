@@ -62,10 +62,10 @@ export const projects: Project[] = [
     "slug": "chaingo",
     "title": "ChainGO",
     "subtitle": "Fruit delivery monitoring",
-    "oneLiner": "A Mac dashboard that shows how fruit is holding up during delivery.",
-    "story": "ChainGO uses sensors to monitor fruit in transit and shows temperature, humidity, and ripeness on a Mac dashboard. Our six-person team built it in 20 days. I designed the dashboard and helped build reusable SwiftUI components.",
+    "oneLiner": "A Mac dashboard that helps logistics admins spot which mango crates need attention in transit.",
+    "story": "Our research pointed to a problem: mangoes could arrive overripe or damaged. Our team built a prototype that turned sensor readings into shelf-life estimates and crate-level warnings. I designed the macOS dashboard and helped build reusable SwiftUI components.",
     "chips": {
-      "role": "Designer + SwiftUI",
+      "role": "macOS Dashboard Designer",
       "period": "Jul – Aug 2026",
       "tools": [
         "SwiftUI",
@@ -91,25 +91,18 @@ export const projects: Project[] = [
     "footerRight": "Apple Developer Academy",
     "accent": "green",
     "cover": {
-      "src": "/work/chaingo/dashboard.webp",
+      "src": "/work/chaingo/truck-detail.webp",
       "width": 1512,
-      "height": 982,
-      "alt": "ChainGO Mac dashboard showing days until the fruit spoils"
+      "height": 1534,
+      "alt": "ChainGO truck detail showing crate KRT-03 marked overripe in red with three days remaining",
+      "caption": "Shipment detail with ripeness and estimated shelf life per crate"
     },
     "gallery": [
       {
-        "src": "/work/chaingo/truck-detail.webp",
+        "src": "/work/chaingo/dashboard.webp",
       "width": 1512,
-      "height": 1534,
-        "alt": "ChainGO truck detail with crate list, map, and sensor readings",
-        "caption": "Truck detail"
-      },
-      {
-        "src": "/work/chaingo/mascot.webp",
-      "width": 800,
-      "height": 805,
-        "alt": "ChainGO mango mascot sitting on a crate",
-        "caption": "Mascot sticker"
+        "height": 982,
+        "alt": "Revised ChainGO home screen showing a priority alert, active shipments, and crate ripeness across trucks"
       }
     ],
     "featured": true,

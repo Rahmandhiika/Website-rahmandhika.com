@@ -9,6 +9,7 @@ import { Footer } from "@/components/Footer";
 import { DisplayTitle } from "@/components/DisplayTitle";
 import { StoryCard } from "@/components/StoryCard";
 import { ProjectArtwork } from "@/components/ProjectArtwork";
+import { StrideCaseStudy } from "@/components/StrideCaseStudy";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -29,6 +30,7 @@ export default async function ProjectPage({ params }: Props) {
   const heroShots = projectArtwork(project);
   const visuals = [project.cover, ...project.gallery].filter((img) => !heroShots.includes(img));
   const heroCaption = project.slug === "stride" ? "Tour details and an off-route alert" : heroShots[0].caption;
+  const fieldPhoto = project.slug === "stride" ? project.gallery.find((img) => img.src.endsWith("/anyer.webp")) : undefined;
 
   return (
     <>
@@ -60,7 +62,8 @@ export default async function ProjectPage({ params }: Props) {
           </figure>
         </header>
         <StoryCard story={project.story} chips={project.chips} stats={project.stats} />
-        {visuals.length > 0 && (
+        {fieldPhoto && <StrideCaseStudy fieldPhoto={fieldPhoto} />}
+        {!fieldPhoto && visuals.length > 0 && (
           <section aria-labelledby="project-visuals" className="mt-14 border-t border-ink/20 pt-8">
             <h2 id="project-visuals" className="mb-5 font-display text-2xl uppercase md:text-3xl">Project visuals</h2>
             <div className={visuals.length > 1 ? "grid gap-5 md:grid-cols-2" : "max-w-4xl"}>

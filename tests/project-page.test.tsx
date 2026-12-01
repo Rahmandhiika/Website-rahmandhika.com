@@ -24,7 +24,7 @@ describe("project pages", () => {
   test("stride page shows title, story, chips, stats and links to the other 8", async () => {
     render(await Page(params("stride")));
     expect(screen.getByRole("heading", { level: 1, name: "Stride" })).toBeInTheDocument();
-    expect(screen.getByText(/interviewed eight people during research and spoke with two more during a field test/)).toBeInTheDocument();
+    expect(screen.getByText(/interviewed eight people during research and spoke with two more at a BSD Bikers ride/)).toBeInTheDocument();
     expect(screen.getByText("Lead Product Designer")).toBeInTheDocument();
     expect(screen.getByText("On the App Store")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /view on the app store/i })).toHaveAttribute(
@@ -41,13 +41,23 @@ describe("project pages", () => {
     const { container } = render(await Page(params("stride")));
     const hero = within(container.querySelector("main > header") as HTMLElement);
     const contribution = screen.getByRole("region", { name: "My contribution" });
-    const evidence = screen.getByRole("region", { name: "Project visuals" });
+    const evidence = screen.getByRole("region", { name: "What we tested on the road" });
 
     expect(hero.getAllByRole("img")).toHaveLength(2);
     expect(hero.getByRole("img", { name: /tour details screen/i })).toBeInTheDocument();
     expect(hero.getByRole("img", { name: /rider is off route/i })).toBeInTheDocument();
     expect(within(evidence).getByRole("img", { name: /test ride to Anyer/i })).toBeInTheDocument();
     expect(contribution.compareDocumentPosition(evidence) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(evidence).getByText(/could use the call without a cellular connection/)).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: /designing from a rider/i })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: /bring warnings onto the map/i })).toBeInTheDocument();
+  });
+
+  test("keeps the regular project visuals for RestMe", async () => {
+    render(await Page(params("restme")));
+    const visuals = screen.getByRole("region", { name: "Project visuals" });
+    expect(within(visuals).getByRole("img", { name: /served to the fire-fox/i })).toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "In this case study" })).not.toBeInTheDocument();
   });
 
   test("unknown slug calls notFound", async () => {

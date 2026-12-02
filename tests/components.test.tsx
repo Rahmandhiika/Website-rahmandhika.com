@@ -1,10 +1,11 @@
 import { describe, expect, test } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { ChipRow } from "@/components/ChipRow";
 import { StatRow } from "@/components/StatRow";
 import { DisplayTitle } from "@/components/DisplayTitle";
 import { Polaroid } from "@/components/Polaroid";
 import { Footer } from "@/components/Footer";
+import { BadminKuyCardPreview } from "@/components/BadminKuyCardPreview";
 
 describe("ChipRow", () => {
   test("renders role, period, then each tool in order", () => {
@@ -50,5 +51,33 @@ describe("Footer", () => {
     expect(pdf).toHaveAttribute("href", "/Rahmandhika-Portfolio.pdf");
     expect(pdf).toHaveAttribute("target", "_blank");
     expect(pdf.getAttribute("rel")).toContain("noopener");
+  });
+});
+
+describe("BadminKuyCardPreview", () => {
+  test("tracks 4-4 -> 5-4 -> 5-5 serving rotation and resets cleanly", () => {
+    render(<BadminKuyCardPreview />);
+    const blue = screen.getByRole("button", { name: /\+1 Blue/ });
+    const red = screen.getByRole("button", { name: /\+1 Red/ });
+    expect(blue).toHaveTextContent("4");
+    expect(red).toHaveTextContent("4");
+    expect(screen.getByText("Team Blue · Player 1")).toBeInTheDocument();
+    expect(screen.getByText(/Serve from Right/)).toBeInTheDocument();
+
+    fireEvent.click(blue);
+    expect(blue).toHaveTextContent("5");
+    expect(screen.getByText("Team Blue · Player 1")).toBeInTheDocument();
+    expect(screen.getByText(/Serve from Left/)).toBeInTheDocument();
+
+    fireEvent.click(red);
+    expect(red).toHaveTextContent("5");
+    expect(screen.getByText("Team Red · Player 1")).toBeInTheDocument();
+    expect(screen.getByText(/Serve from Left/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(blue).toHaveTextContent("4");
+    expect(red).toHaveTextContent("4");
+    expect(screen.getByText("Team Blue · Player 1")).toBeInTheDocument();
+    expect(screen.getByText(/Serve from Right/)).toBeInTheDocument();
   });
 });

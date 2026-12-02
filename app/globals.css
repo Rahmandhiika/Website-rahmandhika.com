@@ -398,6 +398,18 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .badminkuy-pop {
+    animation: badminkuy-pop 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes badminkuy-pop {
+  0% { transform: scale(0.92); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
   .restme-dish {
     animation: restme-dish-float 1.4s ease-in-out infinite;
   }

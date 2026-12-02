@@ -290,6 +290,63 @@ test("Meander starts at the Academy pin and turns the three quest photos into a 
   await expect(page).toHaveURL(/\/work\/meander$/);
 });
 
+for (const width of [390, 1440]) {
+  test(`BadminKuy scores 4-4 -> 5-4 -> 5-5, keeps card height stable, and resets at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/#work");
+    const card = page.getByRole("article", { name: "BadminKuy" });
+    const preview = card.getByRole("group", { name: "BadminKuy interactive scorekeeper" });
+    const blue = preview.getByRole("button", { name: /\+1 Blue/ });
+    const red = preview.getByRole("button", { name: /\+1 Red/ });
+    const reset = preview.getByRole("button", { name: "Reset" });
+
+    await expect(preview.getByText("Tap the team that won the rally.")).toBeVisible();
+    await expect(blue).toBeVisible();
+    await expect(red).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const initialHeight = await card.evaluate((el) => el.clientHeight);
+
+    await expect(blue).toContainText("4");
+    await expect(red).toContainText("4");
+    await expect(preview.getByText("Team Blue · Player 1")).toBeVisible();
+    await expect(preview.getByText(/Serve from Right/)).toBeVisible();
+
+    await blue.focus();
+    await page.keyboard.press("Enter");
+    await expect(blue).toContainText("5");
+    await expect(preview.getByText("Team Blue · Player 1")).toBeVisible();
+    await expect(preview.getByText(/Serve from Left/)).toBeVisible();
+    expect(await card.evaluate((el) => el.clientHeight)).toBe(initialHeight);
+
+    await red.click();
+    await expect(red).toContainText("5");
+    await expect(preview.getByText("Team Red · Player 1")).toBeVisible();
+    await expect(preview.getByText(/Serve from Left/)).toBeVisible();
+    expect(await card.evaluate((el) => el.clientHeight)).toBe(initialHeight);
+
+    await reset.focus();
+    await page.keyboard.press("Enter");
+    await expect(blue).toContainText("4");
+    await expect(red).toContainText("4");
+    await expect(preview.getByText("Team Blue · Player 1")).toBeVisible();
+    await expect(preview.getByText(/Serve from Right/)).toBeVisible();
+
+    await card.getByRole("link").click();
+    await expect(page).toHaveURL(/\/work\/badminkuy$/);
+  });
+}
+
+test("BadminKuy respects reduced motion and fits 320px without overflow", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#work");
+  const preview = page.getByRole("article", { name: "BadminKuy" }).getByRole("group", { name: "BadminKuy interactive scorekeeper" });
+  await preview.getByRole("button", { name: /\+1 Blue/ }).click();
+  await expect(preview.locator(".badminkuy-pop").first()).toHaveCSS("animation-name", "none");
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
 test("BadminKuy’s title fits on one line across viewport sizes", async ({ page }) => {
   await page.goto("/work/badminkuy");
   await page.evaluate(() => document.fonts.ready);

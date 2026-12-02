@@ -6,6 +6,7 @@ import { ProjectArtwork } from "./ProjectArtwork";
 import { RestMeCardGame } from "./RestMeCardGame";
 import { ChainGOCardPreview } from "./ChainGOCardPreview";
 import { MeanderCardPreview } from "./MeanderCardPreview";
+import { BadminKuyCardPreview } from "./BadminKuyCardPreview";
 
 export function ProjectCard({ project, size = "large" }: { project: Project; size?: "large" | "small" }) {
   const id = `card-${project.slug}`;
@@ -13,8 +14,9 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
   const restMe = project.slug === "restme";
   const meander = project.slug === "meander";
   const chainGo = project.slug === "chaingo";
-  const interactive = restMe || meander || chainGo;
-  const hasIcon = interactive || project.slug === "stride";
+  const badminKuy = project.slug === "badminkuy";
+  const interactive = restMe || meander || chainGo || badminKuy;
+  const hasIcon = restMe || meander || chainGo || project.slug === "stride";
   const cardStyle = "flex h-full flex-col gap-5 rounded-[32px] border-2 border-ink bg-white p-4 md:p-5";
   const details = (
     <div className="flex flex-col gap-3">
@@ -35,7 +37,7 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
     <article aria-labelledby={id} className="group">
       {interactive ? (
         <div className={`${restMe ? "restme-card" : ""} ${cardStyle} hover:[&_h3]:underline motion-safe:transition-transform motion-safe:hover:-translate-y-px`}>
-          {restMe ? <RestMeCardGame /> : meander ? <MeanderCardPreview /> : <ChainGOCardPreview />}
+          {restMe ? <RestMeCardGame /> : meander ? <MeanderCardPreview /> : chainGo ? <ChainGOCardPreview /> : <BadminKuyCardPreview />}
           <Link href={`/work/${project.slug}`} className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink focus-visible:[&_h3]:underline">
             {details}
           </Link>

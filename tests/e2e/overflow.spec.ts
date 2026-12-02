@@ -507,3 +507,30 @@ test("featured cards tilt toward the mouse and hero layers follow the pointer", 
   await page.mouse.move(100, 100);
   await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--px"))).not.toBe("");
 });
+
+test("Pause motion freezes looping animations and the RestMe video, and remembers it", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#work");
+  const toggle = page.getByRole("button", { name: "Pause motion" });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".float")).toHaveCSS("animation-play-state", "paused");
+  await expandProject(page, "RestMe");
+  const video = page.getByRole("article", { name: "RestMe" }).locator("video");
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
+
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "paused");
+  await page.getByRole("button", { name: "Pause motion" }).click();
+  await expect(page.locator(".float")).toHaveCSS("animation-play-state", "running");
+});
+
+test("opening a project from a card keeps the title and lands on the case study", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#work");
+  await page.getByRole("article", { name: "Cashier System" }).getByRole("link").click();
+  await expect(page).toHaveURL(/\/work\/cashier-system$/);
+  await expect(page.getByRole("heading", { level: 1, name: "Cashier System" })).toBeVisible();
+  await page.getByRole("link", { name: "← All work" }).click();
+  await expect(page).toHaveURL(/\/#work$/);
+});

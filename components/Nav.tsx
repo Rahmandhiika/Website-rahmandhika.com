@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site } from "@/content/site";
 import { Icon } from "./Icon";
 import { ThemeToggle } from "./ThemeToggle";
+import { MotionToggle } from "./MotionToggle";
 
 const item = "rounded-full px-4 py-2 text-sm font-bold hover:bg-cream";
 
@@ -19,6 +20,7 @@ export function Nav() {
           <a className={`${item} hidden sm:inline-block`} href="/#work">Work</a>
           <a className={`${item} hidden sm:inline-block`} href="/#services">Services</a>
           <a className={`${item} hidden sm:inline-block`} href="/#about">About</a>
+          <MotionToggle />
           <ThemeToggle />
           <a
             className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-bold text-cream transition-colors hover:bg-blue"

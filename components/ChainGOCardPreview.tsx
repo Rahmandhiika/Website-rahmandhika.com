@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { useMotionPaused } from "./motion";
 
 const stages = [
   { label: "Overview", heading: "A crate needs attention", caption: "The logistics admin spots KRT-B03 in the shipment overview." },
@@ -25,7 +26,8 @@ export function ChainGOCardPreview() {
   const [handled, setHandled] = useState(false);
   const stage = stages[step];
   const last = step === stages.length - 1;
-  const auto = playing ?? !reducedMotion;
+  const motionPaused = useMotionPaused();
+  const auto = playing ?? (!reducedMotion && !motionPaused);
 
   useEffect(() => {
     const preference = window.matchMedia?.("(prefers-reduced-motion: reduce)");

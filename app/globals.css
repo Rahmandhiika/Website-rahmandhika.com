@@ -726,3 +726,29 @@
   .tilt:hover::after { opacity: 1; }
 
 }
+
+/* Pause motion (nav toggle): freeze every looping animation. Scroll-linked reveals and the
+   entrance stay, since they only move when the visitor does. */
+:root[data-motion="paused"] *:not(.reveal, .enter, .bg-floor),
+:root[data-motion="paused"] *::before,
+:root[data-motion="paused"] *::after {
+  animation-play-state: paused !important;
+}
+
+/* Page transitions (React <ViewTransition>): the project title morphs from card to case study,
+   and page content slides in the direction of travel. */
+::view-transition-group(.morph) { animation-duration: 420ms; }
+::view-transition-image-pair(.morph) { animation-name: vt-blur; }
+
+::view-transition-old(.nav-forward) { --slide-offset: -60px; animation: 150ms ease-in both vt-fade reverse, 400ms ease-in-out both vt-slide reverse; }
+::view-transition-new(.nav-forward) { --slide-offset: 60px; animation: 210ms ease-out 150ms both vt-fade, 400ms ease-in-out both vt-slide; }
+::view-transition-old(.nav-back) { --slide-offset: 60px; animation: 150ms ease-in both vt-fade reverse, 400ms ease-in-out both vt-slide reverse; }
+::view-transition-new(.nav-back) { --slide-offset: -60px; animation: 210ms ease-out 150ms both vt-fade, 400ms ease-in-out both vt-slide; }
+
+@keyframes vt-blur { 30% { filter: blur(3px); } }
+@keyframes vt-fade { from { filter: blur(3px); opacity: 0; } to { filter: blur(0); opacity: 1; } }
+@keyframes vt-slide { from { translate: var(--slide-offset); } to { translate: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

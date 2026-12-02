@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/content/projects";
 import { projectArtwork } from "@/content/project-artwork";
@@ -40,10 +41,13 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <>
       <Nav />
+      <ViewTransition enter={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }}
+        exit={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }} default="none">
       <main className="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 lg:px-12">
-        <Link href="/#work" className="inline-flex min-h-11 items-center font-bold underline decoration-2 underline-offset-4 hover:text-rust">← All work</Link>
+        <Link href="/#work" transitionTypes={["nav-back"]} className="inline-flex min-h-11 items-center font-bold underline decoration-2 underline-offset-4 hover:text-rust">← All work</Link>
         <header className="mt-5 grid items-center gap-7 lg:grid-cols-[minmax(0,0.84fr)_minmax(0,1fr)] lg:gap-14">
           <div className="min-w-0 @container">
+            <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
             <DisplayTitle
               text={project.title}
               shadow="yellow"
@@ -52,6 +56,7 @@ export default async function ProjectPage({ params }: Props) {
                 ? "whitespace-nowrap text-[min(13cqi,4.75rem)]"
                 : "break-words text-[clamp(2.25rem,10vw,4.75rem)] lg:text-[clamp(3rem,5.7vw,4.75rem)]"}
             />
+            </ViewTransition>
             <p className="mt-5 max-w-md text-[clamp(1.2rem,3vw,1.65rem)] leading-snug">{project.oneLiner}</p>
             <p className="mt-5 border-l-4 border-yellow pl-3">
               <span className="block font-bold">{project.chips.role}</span>
@@ -100,7 +105,7 @@ export default async function ProjectPage({ params }: Props) {
           <ul className="flex flex-wrap gap-3">
             {others.map((p) => (
               <li key={p.slug}>
-                <Link href={`/work/${p.slug}`} className="inline-block rounded-full border-2 border-ink bg-surface px-5 py-2 font-bold hover:border-ink/40">
+                <Link href={`/work/${p.slug}`} transitionTypes={["nav-forward"]} className="inline-block rounded-full border-2 border-ink bg-surface px-5 py-2 font-bold hover:border-ink/40">
                   {p.title}
                 </Link>
               </li>
@@ -108,6 +113,7 @@ export default async function ProjectPage({ params }: Props) {
           </ul>
         </nav>
       </main>
+      </ViewTransition>
       <Footer />
     </>
   );

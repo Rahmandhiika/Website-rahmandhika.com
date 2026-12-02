@@ -3,20 +3,23 @@
 import { useEffect, useRef, useState } from "react";
 import { RestMeCardGame } from "./RestMeCardGame";
 import { Icon } from "./Icon";
+import { useMotionPaused } from "./motion";
 
 const poster = "/work/restme/card-gameplay-poster.webp";
 
 function GameplayVideo() {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
+  const paused = useMotionPaused();
 
   useEffect(() => {
     const el = video.current;
-    if (!el || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el) return;
+    if (paused || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return el.pause();
     // Safari only autoplays when the muted flag is set before play().
     el.muted = true;
     el.play()?.catch(() => {});
-  }, []);
+  }, [paused]);
 
   return (
     <div className="preview-swap flex flex-1 flex-col overflow-hidden rounded-[20px] border border-ink/20 bg-[#20150f]">

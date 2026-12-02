@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, ViewTransition } from "react";
 import type { Project } from "@/content/types";
 import { Icon } from "./Icon";
 import { ProjectCard } from "./ProjectCard";
@@ -51,12 +51,12 @@ export function ExpandableProject({ project }: { project: Project }) {
         <h3 id={id} className="font-display text-xl uppercase leading-none">
           <button ref={expandButton} type="button" onClick={toggle} aria-expanded="false" aria-describedby={`${id}-hint`}
             className="cursor-pointer text-left uppercase after:absolute after:inset-0 after:rounded-[28px] focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-blue">
-            {project.title}
+            <ViewTransition name={`title-${project.slug}`} share="morph" default="none"><span className="inline-block">{project.title}</span></ViewTransition>
           </button>
         </h3>
         <p className="mt-1.5 text-sm font-bold uppercase tracking-wide text-rust">{project.subtitle}</p>
         <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">{project.oneLiner}</p>
-        <Link href={`/work/${project.slug}`} className="relative z-10 mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-bold underline-offset-4 hover:underline md:min-h-0">
+        <Link href={`/work/${project.slug}`} transitionTypes={["nav-forward"]} className="relative z-10 mt-2 inline-flex min-h-11 items-center gap-1 text-sm font-bold underline-offset-4 hover:underline md:min-h-0">
           Read case study <Icon name="arrowRight" size={14} />
         </Link>
       </div>

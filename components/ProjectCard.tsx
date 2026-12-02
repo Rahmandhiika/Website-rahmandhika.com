@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ViewTransition } from "react";
 import Image from "next/image";
 import type { Project } from "@/content/types";
 import { ChipRow } from "./ChipRow";
@@ -26,7 +27,7 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
         {hasIcon && <Image src={`/work/${project.slug}/app-icon.webp`} alt={`${project.title} app icon`} width={52} height={52} className="shrink-0 rounded-xl border border-ink/15" />}
         <div className="min-w-0">
           <h3 id={id} className={`font-display uppercase leading-none ${large ? "text-[26px] sm:text-3xl md:text-4xl" : "text-2xl"}`}>
-            {project.title}
+            <ViewTransition name={`title-${project.slug}`} share="morph" default="none"><span className="inline-block">{project.title}</span></ViewTransition>
           </h3>
           <p className={`${hasIcon ? "mt-2" : "mt-3"} text-sm font-bold uppercase tracking-wide text-rust`}>{project.subtitle}</p>
         </div>
@@ -48,12 +49,12 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
       {interactive ? (
         <div className={`${restMe ? "restme-card" : ""} ${cardStyle} hover:[&_h3]:underline motion-safe:transition-transform motion-safe:hover:-translate-y-px`}>
           <div className="theme-light contents">{restMe ? <RestMeCardPreview /> : meander ? <MeanderCardPreview /> : chainGo ? <ChainGOCardPreview /> : badminKuy ? <BadminKuyCardPreview /> : <TriVoiCardPreview />}</div>
-          <Link href={`/work/${project.slug}`} className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink focus-visible:[&_h3]:underline">
+          <Link href={`/work/${project.slug}`} transitionTypes={["nav-forward"]} className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink focus-visible:[&_h3]:underline">
             {details}
           </Link>
         </div>
       ) : (
-        <Link href={`/work/${project.slug}`} className={`project-card-link ${cardStyle} transition-transform ${project.slug === "stride" ? "motion-safe:hover:-translate-y-px hover:[&_h3]:underline focus-visible:[&_h3]:underline" : "motion-safe:hover:-translate-y-1"}`}>
+        <Link href={`/work/${project.slug}`} transitionTypes={["nav-forward"]} className={`project-card-link ${cardStyle} transition-transform ${project.slug === "stride" ? "motion-safe:hover:-translate-y-px hover:[&_h3]:underline focus-visible:[&_h3]:underline" : "motion-safe:hover:-translate-y-1"}`}>
           <ProjectArtwork project={project} small={!large} />
           {details}
         </Link>

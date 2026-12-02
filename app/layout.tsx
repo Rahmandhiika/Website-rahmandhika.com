@@ -20,7 +20,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" suppressHydrationWarning className={`${bowlby.variable} ${hanken.variable} ${caveat.variable} antialiased`}>
       <head>
         {/* Set the theme before first paint so dark mode never flashes light. shortcut: reads the system theme once per load, add a matchMedia listener if live following is wanted. */}
-        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}` }} />
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(localStorage.getItem("motion")==="paused")document.documentElement.dataset.motion="paused"}catch(e){}` }} />
       </head>
       <body className="bg-cream text-ink font-body min-h-screen">
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">

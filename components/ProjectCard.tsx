@@ -18,14 +18,14 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
   const badminKuy = project.slug === "badminkuy";
   const triVoi = project.slug === "trivoi";
   const interactive = restMe || meander || chainGo || badminKuy || triVoi;
-  const hasIcon = restMe || meander || chainGo || project.slug === "stride";
+  const hasIcon = interactive || project.slug === "stride";
   const cardStyle = "flex h-full flex-col gap-5 rounded-[32px] border-2 border-ink bg-white p-4 md:p-5";
   const details = (
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-3">
         {hasIcon && <Image src={`/work/${project.slug}/app-icon.webp`} alt={`${project.title} app icon`} width={52} height={52} className="shrink-0 rounded-xl border border-ink/15" />}
-        <div>
-          <h3 id={id} className={`font-display uppercase leading-none ${large ? "text-3xl md:text-4xl" : "text-2xl"}`}>
+        <div className="min-w-0">
+          <h3 id={id} className={`font-display uppercase leading-none ${large ? "text-[26px] sm:text-3xl md:text-4xl" : "text-2xl"}`}>
             {project.title}
           </h3>
           <p className={`${hasIcon ? "mt-2" : "mt-3"} text-sm font-bold uppercase tracking-wide text-rust`}>{project.subtitle}</p>

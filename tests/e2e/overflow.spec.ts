@@ -212,6 +212,8 @@ test("ChainGO follows a crate through both hardware units and acknowledges the i
   const preview = card.getByRole("region", { name: "ChainGO shipment simulation" });
   await expect(preview.getByText("Temperature above target")).toBeVisible();
   await expect(preview.getByRole("button", { name: "Play preview" })).toBeEnabled();
+  await page.evaluate(() => document.fonts.ready);
+  const initialHeight = await card.evaluate((element) => element.clientHeight);
 
   await preview.getByRole("button", { name: "Next step" }).click();
   await expect(preview.getByRole("img", { name: /original cargo sensor/ })).toBeVisible();
@@ -222,8 +224,12 @@ test("ChainGO follows a crate through both hardware units and acknowledges the i
   await preview.getByRole("button", { name: "Next step" }).click();
   await expect(preview.getByText("Action required", { exact: true })).toBeVisible();
   await expect(preview.getByText(/Check the cooler lid/)).toBeVisible();
+  await expect(preview.locator(".chaingo-preview-stage").getByRole("button")).toHaveCount(0);
+  expect(await card.evaluate((element) => element.clientHeight)).toBe(initialHeight);
   await preview.getByRole("button", { name: "Mark as checked" }).press("Enter");
   await expect(preview.getByText("Alert handled", { exact: true })).toBeVisible();
+  expect(await card.evaluate((element) => element.clientHeight)).toBe(initialHeight);
+  await expect(preview.getByRole("button", { name: "Replay shipment" })).toBeFocused();
   await preview.getByRole("button", { name: "Replay shipment" }).click();
   await expect(preview.getByText("Temperature above target")).toBeVisible();
   await card.getByRole("link").click();

@@ -7,7 +7,7 @@ const stages = [
   { label: "Overview", heading: "A crate needs attention", caption: "The logistics admin spots KRT-B03 in the shipment overview." },
   { label: "Cargo", heading: "The sensor reads the crate", caption: "The cargo unit measures a temperature of 17.3 °C." },
   { label: "Front cab", heading: "The reading reaches the cab", caption: "The front-cab unit relays the reading to ChainGO." },
-  { label: "Mac detail", heading: "The admin checks the reading", caption: "On macOS, the admin can see the crate, the reading, and its target range." },
+  { label: "Mac detail", heading: "The admin checks the reading", caption: "The Mac shows the crate temperature and its target range." },
   { label: "iPhone", heading: "The truck assistant gets an alert", caption: "The iPhone alert shows what to check. Try marking it as handled." },
 ] as const;
 
@@ -18,7 +18,6 @@ const instruction = "Check the cooler lid and close it securely if it’s open."
 
 export function ChainGOCardPreview() {
   const preview = useRef<HTMLElement>(null);
-  const replayButton = useRef<HTMLButtonElement>(null);
   const [step, setStep] = useState(0);
   const [inView, setInView] = useState(false);
   const [playing, setPlaying] = useState<boolean | null>(null);
@@ -50,10 +49,6 @@ export function ChainGOCardPreview() {
     return () => window.clearTimeout(timer);
   }, [inView, auto, last, handled, step]);
 
-  useEffect(() => {
-    if (handled) replayButton.current?.focus({ preventScroll: true });
-  }, [handled]);
-
   function select(next: number) {
     setPlaying(false);
     setHandled(false);
@@ -74,7 +69,7 @@ export function ChainGOCardPreview() {
 
   return (
     <section ref={preview} aria-label="ChainGO shipment simulation" className="chaingo-preview overflow-hidden rounded-[20px] border border-[#d7dfd1] bg-[#f3f5ee] text-[#173229]">
-      <header className="flex items-center justify-between gap-2 border-b border-[#d7dfd1] px-3 py-1.5 sm:px-4">
+      <header className="flex min-h-[59px] items-center justify-between gap-2 border-b border-[#d7dfd1] px-3 py-1.5 sm:px-4">
         <div>
           <p className="text-[11px] leading-tight text-[#39594a]">Shipment simulation</p>
           <p className="text-xs font-bold tracking-wide">{delivery} <span className="mx-1 text-[#587767]" aria-hidden="true">/</span> {crate}</p>
@@ -85,7 +80,7 @@ export function ChainGOCardPreview() {
         </button>
       </header>
 
-      <div className="chaingo-preview-stage relative isolate grid min-h-[306px] place-items-center overflow-hidden px-3 py-4 sm:px-4" data-stage={handled ? "handled" : stage.label}>
+      <div className="chaingo-preview-stage relative isolate grid h-[306px] place-items-center overflow-auto px-3 py-4 sm:px-4" data-stage={handled ? "handled" : stage.label}>
         <div key={handled ? "handled" : step} className="chaingo-preview-scene w-full max-w-[400px]">
           {step === 1 || step === 2 ? (
             <figure className="relative mx-auto max-w-[350px] overflow-hidden rounded-xl border border-white/35 bg-[#213e33] shadow-lg">
@@ -111,7 +106,6 @@ export function ChainGOCardPreview() {
                 </div>
                 <p className="mt-1 text-sm"><strong className="mr-2 text-xl leading-none text-[#b02e2b]">{reading}</strong><span className="whitespace-nowrap text-[11px]">Target 10–13 °C</span></p>
                 <p className="mt-1 text-xs leading-snug">{instruction}</p>
-                <button type="button" onClick={advance} className="mt-2 min-h-11 w-full rounded-lg bg-[#9bd2b7] px-2 text-xs font-bold hover:bg-[#b6e1c9] focus-visible:outline-2 focus-visible:outline-offset-2">Mark as checked</button>
               </div>
             </div>
           ) : (
@@ -155,14 +149,14 @@ export function ChainGOCardPreview() {
             </li>
           ))}
         </ol>
-        <div className="mt-2 min-h-[70px]" aria-live={auto && !last && !handled ? "off" : "polite"}>
+        <div className="mt-2 min-h-[88px] sm:min-h-[70px]" aria-live={auto && !last && !handled ? "off" : "polite"}>
           <p className="text-base font-bold leading-tight">{handled ? "Alert acknowledged" : stage.heading}</p>
           <p className="mt-1 text-sm leading-snug text-[#39594a]">{handled ? "The dashboard records the acknowledgement for KRT-B03." : stage.caption}</p>
         </div>
-        {!last && <button ref={replayButton} type="button" onClick={advance}
+        <button type="button" onClick={advance}
           className="min-h-11 w-full rounded-lg bg-[#173e31] px-3 text-sm font-bold text-white hover:bg-[#245a42] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#173e31]">
-          {handled ? "Replay shipment" : "Next step"}
-        </button>}
+          {handled ? "Replay shipment" : last ? "Mark as checked" : "Next step"}
+        </button>
       </div>
     </section>
   );

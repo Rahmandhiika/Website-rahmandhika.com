@@ -24,4 +24,4 @@ export type Project = {
 };
 
 export type ExperienceItem = { period: string; role: string; org: string; group: "Work" | "Organization" };
-export type Service = { number: string; title: string; body: string };
+export type Service = { number: string; title: string; body: string; proof: { label: string; href: string } };

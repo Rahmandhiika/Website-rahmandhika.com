@@ -10,9 +10,9 @@ const caveat = Caveat_Brush({ variable: "--font-caveat", weight: "400", subsets:
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rahmandhika.com"),
-  title: "Rahmandhika · Design Engineer",
+  title: `Rahmandhika · ${site.headline}`,
   description: site.tagline,
-  openGraph: { title: "Rahmandhika · Design Engineer", description: site.tagline, url: "/", siteName: "Rahmandhika" },
+  openGraph: { title: `Rahmandhika · ${site.headline}`, description: site.tagline, url: "/", siteName: "Rahmandhika" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

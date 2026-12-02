@@ -17,7 +17,7 @@ export function Nav() {
         </Link>
         <div className="flex items-center gap-1">
           <a className={`${item} hidden sm:inline-block`} href="/#work">Work</a>
-          <a className={`${item} hidden sm:inline-block`} href="/#services">Services</a>
+          <a className={`${item} hidden sm:inline-block`} href="/#services">What I do</a>
           <a className={`${item} hidden sm:inline-block`} href="/#about">About</a>
           <ThemeToggle />
           <a

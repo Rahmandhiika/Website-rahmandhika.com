@@ -14,6 +14,10 @@ describe("ServicesSection", () => {
       "UI/UX & design systems", "Front-end with Next.js", "iOS prototypes in SwiftUI", "Ship and maintain",
     ]);
     expect(["01", "02", "03", "04"].every((n) => screen.getByText(n))).toBe(true);
+    // Every skill links to the project that proves it.
+    expect(cards.map((c) => within(c).getByRole("link").getAttribute("href"))).toEqual([
+      "/work/stride", "/work/cashier-system", "/work/badminkuy", "/work/cashier-system",
+    ]);
   });
 });
 

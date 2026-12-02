@@ -17,7 +17,7 @@ describe("Nav", () => {
     render(<Nav />);
     const nav = within(screen.getByRole("navigation"));
     expect(nav.getByRole("link", { name: "Work" })).toHaveAttribute("href", "/#work");
-    expect(nav.getByRole("link", { name: "Services" })).toHaveAttribute("href", "/#services");
+    expect(nav.getByRole("link", { name: "What I do" })).toHaveAttribute("href", "/#services");
     expect(nav.getByRole("link", { name: "About" })).toHaveAttribute("href", "/#about");
   });
 });
@@ -25,8 +25,8 @@ describe("Nav", () => {
 describe("Hero", () => {
   test("shows headline, status and the two calls to action", () => {
     render(<Hero />);
-    expect(screen.getByText("Design Engineer · UI/UX × Full-Stack")).toBeInTheDocument();
-    expect(screen.getByText(/Open to freelance, part-time, and hybrid roles/)).toBeInTheDocument();
+    expect(screen.getByText("UI/UX Designer & Full-Stack Developer")).toBeInTheDocument();
+    expect(screen.getByText(/Open to full-time, part-time & freelance/)).toBeInTheDocument();
     const dl = screen.getByRole("link", { name: /download cv/i });
     expect(dl).toHaveAttribute("href", "/Rahmandhika-CV.pdf");
     expect(dl).toHaveAttribute("download", "Rahmandhika-CV.pdf");

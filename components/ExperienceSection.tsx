@@ -13,7 +13,7 @@ export function ExperienceSection() {
             <figcaption className="mt-3 font-hand text-2xl">Jakarta, 2026</figcaption>
           </figure>
           <p className="leading-relaxed">
-            I study Information Systems at BINUS University and expect to graduate in August 2027. GPA 3.71. I speak Indonesian and English.
+            I study Information Systems at BINUS University and expect to graduate in August 2027 (GPA 3.71). Through 2027 I spend a few days a week on campus for my thesis and last two courses. I speak Indonesian and English.
           </p>
         </div>
         <div>

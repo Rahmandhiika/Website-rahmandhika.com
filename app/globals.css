@@ -402,6 +402,14 @@
     animation: badminkuy-pop 260ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  .badminkuy-win-crown {
+    animation: badminkuy-win-crown 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .badminkuy-win-card {
+    animation: badminkuy-win-card 1.2s ease-in-out infinite alternate;
+  }
+
   .trivoi-sway {
     animation: trivoi-sway 2.8s ease-in-out infinite;
   }
@@ -434,6 +442,17 @@
   0% { transform: scale(0.92); }
   60% { transform: scale(1.06); }
   100% { transform: scale(1); }
+}
+
+@keyframes badminkuy-win-crown {
+  0% { opacity: 0; transform: translateY(10px) scale(0.5) rotate(-12deg); }
+  65% { opacity: 1; transform: translateY(-3px) scale(1.18) rotate(6deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); }
+}
+
+@keyframes badminkuy-win-card {
+  0% { box-shadow: 0 0 0 0 rgb(245 213 107 / 35%); }
+  100% { box-shadow: 0 0 18px 2px rgb(245 213 107 / 55%); }
 }
 
 @media (prefers-reduced-motion: no-preference) {

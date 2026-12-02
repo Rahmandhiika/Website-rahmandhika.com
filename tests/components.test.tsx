@@ -80,6 +80,12 @@ describe("BadminKuyCardPreview", () => {
     expect(red).toHaveTextContent("4");
     expect(screen.getByText("Team Blue · Player 1")).toBeInTheDocument();
     expect(screen.getByText(/Serve from Right/)).toBeInTheDocument();
+
+    for (let i = 0; i < 17; i++) fireEvent.click(blue);
+    expect(blue).toHaveTextContent("21");
+    expect(screen.getByText("Team Blue Wins!")).toBeInTheDocument();
+    expect(blue).toBeDisabled();
+    expect(red).toBeDisabled();
   });
 });
 

@@ -20,7 +20,14 @@ const initialState: MatchState = {
   redPlayer1Right: false,
 };
 
+function checkWinner(blue: number, red: number): Team | null {
+  if (blue === 30 || (blue >= 21 && blue - red >= 2)) return "blue";
+  if (red === 30 || (red >= 21 && red - blue >= 2)) return "red";
+  return null;
+}
+
 function scoreRally(state: MatchState, winner: Team): MatchState {
+  if (checkWinner(state.blue, state.red)) return state;
   const blue = winner === "blue" ? state.blue + 1 : state.blue;
   const red = winner === "red" ? state.red + 1 : state.red;
   const sameTeam = state.servingTeam === winner;
@@ -48,8 +55,9 @@ function serverInfo(state: MatchState) {
 
 export function BadminKuyCardPreview() {
   const [match, setMatch] = useState<MatchState>(initialState);
+  const winner = checkWinner(match.blue, match.red);
   const server = serverInfo(match);
-  const blueServe = server.team === "blue";
+  const blueActive = winner ? winner === "blue" : server.team === "blue";
 
   return (
     <div role="group" aria-label="BadminKuy interactive scorekeeper"
@@ -59,20 +67,23 @@ export function BadminKuyCardPreview() {
 
         <div aria-live="polite" className="flex shrink-0 flex-col items-center justify-center gap-1 rounded-xl bg-white px-2.5 py-1.5 text-center shadow-sm">
           <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-ink sm:text-xs">
-            <span aria-hidden="true" className={`size-2.5 shrink-0 rounded-full ${blueServe ? "bg-[#1668e3]" : "bg-[#dc2626]"}`} />
-            <span>{server.teamLabel} · {server.player}</span>
+            <span aria-hidden="true" className={`size-2.5 shrink-0 rounded-full ${blueActive ? "bg-[#1668e3]" : "bg-[#dc2626]"}`} />
+            <span>{winner ? `${winner === "blue" ? "Team Blue" : "Team Red"} Wins!` : `${server.teamLabel} · ${server.player}`}</span>
           </div>
-          <span key={`${server.team}-${server.side}-${server.player}`}
-            className={`badminkuy-pop rounded-lg px-2 py-0.5 text-[11px] font-extrabold whitespace-nowrap sm:text-xs ${blueServe
+          <span key={winner ? `win-${winner}` : `${server.team}-${server.side}-${server.player}`}
+            className={`badminkuy-pop rounded-lg px-2 py-0.5 text-[11px] font-extrabold whitespace-nowrap sm:text-xs ${blueActive
               ? "bg-[#e8f0ff] text-[#0c4cb5]"
               : "bg-[#feecec] text-[#991212]"}`}>
-            {server.side === "Right" ? "Serve from Right →" : "← Serve from Left"}
+            {winner ? "👑 Match Point Won" : server.side === "Right" ? "Serve from Right →" : "← Serve from Left"}
           </span>
         </div>
 
         <div className="grid flex-1 grid-cols-2 gap-2.5 sm:gap-3">
-          <button type="button" onClick={() => setMatch((s) => scoreRally(s, "blue"))}
-            className="group/btn flex min-h-11 cursor-pointer flex-col items-center justify-center gap-2.5 rounded-2xl border-b-[5px] border-[#0c4cb5] bg-[#1668e3] px-2 py-3 text-white transition active:translate-y-0.5 active:border-b-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          <button type="button" disabled={winner !== null} onClick={() => setMatch((s) => scoreRally(s, "blue"))}
+            className={`group/btn relative flex min-h-11 flex-col items-center justify-center gap-2.5 rounded-2xl border-b-[5px] border-[#0c4cb5] bg-[#1668e3] px-2 py-3 text-white transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${winner === null ? "cursor-pointer active:translate-y-0.5 active:border-b-[3px]" : winner === "blue" ? "badminkuy-win-card ring-2 ring-[#f5d56b]" : "opacity-60"}`}>
+            {winner === "blue" && (
+              <span aria-hidden="true" className="badminkuy-win-crown pointer-events-none absolute -top-3.5 text-xl drop-shadow">👑</span>
+            )}
             <span key={`blue-${match.blue}`} className="badminkuy-pop font-display text-4xl font-black leading-none tabular-nums sm:text-5xl">
               {match.blue}
             </span>
@@ -82,8 +93,11 @@ export function BadminKuyCardPreview() {
             </span>
           </button>
 
-          <button type="button" onClick={() => setMatch((s) => scoreRally(s, "red"))}
-            className="group/btn flex min-h-11 cursor-pointer flex-col items-center justify-center gap-2.5 rounded-2xl border-b-[5px] border-[#991212] bg-[#dc2626] px-2 py-3 text-white transition active:translate-y-0.5 active:border-b-[3px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          <button type="button" disabled={winner !== null} onClick={() => setMatch((s) => scoreRally(s, "red"))}
+            className={`group/btn relative flex min-h-11 flex-col items-center justify-center gap-2.5 rounded-2xl border-b-[5px] border-[#991212] bg-[#dc2626] px-2 py-3 text-white transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${winner === null ? "cursor-pointer active:translate-y-0.5 active:border-b-[3px]" : winner === "red" ? "badminkuy-win-card ring-2 ring-[#f5d56b]" : "opacity-60"}`}>
+            {winner === "red" && (
+              <span aria-hidden="true" className="badminkuy-win-crown pointer-events-none absolute -top-3.5 text-xl drop-shadow">👑</span>
+            )}
             <span key={`red-${match.red}`} className="badminkuy-pop font-display text-4xl font-black leading-none tabular-nums sm:text-5xl">
               {match.red}
             </span>
@@ -97,10 +111,10 @@ export function BadminKuyCardPreview() {
 
       <div className="flex items-center justify-between gap-2 px-0.5">
         <p className="text-xs font-bold leading-snug text-ink sm:text-sm">
-          Tap the team that won the rally.
+          {winner ? `${winner === "blue" ? "Team Blue" : "Team Red"} wins! Tap Reset to replay.` : "Tap the team that won the rally."}
         </p>
         <button type="button" onClick={() => setMatch(initialState)}
-          className="min-h-11 shrink-0 cursor-pointer rounded-full border border-ink/25 bg-white px-3.5 text-xs font-bold text-ink transition hover:bg-cream active:translate-y-px focus-visible:outline-2 focus-visible:outline-ink">
+          className={`min-h-11 shrink-0 cursor-pointer rounded-full border border-ink/25 px-3.5 text-xs font-bold text-ink transition active:translate-y-px focus-visible:outline-2 focus-visible:outline-ink ${winner ? "bg-yellow hover:bg-white" : "bg-white hover:bg-cream"}`}>
           Reset
         </button>
       </div>

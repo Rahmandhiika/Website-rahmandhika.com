@@ -105,8 +105,8 @@ export const projects: Project[] = [
         "alt": "Revised ChainGO home screen showing a priority alert, active shipments, and crate ripeness across trucks"
       }
     ],
-    "featured": false,
-    "order": 5
+    "featured": true,
+    "order": 4
   },
   {
     "slug": "meander",
@@ -153,8 +153,8 @@ export const projects: Project[] = [
         "caption": "The Breeze BSD route before and after testing"
       }
     ],
-    "featured": false,
-    "order": 6
+    "featured": true,
+    "order": 3
   },
   {
     "slug": "badminkuy",
@@ -203,7 +203,7 @@ export const projects: Project[] = [
       }
     ],
     "featured": false,
-    "order": 7
+    "order": 5
   },
   {
     "slug": "restme",
@@ -251,8 +251,8 @@ export const projects: Project[] = [
         "caption": "Timing the grill"
       }
     ],
-    "featured": true,
-    "order": 3
+    "featured": false,
+    "order": 6
   },
   {
     "slug": "trivoi",
@@ -407,8 +407,8 @@ export const projects: Project[] = [
         "caption": "In the maze"
       }
     ],
-    "featured": true,
-    "order": 4
+    "featured": false,
+    "order": 7
   },
   {
     "slug": "mentoring",

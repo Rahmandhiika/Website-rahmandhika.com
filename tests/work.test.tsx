@@ -14,8 +14,8 @@ describe("WorkSection", () => {
     render(<WorkSection />);
     const titles = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
     expect(titles).toEqual([
-      "Stride", "Cashier System", "RestMe", "MazDu",
-      "More projects", "ChainGO", "Meander", "BadminKuy", "TriVoi",
+      "Stride", "Cashier System", "Meander", "ChainGO",
+      "More projects", "BadminKuy", "RestMe", "MazDu", "TriVoi",
     ]);
   });
 
@@ -39,19 +39,19 @@ describe("WorkSection", () => {
     );
     const filters = within(screen.getByRole("group", { name: "Filter projects" }));
 
-    fireEvent.click(filters.getByRole("button", { name: "Games" }));
-    expect(filters.getByRole("button", { name: "Games", pressed: true })).toBeVisible();
-    expect(titles()).toEqual(["RestMe", "MazDu"]);
+    fireEvent.click(filters.getByRole("button", { name: "Web" }));
+    expect(filters.getByRole("button", { name: "Web", pressed: true })).toBeVisible();
+    expect(titles()).toEqual(["Cashier System", "Mentoring"]);
     expect(screen.getByRole("status")).toHaveTextContent("2 projects shown");
 
-    fireEvent.click(filters.getByRole("button", { name: "Engineering" }));
-    expect(titles()).toEqual(["Cashier System", "RestMe", "MazDu", "ChainGO", "BadminKuy", "Mentoring"]);
+    fireEvent.click(filters.getByRole("button", { name: "UI/UX" }));
+    expect(titles()).toEqual(["Stride", "Cashier System", "Meander", "ChainGO", "BadminKuy", "TriVoi"]);
 
-    fireEvent.click(filters.getByRole("button", { name: "Product Design" }));
-    expect(titles()).toEqual(["Stride", "Cashier System", "ChainGO", "Meander", "BadminKuy", "TriVoi"]);
+    fireEvent.click(filters.getByRole("button", { name: "iOS & Games" }));
+    expect(titles()).toEqual(["Stride", "Meander", "ChainGO", "BadminKuy", "RestMe", "MazDu", "TriVoi"]);
 
     fireEvent.click(filters.getByRole("button", { name: "All" }));
-    expect(titles()).toEqual(["Stride", "Cashier System", "RestMe", "MazDu", "ChainGO", "Meander", "BadminKuy", "TriVoi"]);
+    expect(titles()).toEqual(["Stride", "Cashier System", "Meander", "ChainGO", "BadminKuy", "RestMe", "MazDu", "TriVoi"]);
     expect(screen.getByRole("link", { name: /Mentoring/ })).toHaveAttribute("href", "/work/mentoring");
   });
 });

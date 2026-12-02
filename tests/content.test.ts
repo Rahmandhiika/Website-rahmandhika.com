@@ -14,9 +14,9 @@ describe("content", () => {
     expect([...slugs].sort()).toEqual([...SLUGS].sort());
   });
 
-  test("featured projects are the four Dika ranked first", () => {
+  test("featured projects lead with UI/UX and full-stack web work", () => {
     const featured = projects.filter((p) => p.featured).sort((a, b) => a.order - b.order).map((p) => p.slug);
-    expect(featured).toEqual(["stride", "cashier-system", "restme", "mazdu"]);
+    expect(featured).toEqual(["stride", "cashier-system", "meander", "chaingo"]);
   });
 
   test.each(SLUGS)("%s has chips, 3 stats, a story and alt text", (slug) => {

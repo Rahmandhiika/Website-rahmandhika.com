@@ -1,19 +1,20 @@
 import { projects } from "./projects";
 
-export const workFilters = ["All", "Product Design", "Games", "Engineering"] as const;
+export const workFilters = ["All", "UI/UX", "Web", "iOS & Games"] as const;
 export type WorkFilter = (typeof workFilters)[number];
 type Category = Exclude<WorkFilter, "All">;
 
+// Filters use the job titles Dika is applying for, so recruiters find their track fast.
 const categories: Record<string, readonly Category[]> = {
-  stride: ["Product Design"],
-  restme: ["Games", "Engineering"],
-  chaingo: ["Product Design", "Engineering"],
-  meander: ["Product Design"],
-  badminkuy: ["Product Design", "Engineering"],
-  trivoi: ["Product Design"],
-  "cashier-system": ["Product Design", "Engineering"],
-  mazdu: ["Games", "Engineering"],
-  mentoring: ["Engineering"],
+  stride: ["UI/UX", "iOS & Games"],
+  "cashier-system": ["UI/UX", "Web"],
+  meander: ["UI/UX", "iOS & Games"],
+  chaingo: ["UI/UX", "iOS & Games"],
+  badminkuy: ["UI/UX", "iOS & Games"],
+  restme: ["iOS & Games"],
+  mazdu: ["iOS & Games"],
+  trivoi: ["UI/UX", "iOS & Games"],
+  mentoring: ["Web"],
 };
 
 export const workProjects = [...projects].sort((a, b) => a.order - b.order);

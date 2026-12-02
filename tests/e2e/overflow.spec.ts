@@ -353,7 +353,7 @@ test("BadminKuy respects reduced motion and fits 320px without overflow", async 
 });
 
 for (const width of [390, 1440]) {
-  test(`TriVoi toggles singers, plays choir, matches BadminKuy row height, and opens case study at ${width}px`, async ({ page }) => {
+  test(`TriVoi toggles singers, plays choir, matches its row neighbour MazDu, and opens case study at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#work");
     const card = page.getByRole("article", { name: "TriVoi" });
@@ -361,9 +361,9 @@ for (const width of [390, 1440]) {
     await expect(preview.getByText("4/4 active")).toBeVisible();
 
     if (width === 1440) {
-      const badminKuyHeight = await page.getByRole("article", { name: "BadminKuy" }).evaluate((el) => el.clientHeight);
+      const neighbourHeight = await page.getByRole("article", { name: "MazDu" }).evaluate((el) => el.clientHeight);
       const triVoiHeight = await card.evaluate((el) => el.clientHeight);
-      expect(Math.abs(badminKuyHeight - triVoiHeight)).toBeLessThanOrEqual(2);
+      expect(Math.abs(neighbourHeight - triVoiHeight)).toBeLessThanOrEqual(2);
     }
 
     const dika = preview.getByRole("button", { name: /Dika/ });

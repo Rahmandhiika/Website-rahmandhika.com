@@ -20,7 +20,7 @@ export function WorkSection() {
       <div className="reveal mb-6 flex flex-wrap items-end justify-between gap-4">
         <h2 className="text-4xl font-bold tracking-tight md:text-5xl">Selected work</h2>
         <a
-          className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/15 bg-white/80 px-4 text-sm font-bold backdrop-blur transition hover:border-ink/40 motion-safe:hover:-translate-y-0.5"
+          className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/15 bg-surface/80 px-4 text-sm font-bold backdrop-blur transition hover:border-ink/40 motion-safe:hover:-translate-y-0.5"
           href={site.portfolioHref}
           target="_blank"
           rel="noopener noreferrer"
@@ -38,7 +38,7 @@ export function WorkSection() {
             aria-pressed={filter === option}
             aria-controls="work-projects"
             onClick={() => setFilter(option)}
-            className="min-h-11 cursor-pointer rounded-full border border-ink/15 bg-white px-4 py-2 font-bold transition-colors hover:border-ink/40 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
+            className="min-h-11 cursor-pointer rounded-full border border-ink/15 bg-surface px-4 py-2 font-bold transition-colors hover:border-ink/40 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-cream"
           >
             {option}
           </button>

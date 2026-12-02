@@ -19,7 +19,7 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
   const triVoi = project.slug === "trivoi";
   const interactive = restMe || meander || chainGo || badminKuy || triVoi;
   const hasIcon = interactive || project.slug === "stride";
-  const cardStyle = "flex h-full flex-col gap-5 rounded-[32px] border border-ink/10 bg-white p-4 shadow-[0_8px_24px_rgba(22,24,29,0.05)] md:p-5";
+  const cardStyle = "flex h-full flex-col gap-5 rounded-[32px] border border-ink/10 bg-surface p-4 shadow-[0_8px_24px_rgba(22,24,29,0.05)] md:p-5";
   const details = (
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-3">
@@ -47,7 +47,7 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
     <article aria-labelledby={id} className="reveal group">
       {interactive ? (
         <div className={`${restMe ? "restme-card" : ""} ${cardStyle} hover:[&_h3]:underline motion-safe:transition-transform motion-safe:hover:-translate-y-px`}>
-          {restMe ? <RestMeCardPreview /> : meander ? <MeanderCardPreview /> : chainGo ? <ChainGOCardPreview /> : badminKuy ? <BadminKuyCardPreview /> : <TriVoiCardPreview />}
+          <div className="theme-light contents">{restMe ? <RestMeCardPreview /> : meander ? <MeanderCardPreview /> : chainGo ? <ChainGOCardPreview /> : badminKuy ? <BadminKuyCardPreview /> : <TriVoiCardPreview />}</div>
           <Link href={`/work/${project.slug}`} className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink focus-visible:[&_h3]:underline">
             {details}
           </Link>

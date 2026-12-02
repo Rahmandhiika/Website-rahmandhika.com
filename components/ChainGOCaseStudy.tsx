@@ -35,7 +35,7 @@ export function ChainGOCaseStudy({ overview }: { overview: Img }) {
             { image: earlyDashboard, title: "Early dashboard", note: "The overview and truck detail competed for attention on one screen." },
             { image: overview, title: "Revised overview", note: "The home screen brings urgent alerts and active shipments forward. Crate readings live in the shipment detail." },
           ].map(({ image, title, note }) => (
-            <figure key={image.src} className="flex min-w-0 flex-col rounded-3xl border border-ink/15 bg-white p-3 sm:p-4">
+            <figure key={image.src} className="flex min-w-0 flex-col rounded-3xl border border-ink/15 bg-surface p-3 sm:p-4">
               <a href={image.src} aria-label={`Open full-size image: ${title}`} className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-cream hover:bg-yellow/20 focus-visible:outline-2 focus-visible:outline-ink">
                 <Image src={image.src} alt={image.alt} fill sizes="(min-width: 1200px) 540px, (min-width: 768px) 44vw, 90vw" className="object-contain p-2 sm:p-3" />
               </a>
@@ -65,7 +65,7 @@ export function ChainGOCaseStudy({ overview }: { overview: Img }) {
         </p>
         <div className="mt-6 grid gap-5 sm:grid-cols-3">
           {prototypePhotos.map(({ name, title, note, alt }) => (
-            <figure key={name} className="min-w-0 rounded-3xl border border-ink/15 bg-white p-3 sm:p-4">
+            <figure key={name} className="min-w-0 rounded-3xl border border-ink/15 bg-surface p-3 sm:p-4">
               <a href={`/work/chaingo/${name}.webp`} aria-label={`Open full-size photo: ${title}`} className="relative block aspect-[4/3] overflow-hidden rounded-xl bg-cream focus-visible:outline-2 focus-visible:outline-ink">
                 <Image src={`/work/chaingo/${name}.webp`} alt={alt} fill sizes="(min-width: 1200px) 360px, (min-width: 640px) 30vw, 85vw" className="object-contain" />
               </a>
@@ -87,7 +87,7 @@ export function ChainGOCaseStudy({ overview }: { overview: Img }) {
         <ol className="mt-6 grid gap-5 sm:grid-cols-3">
           {phoneScreens.map(({ name, title, note, alt }) => (
             <li key={name} className="min-w-0">
-              <figure className="h-full rounded-3xl border border-ink/15 bg-white p-4">
+              <figure className="h-full rounded-3xl border border-ink/15 bg-surface p-4">
                 <Image src={`/work/chaingo/ios-${name}.webp`} alt={alt} width={402} height={874} sizes="(min-width: 640px) 220px, 70vw" className="mx-auto h-auto w-full max-w-[220px] rounded-xl border border-ink/15" />
                 <figcaption className="mt-4">
                   <p className="font-bold">{title}</p>

@@ -18,7 +18,7 @@ export function BadminKuyCaseStudy({ comparison }: { comparison: Img }) {
             I worked as project manager and designer during the team challenge. In concept testing, players questioned whether setting up two iPhones was worth the effort. Our team switched to a single iPhone that records points when players show a hand sign.
           </p>
         </div>
-        <figure className="min-w-0 rounded-3xl border border-ink/15 bg-white p-3 sm:p-4">
+        <figure className="min-w-0 rounded-3xl border border-ink/15 bg-surface p-3 sm:p-4">
           <a href={comparison.src} aria-label="Open full-size BadminKuy concept comparison" className="block rounded-xl focus-visible:outline-2 focus-visible:outline-ink">
             <Image src={comparison.src} alt={comparison.alt} width={comparison.width} height={comparison.height} sizes="(min-width: 1024px) 54vw, 90vw" className="h-auto w-full rounded-xl" />
           </a>
@@ -35,7 +35,7 @@ export function BadminKuyCaseStudy({ comparison }: { comparison: Img }) {
         </div>
         <div className="mt-6 grid gap-5 sm:grid-cols-2">
           {serveExamples.map(({ score, side, label }) => (
-            <figure key={score} className="min-w-0 rounded-3xl border border-ink/15 bg-white p-3 sm:p-4">
+            <figure key={score} className="min-w-0 rounded-3xl border border-ink/15 bg-surface p-3 sm:p-4">
               <Image src={`/work/badminkuy/serve-${side}.webp`} alt={`Blue Team, Player 1, Service dari ${label}`} width={1280} height={590} sizes="(min-width: 1200px) 540px, (min-width: 640px) 45vw, 90vw" className="h-auto w-full rounded-xl" />
               <figcaption className="mt-3 text-sm text-muted">Example score {score} · Serve from the {side}</figcaption>
             </figure>

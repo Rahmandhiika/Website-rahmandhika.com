@@ -1,17 +1,61 @@
 @import "tailwindcss";
 
+/* Theme tokens: light by default, dark via [data-theme="dark"] on <html>. */
+:root {
+  --cream: #f5f2ec;
+  --ink: #16181d;
+  --muted: #4a4d55;
+  --blue-ink: #0a6fc0;
+  --rust: #aa3614;
+  --surface: #ffffff;
+  --blob-blue: rgb(12 140 233 / 0.28);
+  --blob-orange: rgb(232 87 30 / 0.18);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --cream: #111216;
+  --ink: #ecebe6;
+  --muted: #a5a8b0;
+  --blue-ink: #6cb8f6;
+  --rust: #ff9466;
+  --surface: #1b1d22;
+  --blob-blue: rgb(12 140 233 / 0.22);
+  --blob-orange: rgb(232 87 30 / 0.12);
+  color-scheme: dark;
+}
+
+/* App screens inside demos and printed photos stay light in both themes. */
+:root[data-theme="dark"] .theme-light {
+  --cream: #f5f2ec;
+  --ink: #16181d;
+  --muted: #4a4d55;
+  --blue-ink: #0a6fc0;
+  --rust: #aa3614;
+  --surface: #ffffff;
+  color: var(--ink);
+}
+
 @theme inline {
-  --color-cream: #f5f2ec;
-  --color-ink: #16181d;
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
   --color-blue: #0c8ce9;
-  --color-blue-ink: #0a6fc0;
+  --color-blue-ink: var(--blue-ink);
   --color-orange: #e8571e;
-  --color-rust: #aa3614;
+  --color-rust: var(--rust);
   --color-yellow: #ffd23f;
-  --color-muted: #4a4d55;
+  --color-muted: var(--muted);
   --font-display: var(--font-bowlby);
   --font-body: var(--font-hanken);
   --font-hand: var(--font-caveat);
+}
+
+/* Theme switch: the new theme grows as a circle from the toggle (see ThemeToggle). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 :focus-visible {
@@ -31,7 +75,7 @@
   right: -20vmax;
   width: 75vmax;
   height: 75vmax;
-  background: radial-gradient(closest-side, rgb(12 140 233 / 0.28), rgb(12 140 233 / 0));
+  background: radial-gradient(closest-side, var(--blob-blue), transparent);
 }
 
 .bg-blob-b {
@@ -39,7 +83,7 @@
   left: -25vmax;
   width: 65vmax;
   height: 65vmax;
-  background: radial-gradient(closest-side, rgb(232 87 30 / 0.18), rgb(232 87 30 / 0));
+  background: radial-gradient(closest-side, var(--blob-orange), transparent);
 }
 
 @keyframes bg-drift {
@@ -614,3 +658,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .preview-swap { animation: preview-swap 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
 }
+
+.theme-icon-sun { display: none; }
+:root[data-theme="dark"] .theme-icon-sun { display: block; }
+:root[data-theme="dark"] .theme-icon-moon { display: none; }

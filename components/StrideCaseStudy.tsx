@@ -64,7 +64,7 @@ function ScreenComparison({ screens }: { screens: readonly (typeof navigation[nu
       {screens.map((screen) => (
         <figure
           key={screen.src}
-          className={`flex min-w-0 flex-col rounded-3xl border border-ink/15 bg-white p-2 sm:p-4 ${screen.src === "navigation-light" ? "col-span-2 max-sm:grid max-sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] max-sm:items-center max-sm:gap-3 sm:col-span-1" : ""}`}
+          className={`flex min-w-0 flex-col rounded-3xl border border-ink/15 bg-surface p-2 sm:p-4 ${screen.src === "navigation-light" ? "col-span-2 max-sm:grid max-sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] max-sm:items-center max-sm:gap-3 sm:col-span-1" : ""}`}
         >
           <a href={`/work/stride/${screen.src}.webp`} aria-label={`Open full-size screen: ${screen.label}`} className={`grid h-[clamp(12rem,56vw,17rem)] grid-rows-[minmax(0,1fr)] place-items-center rounded-[18px] px-2 py-2 focus-visible:outline-2 focus-visible:outline-ink sm:h-96 sm:px-3 sm:py-4 lg:h-[29rem] ${screen.src.endsWith("before") ? "bg-cream" : "bg-[#0e254e]"}`}>
             <Image
@@ -121,7 +121,7 @@ export function StrideCaseStudy({ fieldPhoto }: { fieldPhoto: Img }) {
               ))}
             </dl>
           </div>
-          <figure className="mx-auto w-full max-w-sm rounded-3xl border border-ink/15 bg-white p-3">
+          <figure className="mx-auto w-full max-w-sm rounded-3xl border border-ink/15 bg-surface p-3">
             <Image
               src={fieldPhoto.src}
               alt={fieldPhoto.alt}

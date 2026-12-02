@@ -58,12 +58,12 @@ export default async function ProjectPage({ params }: Props) {
               <span className="text-sm text-muted">{project.footerRight}</span>
             </p>
             {project.appStoreUrl && (
-              <a href={project.appStoreUrl} className="mt-5 inline-flex min-h-11 items-center rounded-full border-2 border-ink bg-ink px-5 font-bold text-white hover:bg-white hover:text-ink">
+              <a href={project.appStoreUrl} className="mt-5 inline-flex min-h-11 items-center rounded-full border-2 border-ink bg-ink px-5 font-bold text-cream hover:bg-surface hover:text-ink">
                 View on the App Store →
               </a>
             )}
             {project.slug === "restme" && (
-              <a href="#restme-gameplay" className="mt-5 inline-flex min-h-11 items-center rounded-full border-2 border-ink bg-ink px-5 font-bold text-white hover:bg-white hover:text-ink">
+              <a href="#restme-gameplay" className="mt-5 inline-flex min-h-11 items-center rounded-full border-2 border-ink bg-ink px-5 font-bold text-cream hover:bg-surface hover:text-ink">
                 Watch gameplay ↓
               </a>
             )}
@@ -100,7 +100,7 @@ export default async function ProjectPage({ params }: Props) {
           <ul className="flex flex-wrap gap-3">
             {others.map((p) => (
               <li key={p.slug}>
-                <Link href={`/work/${p.slug}`} className="inline-block rounded-full border-2 border-ink bg-white px-5 py-2 font-bold hover:bg-yellow">
+                <Link href={`/work/${p.slug}`} className="inline-block rounded-full border-2 border-ink bg-surface px-5 py-2 font-bold hover:border-ink/40">
                   {p.title}
                 </Link>
               </li>

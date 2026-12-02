@@ -31,7 +31,7 @@ export function ExpandableProject({ project }: { project: Project }) {
     return (
       <div className="preview-swap flex flex-col gap-3">
         <button ref={minimizeButton} type="button" onClick={toggle} aria-expanded="true" aria-controls={`card-${project.slug}`}
-          className="ml-auto inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-ink/15 bg-white/80 px-4 text-sm font-bold backdrop-blur transition hover:border-ink/40">
+          className="ml-auto inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-ink/15 bg-surface/80 px-4 text-sm font-bold backdrop-blur transition hover:border-ink/40">
           <Icon name="chevronUp" size={16} /> Minimize {project.title}
         </button>
         <ProjectCard project={project} />
@@ -41,7 +41,7 @@ export function ExpandableProject({ project }: { project: Project }) {
 
   return (
     <article aria-labelledby={id}
-      className="reveal group relative flex items-start gap-4 md:items-center rounded-[28px] border border-ink/10 bg-white p-4 shadow-[0_8px_24px_rgba(22,24,29,0.05)] transition hover:border-ink/25 motion-safe:hover:-translate-y-0.5 md:p-5">
+      className="reveal group relative flex items-start gap-4 md:items-center rounded-[28px] border border-ink/10 bg-surface p-4 shadow-[0_8px_24px_rgba(22,24,29,0.05)] transition hover:border-ink/25 motion-safe:hover:-translate-y-0.5 md:p-5">
       {appIcons.has(project.slug) ? (
         <Image src={`/work/${project.slug}/app-icon.webp`} alt={`${project.title} app icon`} width={64} height={64} className="shrink-0 rounded-2xl border border-ink/15" />
       ) : (

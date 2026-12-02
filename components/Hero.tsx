@@ -27,7 +27,7 @@ export function Hero() {
     <section className="pt-16 pb-16 md:pt-20 md:pb-24">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-[1.1fr_1fr] md:px-12">
         <div className="flex min-w-0 flex-col gap-6">
-          <p style={{ ["--d" as string]: "0ms" }} className="enter inline-flex w-fit items-center gap-2 rounded-full border border-ink/15 bg-white/70 px-4 py-2 text-sm font-bold backdrop-blur">
+          <p style={{ ["--d" as string]: "0ms" }} className="enter inline-flex w-fit items-center gap-2 rounded-full border border-ink/15 bg-surface/70 px-4 py-2 text-sm font-bold backdrop-blur">
             <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#22a35a]" aria-hidden="true" />
             {site.status}
           </p>
@@ -44,7 +44,7 @@ export function Hero() {
             >
               <Icon name="download" className="transition-transform motion-safe:group-hover:translate-y-0.5" /> Download CV
             </a>
-            <a className={`${button} border border-ink/15 bg-white/80 shadow-[0_8px_20px_rgba(22,24,29,0.06)] backdrop-blur hover:border-ink/40`} href="#work">
+            <a className={`${button} border border-ink/15 bg-surface/80 shadow-[0_8px_20px_rgba(22,24,29,0.06)] backdrop-blur hover:border-ink/40`} href="#work">
               See my work <Icon name="arrowRight" className="transition-transform motion-safe:group-hover:translate-x-1" />
             </a>
             <ul className="flex items-center gap-1 sm:ml-2" aria-label="Contact links">

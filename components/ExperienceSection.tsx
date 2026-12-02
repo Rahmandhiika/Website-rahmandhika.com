@@ -8,7 +8,7 @@ export function ExperienceSection() {
     <section id="about" className="mx-auto max-w-6xl scroll-mt-28 px-6 py-20 md:px-12">
       <div className="grid grid-cols-1 gap-12 md:grid-cols-[320px_minmax(0,1fr)]">
         <div className="reveal flex flex-col gap-6">
-          <figure className="w-64 rounded-2xl bg-white p-3 pb-4 shadow-[0_14px_30px_rgba(22,24,29,0.18)]">
+          <figure className="theme-light w-64 rounded-2xl bg-white p-3 pb-4 shadow-[0_14px_30px_rgba(22,24,29,0.18)]">
             <Image src="/me/photo.webp" alt={`Photo of ${site.name}`} width={800} height={800} className="h-auto w-full" />
             <figcaption className="mt-3 font-hand text-2xl">Jakarta, 2026</figcaption>
           </figure>

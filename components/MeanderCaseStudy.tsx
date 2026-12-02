@@ -16,7 +16,7 @@ export function MeanderCaseStudy({ comparison }: { comparison: Img }) {
             Prototype feedback echoed that concern. Our team revised the route at The Breeze BSD to three quests. The updated list uses photos of the locations so people can see what they’ll look for.
           </p>
         </div>
-        <figure className="min-w-0 rounded-3xl border border-ink/15 bg-white p-3 sm:p-4">
+        <figure className="min-w-0 rounded-3xl border border-ink/15 bg-surface p-3 sm:p-4">
           <a href={comparison.src} aria-label="Open full-size Meander quest comparison" className="block rounded-xl focus-visible:outline-2 focus-visible:outline-ink">
             <Image src={comparison.src} alt={comparison.alt} width={comparison.width} height={comparison.height} sizes="(min-width: 1200px) 650px, (min-width: 1024px) 54vw, 90vw" className="h-auto w-full rounded-xl" />
           </a>

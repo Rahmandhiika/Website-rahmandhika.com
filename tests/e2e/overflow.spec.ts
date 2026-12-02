@@ -466,3 +466,29 @@ test("every image has alt text", async ({ page }) => {
     expect(missing, path).toBe(0);
   }
 });
+
+test("theme toggle switches, persists across reloads, and paints the saved theme first", async ({ browser }) => {
+  const ctx = await browser.newContext({ colorScheme: "light", viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto("/");
+  const html = page.locator("html");
+  await expect(html).toHaveAttribute("data-theme", "light");
+  const toggle = page.getByRole("button", { name: "Dark mode" });
+  await toggle.click();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await expect(toggle).toHaveAttribute("aria-pressed", "true");
+  // The inline head script must set the theme before any client code runs.
+  await page.route("**/_next/static/chunks/**", (route) => route.abort());
+  await page.reload();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await ctx.close();
+});
+
+test("first visit follows the system dark theme", async ({ browser }) => {
+  const ctx = await browser.newContext({ colorScheme: "dark" });
+  const page = await ctx.newPage();
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(17, 18, 22)");
+  await ctx.close();
+});

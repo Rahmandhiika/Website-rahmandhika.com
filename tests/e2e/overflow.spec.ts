@@ -448,15 +448,15 @@ test("reduced motion keeps the background, entrance and photo still", async ({ b
   const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   await page.goto("/");
-  for (const blob of await page.locator(".bg-blob, .enter, .float, .reveal").all()) {
+  for (const blob of await page.locator(".bg-floor, .enter, .float, .reveal").all()) {
     expect(await blob.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
   }
   await ctx.close();
 });
 
-test("normal motion drifts the page background", async ({ page }) => {
+test("scrolling moves the 3D background floor", async ({ page }) => {
   await page.goto("/");
-  expect(await page.locator(".bg-blob-a").evaluate((el) => getComputedStyle(el).animationName)).toBe("bg-drift");
+  expect(await page.locator(".bg-floor").evaluate((el) => getComputedStyle(el).animationName)).toBe("floor-travel");
 });
 
 test("every image has alt text", async ({ page }) => {
@@ -491,4 +491,19 @@ test("first visit follows the system dark theme", async ({ browser }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(17, 18, 22)");
   await ctx.close();
+});
+
+test("featured cards tilt toward the mouse and hero layers follow the pointer", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#work");
+  const tilt = page.locator(".tilt").first();
+  const box = (await tilt.boundingBox())!;
+  await page.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.2);
+  await expect.poll(() => tilt.evaluate((el) => getComputedStyle(el).transform)).not.toBe("none");
+  await page.mouse.move(box.x - 40, box.y - 40);
+  await expect.poll(() => tilt.evaluate((el) => el.style.getPropertyValue("--tx"))).toBe("");
+
+  await page.goto("/");
+  await page.mouse.move(100, 100);
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--px"))).not.toBe("");
 });

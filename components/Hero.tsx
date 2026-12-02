@@ -64,17 +64,19 @@ export function Hero() {
           </div>
         </div>
         <div className="enter relative mx-auto w-full max-w-sm md:-mt-12 md:max-w-md" style={{ ["--d" as string]: "150ms" }}>
-          <div className="absolute inset-x-[6%] bottom-0 top-[12%] rounded-[32px] bg-blue" aria-hidden="true" />
-          <p className="absolute -top-1 left-0 z-10 -rotate-6 font-hand text-3xl">hi, I&apos;m {site.shortName}!</p>
-          <Image
-            src="/me/sticker.webp"
-            alt={`Portrait of ${site.name}`}
-            width={1000}
-            height={1000}
-            priority
-            sizes="(min-width: 768px) 448px, 384px"
-            className="float relative"
-          />
+          <div className="depth absolute inset-x-[6%] bottom-0 top-[12%] rounded-[32px] bg-blue" style={{ ["--depth" as string]: "-8px" }} aria-hidden="true" />
+          <p className="depth absolute -top-1 left-0 z-10 -rotate-6 font-hand text-3xl" style={{ ["--depth" as string]: "22px" }}>hi, I&apos;m {site.shortName}!</p>
+          <div className="depth relative" style={{ ["--depth" as string]: "12px" }}>
+            <Image
+              src="/me/sticker.webp"
+              alt={`Portrait of ${site.name}`}
+              width={1000}
+              height={1000}
+              priority
+              sizes="(min-width: 768px) 448px, 384px"
+              className="float relative"
+            />
+          </div>
         </div>
       </div>
     </section>

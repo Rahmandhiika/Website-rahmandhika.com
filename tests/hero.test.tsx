@@ -43,8 +43,9 @@ describe("Hero", () => {
     expect(contacts.getByRole("link", { name: "Email" }).getAttribute("href")).toMatch(/^mailto:/);
   });
 
-  test("reduced motion keeps the page background still", () => {
+  test("the page background only moves with the visitor, never on its own", () => {
     const css = readFileSync("app/globals.css", "utf8");
-    expect(css).toMatch(/prefers-reduced-motion:\s*no-preference\)\s*\{\s*\.bg-blob-a\s*\{\s*animation/);
+    expect(css).not.toMatch(/bg-drift/);
+    expect(css).toMatch(/\.bg-floor\s*\{\s*animation: floor-travel linear both; animation-timeline: scroll\(root\)/);
   });
 });

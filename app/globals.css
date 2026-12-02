@@ -10,6 +10,8 @@
   --surface: #ffffff;
   --blob-blue: rgb(12 140 233 / 0.28);
   --blob-orange: rgb(232 87 30 / 0.18);
+  --grid-line: rgb(22 24 29 / 0.12);
+  --spot: rgb(12 140 233 / 0.14);
   color-scheme: light;
 }
 
@@ -22,6 +24,8 @@
   --surface: #1b1d22;
   --blob-blue: rgb(12 140 233 / 0.22);
   --blob-orange: rgb(232 87 30 / 0.12);
+  --grid-line: rgb(236 235 230 / 0.09);
+  --spot: rgb(108 184 246 / 0.12);
   color-scheme: dark;
 }
 
@@ -86,9 +90,7 @@
   background: radial-gradient(closest-side, var(--blob-orange), transparent);
 }
 
-@keyframes bg-drift {
-  50% { transform: translate(-6vmax, 5vmax) scale(1.08); }
-}
+
 
 /* Small motions that guide attention: hero entrance, gentle photo float, reveal on scroll. */
 @keyframes enter {
@@ -104,8 +106,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .bg-blob-a { animation: bg-drift 40s ease-in-out infinite; }
-  .bg-blob-b { animation: bg-drift 52s ease-in-out infinite reverse; }
   .enter { animation: enter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both; }
   .float { animation: float 6s ease-in-out infinite; }
 
@@ -662,3 +662,67 @@
 .theme-icon-sun { display: none; }
 :root[data-theme="dark"] .theme-icon-sun { display: block; }
 :root[data-theme="dark"] .theme-icon-moon { display: none; }
+
+/* 3D background: a perspective grid floor that travels as you scroll, a light that follows
+   the pointer, and blobs that shift with it. Nothing moves unless the visitor moves. */
+.bg-floor {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -5%;
+  height: 80vh;
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  transform-origin: 50% 100%;
+  transform: perspective(700px) rotateX(64deg) translateX(calc(var(--px, 0) * -40px));
+  mask-image: linear-gradient(to top, black 10%, transparent 85%);
+}
+
+.bg-spot {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(520px circle at calc(50% + var(--px, 0) * 50%) calc(50% + var(--py, 0) * 50%), var(--spot), transparent 70%);
+}
+
+.bg-blob-a { translate: calc(var(--px, 0) * -3vmax) calc(var(--py, 0) * -2vmax); }
+.bg-blob-b { translate: calc(var(--px, 0) * 2vmax) calc(var(--py, 0) * 1.5vmax); }
+
+/* Hero depth: each layer follows the pointer by its own distance (--depth). */
+.depth { translate: calc(var(--px, 0) * var(--depth)) calc(var(--py, 0) * var(--depth) * 0.7); }
+
+@keyframes floor-travel {
+  to { background-position: 0 1440px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bg-blob, .depth, .bg-floor { transition: translate 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+  @supports (animation-timeline: scroll()) {
+    .bg-floor { animation: floor-travel linear both; animation-timeline: scroll(root); }
+  }
+}
+
+/* Card tilt with a soft sheen, mouse only. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tilt {
+    position: relative;
+    transform: perspective(1100px) rotateX(calc(var(--ty, 0) * -3deg)) rotateY(calc(var(--tx, 0) * 4deg));
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .tilt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 32px;
+    pointer-events: none;
+    background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / 0.10), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .tilt:hover::after { opacity: 1; }
+
+}

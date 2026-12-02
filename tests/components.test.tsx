@@ -7,6 +7,7 @@ import { Polaroid } from "@/components/Polaroid";
 import { Footer } from "@/components/Footer";
 import { BadminKuyCardPreview } from "@/components/BadminKuyCardPreview";
 import { TriVoiCardPreview } from "@/components/TriVoiCardPreview";
+import { RestMeCardPreview } from "@/components/RestMeCardPreview";
 
 describe("ChipRow", () => {
   test("renders role, period, then each tool in order", () => {
@@ -102,5 +103,20 @@ describe("TriVoiCardPreview", () => {
     fireEvent.click(play);
     expect(screen.getByText("3 parts singing together!")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Stop" })).toBeInTheDocument();
+  });
+});
+
+describe("RestMeCardPreview", () => {
+  test("shows recorded gameplay first, then swaps to the playable demo and back", () => {
+    const { container } = render(<RestMeCardPreview />);
+    expect(container.querySelector("video")).toHaveAttribute("src", "/work/restme/card-gameplay.mp4");
+    expect(screen.queryByRole("group", { name: "RestMe playable preview" })).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Try it yourself" }));
+    expect(screen.getByRole("group", { name: "RestMe playable preview" })).toBeInTheDocument();
+    expect(container.querySelector("video")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Watch gameplay" }));
+    expect(container.querySelector("video")).not.toBeNull();
   });
 });

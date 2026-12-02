@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import { render, screen, within } from "@testing-library/react";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { Marquee } from "@/components/Marquee";
 
 describe("Nav", () => {
   test("View CV opens the web CV in a new tab", () => {
@@ -33,18 +32,19 @@ describe("Hero", () => {
     expect(dl).toHaveAttribute("download", "Rahmandhika-CV.pdf");
     expect(screen.getByRole("link", { name: /see my work/i })).toHaveAttribute("href", "#work");
   });
-});
 
-describe("Marquee", () => {
-  test("name is one heading; moving copies are hidden from screen readers", () => {
-    const { container } = render(<Marquee text="RAHMANDHIKA" />);
-    expect(screen.getAllByRole("heading", { name: "RAHMANDHIKA" })).toHaveLength(1);
-    const hidden = container.querySelectorAll('[aria-hidden="true"]');
-    expect(hidden.length).toBeGreaterThan(0);
+  test("shows the full name as the only heading and links to LinkedIn, GitHub and email", () => {
+    render(<Hero />);
+    expect(screen.getAllByRole("heading")).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Rahmandhika");
+    const contacts = within(screen.getByRole("list", { name: "Contact links" }));
+    expect(contacts.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("target", "_blank");
+    expect(contacts.getByRole("link", { name: "GitHub" })).toHaveAttribute("rel", "noopener noreferrer");
+    expect(contacts.getByRole("link", { name: "Email" }).getAttribute("href")).toMatch(/^mailto:/);
   });
 
-  test("reduced motion turns the marquee animation off", () => {
+  test("reduced motion keeps the page background still", () => {
     const css = readFileSync("app/globals.css", "utf8");
-    expect(css).toMatch(/prefers-reduced-motion:\s*reduce[\s\S]*\.marquee-track[\s\S]*animation:\s*none/);
+    expect(css).toMatch(/prefers-reduced-motion:\s*no-preference\)\s*\{\s*\.bg-blob-a\s*\{\s*animation/);
   });
 });

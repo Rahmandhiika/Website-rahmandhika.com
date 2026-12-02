@@ -18,6 +18,8 @@ export type Project = {
   cover: Img;
   gallery: Img[];
   featured: boolean;
+  /** Listed as a short row instead of a card on the home page. */
+  compact?: boolean;
   order: number;
 };
 

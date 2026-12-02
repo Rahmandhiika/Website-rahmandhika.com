@@ -4,6 +4,7 @@
   --color-cream: #f5f2ec;
   --color-ink: #16181d;
   --color-blue: #0c8ce9;
+  --color-blue-ink: #0a6fc0;
   --color-orange: #e8571e;
   --color-rust: #aa3614;
   --color-yellow: #ffd23f;
@@ -13,35 +14,64 @@
   --font-hand: var(--font-caveat);
 }
 
-@utility bg-dotgrid {
-  background-color: var(--color-cream);
-  background-image: radial-gradient(#d9d3c7 1px, transparent 1px);
-  background-size: 14px 14px;
-}
-
 :focus-visible {
   outline: 3px solid var(--color-blue);
   outline-offset: 3px;
 }
 
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+/* Page background: two soft blobs fixed behind every section, drifting slowly. */
+.bg-blob {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
 }
 
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 40s linear infinite;
+.bg-blob-a {
+  top: -25vmax;
+  right: -20vmax;
+  width: 75vmax;
+  height: 75vmax;
+  background: radial-gradient(closest-side, rgb(12 140 233 / 0.28), rgb(12 140 233 / 0));
+}
+
+.bg-blob-b {
+  bottom: -30vmax;
+  left: -25vmax;
+  width: 65vmax;
+  height: 65vmax;
+  background: radial-gradient(closest-side, rgb(232 87 30 / 0.18), rgb(232 87 30 / 0));
+}
+
+@keyframes bg-drift {
+  50% { transform: translate(-6vmax, 5vmax) scale(1.08); }
+}
+
+/* Small motions that guide attention: hero entrance, gentle photo float, reveal on scroll. */
+@keyframes enter {
+  from { opacity: 0; transform: translateY(16px); }
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
-  50% { transform: translateY(-8px) rotate(var(--tilt, 0deg)); }
+  50% { transform: translateY(-8px); }
 }
 
-.float {
-  animation: float 6s ease-in-out infinite;
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(28px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bg-blob-a { animation: bg-drift 40s ease-in-out infinite; }
+  .bg-blob-b { animation: bg-drift 52s ease-in-out infinite reverse; }
+  .enter { animation: enter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both; }
+  .float { animation: float 6s ease-in-out infinite; }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
 }
 
 /* Display the source asset at its natural ratio, with the same margin on every edge. */
@@ -576,7 +606,11 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; display: none; }
-  .float { animation: none; }
+/* Video preview to playable demo swap. */
+@keyframes preview-swap {
+  from { opacity: 0; transform: scale(0.97); filter: blur(6px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preview-swap { animation: preview-swap 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
 }

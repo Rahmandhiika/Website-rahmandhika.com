@@ -1,28 +1,32 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { site } from "@/content/site";
 import { matchesFilter, workFilters, workProjects, type WorkFilter } from "@/content/work";
-import { DisplayTitle } from "./DisplayTitle";
 import { ProjectCard } from "./ProjectCard";
+import { Icon } from "./Icon";
 
 export function WorkSection() {
   const [filter, setFilter] = useState<WorkFilter>("All");
   const all = filter === "All";
   const visible = workProjects.filter((project) => matchesFilter(project.slug, filter));
   const featured = all ? visible.filter((project) => project.featured) : visible;
-  const more = all ? visible.filter((project) => !project.featured) : [];
+  const more = all ? visible.filter((project) => !project.featured && !project.compact) : [];
+  const rows = all ? visible.filter((project) => project.compact) : [];
   return (
     <section id="work" className="mx-auto max-w-6xl scroll-mt-28 px-6 py-20 md:px-12">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <DisplayTitle text="Selected work" shadow="yellow" className="text-5xl md:text-7xl" />
+      <div className="reveal mb-6 flex flex-wrap items-end justify-between gap-4">
+        <h2 className="text-4xl font-bold tracking-tight md:text-5xl">Selected work</h2>
         <a
-          className="font-bold underline decoration-2 underline-offset-4 hover:text-blue"
+          className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/15 bg-white/80 px-4 text-sm font-bold backdrop-blur transition hover:border-ink/40 motion-safe:hover:-translate-y-0.5"
           href={site.portfolioHref}
           target="_blank"
           rel="noopener noreferrer"
         >
-          View portfolio PDF ↗
+          <Icon name="file" size={16} />
+          Portfolio PDF
+          <Icon name="arrowUpRight" size={16} className="transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
         </a>
       </div>
       <div role="group" aria-label="Filter projects" className="mb-7 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
@@ -33,7 +37,7 @@ export function WorkSection() {
             aria-pressed={filter === option}
             aria-controls="work-projects"
             onClick={() => setFilter(option)}
-            className="min-h-11 cursor-pointer rounded-full border-2 border-ink bg-white px-4 py-2 font-bold hover:bg-yellow aria-pressed:bg-ink aria-pressed:text-white"
+            className="min-h-11 cursor-pointer rounded-full border border-ink/15 bg-white px-4 py-2 font-bold transition-colors hover:border-ink/40 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white"
           >
             {option}
           </button>
@@ -46,11 +50,27 @@ export function WorkSection() {
         </div>
         {more.length > 0 && (
           <>
-            <h3 className="mb-5 mt-12 font-display text-xl uppercase">More work</h3>
-            <div className="grid gap-6 md:grid-cols-3">
-              {more.map((project) => <ProjectCard key={project.slug} project={project} size="small" />)}
+            <h3 className="reveal mb-5 mt-16 text-2xl font-bold tracking-tight">More projects</h3>
+            <div className="grid gap-8 md:grid-cols-2">
+              {more.map((project) => <ProjectCard key={project.slug} project={project} />)}
             </div>
           </>
+        )}
+        {rows.length > 0 && (
+          <ul className="reveal mt-12 border-t border-ink/10">
+            {rows.map((project) => (
+              <li key={project.slug} className="border-b border-ink/10">
+                <Link href={`/work/${project.slug}`} className="group grid gap-1 py-5 md:grid-cols-[200px_minmax(0,1fr)_auto] md:items-center md:gap-6">
+                  <span className="text-muted">{project.chips.period}</span>
+                  <span>
+                    <span className="block text-lg font-bold group-hover:underline">{project.title}</span>
+                    <span className="text-muted">{project.oneLiner}</span>
+                  </span>
+                  <Icon name="arrowRight" className="hidden transition-transform md:block motion-safe:group-hover:translate-x-1" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         )}
       </div>
     </section>

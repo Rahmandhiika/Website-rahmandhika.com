@@ -1,19 +1,16 @@
 import { services } from "@/content/services";
-import { DisplayTitle } from "./DisplayTitle";
 
 export function ServicesSection() {
   return (
-    <section id="services" className="scroll-mt-28 bg-ink py-20 text-cream">
+    <section id="services" className="scroll-mt-28 py-20">
       <div className="mx-auto max-w-6xl px-6 md:px-12">
-        <DisplayTitle text="What I can help with" shadow="blue" className="mb-10 text-5xl md:text-7xl" />
+        <h2 className="reveal mb-10 text-4xl font-bold tracking-tight md:text-5xl">What I can help with</h2>
         <ol className="grid gap-6 md:grid-cols-2">
           {services.map((s) => (
-            <li key={s.number} className="relative overflow-hidden rounded-[32px] border-2 border-cream/20 bg-white/5 p-8">
-              <span className="pointer-events-none absolute -right-2 -top-6 font-display text-[7rem] leading-none text-white/10">
-                {s.number}
-              </span>
-              <h3 className="relative mb-3 font-display text-2xl uppercase">{s.title}</h3>
-              <p className="relative text-lg leading-relaxed text-cream/80">{s.body}</p>
+            <li key={s.number} className="reveal rounded-[28px] border border-ink/10 bg-white p-8 shadow-[0_8px_24px_rgba(22,24,29,0.05)]">
+              <span className="text-sm font-bold text-blue-ink" aria-hidden="true">{s.number}</span>
+              <h3 className="mb-2 mt-2 text-2xl font-bold tracking-tight">{s.title}</h3>
+              <p className="text-lg leading-relaxed text-muted">{s.body}</p>
             </li>
           ))}
         </ol>

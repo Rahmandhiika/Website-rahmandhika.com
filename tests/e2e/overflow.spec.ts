@@ -115,6 +115,9 @@ test("RestMe loops its serving cues at rest and lifts on hover", async ({ page }
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#work");
   const card = page.getByRole("article", { name: "RestMe" }).locator(".restme-card");
+  await card.getByRole("button", { name: "Try it yourself" }).click();
+  await page.mouse.move(0, 0);
+  await card.scrollIntoViewIfNeeded();
   const burger = card.getByRole("button", { name: "Serve burger" });
   const dish = burger.locator(".restme-dish");
   const progress = card.locator(".restme-order-progress");
@@ -141,8 +144,8 @@ test("RestMe loops its serving cues at rest and lifts on hover", async ({ page }
   await expect(card).toHaveCSS("translate", "0px -1px");
   await expect(dish).toHaveCSS("animation-name", "restme-dish-float");
   await expect(progress).toHaveCSS("animation-name", "restme-order-drain");
+  await burger.hover();
   const button = (await burger.boundingBox())!;
-  await page.mouse.move(button.x + button.width / 2, button.y + button.height / 2);
   await page.mouse.down();
   await expect(dish).toHaveCSS("animation-name", "none");
   await page.mouse.move(button.x + button.width / 2 - 12, button.y + button.height / 2, { steps: 3 });
@@ -158,6 +161,7 @@ test("RestMe can serve and replay in the portfolio card", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#work");
   const card = page.getByRole("article", { name: "RestMe" });
+  await card.getByRole("button", { name: "Try it yourself" }).click();
   const preview = card.getByRole("group", { name: "RestMe playable preview" });
   const burger = preview.getByRole("button", { name: "Serve burger" });
   await preview.scrollIntoViewIfNeeded();
@@ -191,6 +195,7 @@ test("RestMe can be served with a tap on a touch screen", async ({ browser }) =>
   const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   try {
     await phone.goto("/#work");
+    await phone.getByRole("article", { name: "RestMe" }).getByRole("button", { name: "Try it yourself" }).tap();
     const preview = phone.getByRole("group", { name: "RestMe playable preview" });
     const burger = preview.getByRole("button", { name: "Serve burger" });
     const dish = burger.locator(".restme-dish");
@@ -413,26 +418,39 @@ for (const vp of viewports) {
   }
 }
 
-test("reduced motion shows the whole name, still and on screen", async ({ browser }) => {
-  const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 360, height: 740 } });
+for (const width of [320, 390, 768, 1024, 1280, 1440]) {
+  test(`hero shows the whole name on one line at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/");
+    const name = page.getByRole("heading", { level: 1, name: "Rahmandhika" });
+    await expect(name).toBeVisible();
+    const fit = await name.evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const text = range.getBoundingClientRect();
+      return { overflow: el.scrollWidth - el.clientWidth, left: text.left, right: text.right, lines: range.getClientRects().length, box: box.right };
+    });
+    expect(fit.overflow).toBeLessThanOrEqual(0);
+    expect(fit.left).toBeGreaterThanOrEqual(0);
+    expect(fit.right).toBeLessThanOrEqual(width);
+    expect(fit.lines).toBe(1);
+  });
+}
+
+test("reduced motion keeps the background, entrance and photo still", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   await page.goto("/");
-  const name = await page.locator(".marquee-track").evaluate((el) => getComputedStyle(el).animationName);
-  expect(name).toBe("none");
-  await expect(page.locator(".marquee-track")).toBeHidden();
-  const still = page.locator(".marquee-static");
-  await expect(still).toBeVisible();
-  await expect(still).toHaveText("RAHMANDHIKA");
-  const box = await still.boundingBox();
-  expect(box!.x).toBeGreaterThanOrEqual(0);
-  expect(box!.x + box!.width).toBeLessThanOrEqual(360);
+  for (const blob of await page.locator(".bg-blob, .enter, .float, .reveal").all()) {
+    expect(await blob.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+  }
   await ctx.close();
 });
 
-test("normal motion shows only the moving name", async ({ page }) => {
+test("normal motion drifts the page background", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".marquee-track")).toBeVisible();
-  await expect(page.locator(".marquee-static")).toBeHidden();
+  expect(await page.locator(".bg-blob-a").evaluate((el) => getComputedStyle(el).animationName)).toBe("bg-drift");
 });
 
 test("every image has alt text", async ({ page }) => {

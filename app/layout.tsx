@@ -17,7 +17,13 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${bowlby.variable} ${hanken.variable} ${caveat.variable} antialiased`}>
-      <body className="bg-dotgrid text-ink font-body min-h-screen">{children}</body>
+      <body className="bg-cream text-ink font-body min-h-screen">
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+          <div className="bg-blob bg-blob-a" />
+          <div className="bg-blob bg-blob-b" />
+        </div>
+        {children}
+      </body>
     </html>
   );
 }

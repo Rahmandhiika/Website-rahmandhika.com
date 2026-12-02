@@ -14,8 +14,8 @@ describe("WorkSection", () => {
     render(<WorkSection />);
     const titles = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
     expect(titles).toEqual([
-      "Stride", "RestMe", "ChainGO", "Meander", "BadminKuy", "TriVoi",
-      "More work", "Cashier System", "MazDu", "Mentoring",
+      "Stride", "Cashier System", "RestMe", "MazDu",
+      "More projects", "ChainGO", "Meander", "BadminKuy", "TriVoi",
     ]);
   });
 
@@ -45,12 +45,13 @@ describe("WorkSection", () => {
     expect(screen.getByRole("status")).toHaveTextContent("2 projects shown");
 
     fireEvent.click(filters.getByRole("button", { name: "Engineering" }));
-    expect(titles()).toEqual(["RestMe", "ChainGO", "BadminKuy", "Cashier System", "MazDu", "Mentoring"]);
+    expect(titles()).toEqual(["Cashier System", "RestMe", "MazDu", "ChainGO", "BadminKuy", "Mentoring"]);
 
     fireEvent.click(filters.getByRole("button", { name: "Product Design" }));
-    expect(titles()).toEqual(["Stride", "ChainGO", "Meander", "BadminKuy", "TriVoi", "Cashier System"]);
+    expect(titles()).toEqual(["Stride", "Cashier System", "ChainGO", "Meander", "BadminKuy", "TriVoi"]);
 
     fireEvent.click(filters.getByRole("button", { name: "All" }));
-    expect(titles()).toEqual(["Stride", "RestMe", "ChainGO", "Meander", "BadminKuy", "TriVoi", "Cashier System", "MazDu", "Mentoring"]);
+    expect(titles()).toEqual(["Stride", "Cashier System", "RestMe", "MazDu", "ChainGO", "Meander", "BadminKuy", "TriVoi"]);
+    expect(screen.getByRole("link", { name: /Mentoring/ })).toHaveAttribute("href", "/work/mentoring");
   });
 });

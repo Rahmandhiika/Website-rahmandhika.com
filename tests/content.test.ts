@@ -14,9 +14,9 @@ describe("content", () => {
     expect([...slugs].sort()).toEqual([...SLUGS].sort());
   });
 
-  test("featured projects are the six in agreed order", () => {
+  test("featured projects are the four Dika ranked first", () => {
     const featured = projects.filter((p) => p.featured).sort((a, b) => a.order - b.order).map((p) => p.slug);
-    expect(featured).toEqual(["stride", "restme", "chaingo", "meander", "badminkuy", "trivoi"]);
+    expect(featured).toEqual(["stride", "cashier-system", "restme", "mazdu"]);
   });
 
   test.each(SLUGS)("%s has chips, 3 stats, a story and alt text", (slug) => {

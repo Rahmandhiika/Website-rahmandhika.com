@@ -105,8 +105,8 @@ export const projects: Project[] = [
         "alt": "Revised ChainGO home screen showing a priority alert, active shipments, and crate ripeness across trucks"
       }
     ],
-    "featured": true,
-    "order": 3
+    "featured": false,
+    "order": 5
   },
   {
     "slug": "meander",
@@ -153,8 +153,8 @@ export const projects: Project[] = [
         "caption": "The Breeze BSD route before and after testing"
       }
     ],
-    "featured": true,
-    "order": 4
+    "featured": false,
+    "order": 6
   },
   {
     "slug": "badminkuy",
@@ -202,8 +202,8 @@ export const projects: Project[] = [
         "caption": "Concept testing: before vs after"
       }
     ],
-    "featured": true,
-    "order": 5
+    "featured": false,
+    "order": 7
   },
   {
     "slug": "restme",
@@ -252,7 +252,7 @@ export const projects: Project[] = [
       }
     ],
     "featured": true,
-    "order": 2
+    "order": 3
   },
   {
     "slug": "trivoi",
@@ -301,8 +301,8 @@ export const projects: Project[] = [
         "caption": "Idle animation, frame by frame"
       }
     ],
-    "featured": true,
-    "order": 6
+    "featured": false,
+    "order": 8
   },
   {
     "slug": "cashier-system",
@@ -351,8 +351,8 @@ export const projects: Project[] = [
         "caption": "Recreated with made-up data to protect the client"
       }
     ],
-    "featured": false,
-    "order": 7
+    "featured": true,
+    "order": 2
   },
   {
     "slug": "mazdu",
@@ -407,8 +407,8 @@ export const projects: Project[] = [
         "caption": "In the maze"
       }
     ],
-    "featured": false,
-    "order": 8
+    "featured": true,
+    "order": 4
   },
   {
     "slug": "mentoring",
@@ -449,6 +449,7 @@ export const projects: Project[] = [
     },
     "gallery": [],
     "featured": false,
+    "compact": true,
     "order": 9
   }
 ];

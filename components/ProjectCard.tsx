@@ -3,7 +3,7 @@ import Image from "next/image";
 import type { Project } from "@/content/types";
 import { ChipRow } from "./ChipRow";
 import { ProjectArtwork } from "./ProjectArtwork";
-import { RestMeCardGame } from "./RestMeCardGame";
+import { RestMeCardPreview } from "./RestMeCardPreview";
 import { ChainGOCardPreview } from "./ChainGOCardPreview";
 import { MeanderCardPreview } from "./MeanderCardPreview";
 import { BadminKuyCardPreview } from "./BadminKuyCardPreview";
@@ -19,7 +19,7 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
   const triVoi = project.slug === "trivoi";
   const interactive = restMe || meander || chainGo || badminKuy || triVoi;
   const hasIcon = interactive || project.slug === "stride";
-  const cardStyle = "flex h-full flex-col gap-5 rounded-[32px] border-2 border-ink bg-white p-4 md:p-5";
+  const cardStyle = "flex h-full flex-col gap-5 rounded-[32px] border border-ink/10 bg-white p-4 shadow-[0_8px_24px_rgba(22,24,29,0.05)] md:p-5";
   const details = (
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-3">
@@ -32,14 +32,22 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
         </div>
       </div>
       <p className="leading-relaxed">{project.oneLiner}</p>
+      <dl className="grid grid-cols-3 gap-3 border-y border-ink/10 py-3">
+        {project.stats.map((s) => (
+          <div key={s.label} className="flex flex-col-reverse justify-end">
+            <dt className="text-sm leading-snug text-muted">{s.label}</dt>
+            <dd className="text-xl font-bold tracking-tight">{s.value}</dd>
+          </div>
+        ))}
+      </dl>
       <ChipRow chips={project.chips} />
     </div>
   );
   return (
-    <article aria-labelledby={id} className="group">
+    <article aria-labelledby={id} className="reveal group">
       {interactive ? (
         <div className={`${restMe ? "restme-card" : ""} ${cardStyle} hover:[&_h3]:underline motion-safe:transition-transform motion-safe:hover:-translate-y-px`}>
-          {restMe ? <RestMeCardGame /> : meander ? <MeanderCardPreview /> : chainGo ? <ChainGOCardPreview /> : badminKuy ? <BadminKuyCardPreview /> : <TriVoiCardPreview />}
+          {restMe ? <RestMeCardPreview /> : meander ? <MeanderCardPreview /> : chainGo ? <ChainGOCardPreview /> : badminKuy ? <BadminKuyCardPreview /> : <TriVoiCardPreview />}
           <Link href={`/work/${project.slug}`} className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink focus-visible:[&_h3]:underline">
             {details}
           </Link>

@@ -1,4 +1,9 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
+
+// "More projects" cards start minimized; open one before using its demo.
+async function expandProject(page: Page, name: string) {
+  await page.getByRole("button", { name, exact: true, expanded: false }).click();
+}
 
 const slugs = ["stride", "chaingo", "meander", "badminkuy", "restme", "trivoi", "cashier-system", "mazdu", "mentoring"];
 const paths = ["/", ...slugs.map((s) => `/work/${s}`)];
@@ -114,6 +119,7 @@ test("Stride shows the offline prompt still when motion is reduced", async ({ pa
 test("RestMe loops its serving cues at rest and lifts on hover", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#work");
+  await expandProject(page, "RestMe");
   const card = page.getByRole("article", { name: "RestMe" }).locator(".restme-card");
   await card.getByRole("button", { name: "Try it yourself" }).click();
   await page.mouse.move(0, 0);
@@ -160,6 +166,7 @@ test("RestMe loops its serving cues at rest and lifts on hover", async ({ page }
 test("RestMe can serve and replay in the portfolio card", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#work");
+  await expandProject(page, "RestMe");
   const card = page.getByRole("article", { name: "RestMe" });
   await card.getByRole("button", { name: "Try it yourself" }).click();
   const preview = card.getByRole("group", { name: "RestMe playable preview" });
@@ -195,6 +202,7 @@ test("RestMe can be served with a tap on a touch screen", async ({ browser }) =>
   const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   try {
     await phone.goto("/#work");
+    await phone.getByRole("button", { name: "RestMe", exact: true, expanded: false }).tap();
     await phone.getByRole("article", { name: "RestMe" }).getByRole("button", { name: "Try it yourself" }).tap();
     const preview = phone.getByRole("group", { name: "RestMe playable preview" });
     const burger = preview.getByRole("button", { name: "Serve burger" });
@@ -299,6 +307,7 @@ for (const width of [390, 1440]) {
   test(`BadminKuy scores 4-4 -> 5-4 -> 5-5, keeps card height stable, and resets at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#work");
+    await expandProject(page, "BadminKuy");
     const card = page.getByRole("article", { name: "BadminKuy" });
     const preview = card.getByRole("group", { name: "BadminKuy interactive scorekeeper" });
     const blue = preview.getByRole("button", { name: /\+1 Blue/ });
@@ -345,6 +354,7 @@ test("BadminKuy respects reduced motion and fits 320px without overflow", async 
   await page.setViewportSize({ width: 320, height: 740 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#work");
+  await expandProject(page, "BadminKuy");
   const preview = page.getByRole("article", { name: "BadminKuy" }).getByRole("group", { name: "BadminKuy interactive scorekeeper" });
   await preview.getByRole("button", { name: /\+1 Blue/ }).click();
   await expect(preview.locator(".badminkuy-pop").first()).toHaveCSS("animation-name", "none");
@@ -353,18 +363,14 @@ test("BadminKuy respects reduced motion and fits 320px without overflow", async 
 });
 
 for (const width of [390, 1440]) {
-  test(`TriVoi toggles singers, plays choir, matches its row neighbour MazDu, and opens case study at ${width}px`, async ({ page }) => {
+  test(`TriVoi toggles singers, plays choir, expands from its mini card, and opens case study at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/#work");
+    await expandProject(page, "TriVoi");
     const card = page.getByRole("article", { name: "TriVoi" });
     const preview = card.getByRole("group", { name: "TriVoi interactive choir preview" });
     await expect(preview.getByText("4/4 active")).toBeVisible();
 
-    if (width === 1440) {
-      const neighbourHeight = await page.getByRole("article", { name: "MazDu" }).evaluate((el) => el.clientHeight);
-      const triVoiHeight = await card.evaluate((el) => el.clientHeight);
-      expect(Math.abs(neighbourHeight - triVoiHeight)).toBeLessThanOrEqual(2);
-    }
 
     const dika = preview.getByRole("button", { name: /Dika/ });
     await dika.click();

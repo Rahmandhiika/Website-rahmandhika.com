@@ -5,6 +5,8 @@ const shapes = {
   arrowUpRight: <><path d="M7 7h10v10" /><path d="M7 17 17 7" /></>,
   file: <><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></>,
   play: <path d="M6 3.9a1 1 0 0 1 1.5-.86l12 8.1a1 1 0 0 1 0 1.72l-12 8.1A1 1 0 0 1 6 20.1Z" fill="currentColor" />,
+  chevronDown: <path d="m6 9 6 6 6-6" />,
+  chevronUp: <path d="m18 15-6-6-6 6" />,
   replay: <><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></>,
 } as const;
 

@@ -55,3 +55,20 @@ describe("WorkSection", () => {
     expect(screen.getByRole("link", { name: /Mentoring/ })).toHaveAttribute("href", "/work/mentoring");
   });
 });
+
+describe("More projects", () => {
+  test("start minimized, expand to the full playable card, and minimize again", () => {
+    render(<WorkSection />);
+    const expand = screen.getByRole("button", { name: "BadminKuy", expanded: false });
+    expect(screen.queryByRole("group", { name: "BadminKuy interactive scorekeeper" })).toBeNull();
+    expect(screen.getAllByRole("link", { name: /read case study/i }).map((a) => a.getAttribute("href"))).toContain("/work/badminkuy");
+
+    fireEvent.click(expand);
+    expect(screen.getByRole("group", { name: "BadminKuy interactive scorekeeper" })).toBeInTheDocument();
+    const minimize = screen.getByRole("button", { name: "Minimize BadminKuy" });
+    expect(minimize).toHaveAttribute("aria-expanded", "true");
+
+    fireEvent.click(minimize);
+    expect(screen.getByRole("button", { name: "BadminKuy", expanded: false })).toBeInTheDocument();
+  });
+});

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { site } from "@/content/site";
 import { matchesFilter, workFilters, workProjects, type WorkFilter } from "@/content/work";
 import { ProjectCard } from "./ProjectCard";
+import { ExpandableProject } from "./ExpandableProject";
 import { Icon } from "./Icon";
 
 export function WorkSection() {
@@ -51,8 +52,8 @@ export function WorkSection() {
         {more.length > 0 && (
           <>
             <h3 className="reveal mb-5 mt-16 text-2xl font-bold tracking-tight">More projects</h3>
-            <div className="grid gap-8 md:grid-cols-2">
-              {more.map((project) => <ProjectCard key={project.slug} project={project} />)}
+            <div className="grid items-start gap-5 md:grid-cols-2">
+              {more.map((project) => <ExpandableProject key={project.slug} project={project} />)}
             </div>
           </>
         )}

@@ -448,7 +448,7 @@ test("reduced motion keeps the background, entrance and photo still", async ({ b
   const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   await page.goto("/");
-  for (const blob of await page.locator(".bg-floor, .enter, .float, .reveal").all()) {
+  for (const blob of await page.locator(".bg-floor, .enter, .reveal, .stride-live-prompt").all()) {
     expect(await blob.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
   }
   await ctx.close();
@@ -508,21 +508,21 @@ test("featured cards tilt toward the mouse and hero layers follow the pointer", 
   await expect.poll(() => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue("--px"))).not.toBe("");
 });
 
-test("Pause motion freezes looping animations and the RestMe video, and remembers it", async ({ page }) => {
+test("Pause animations freezes looping animations and the RestMe video, and remembers it", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#work");
-  const toggle = page.getByRole("button", { name: "Pause motion" });
+  const toggle = page.getByRole("button", { name: "Pause animations" });
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".float")).toHaveCSS("animation-play-state", "paused");
+  await expect(page.locator(".stride-live-prompt")).toHaveCSS("animation-play-state", "paused");
   await expandProject(page, "RestMe");
   const video = page.getByRole("article", { name: "RestMe" }).locator("video");
   await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-motion", "paused");
-  await page.getByRole("button", { name: "Pause motion" }).click();
-  await expect(page.locator(".float")).toHaveCSS("animation-play-state", "running");
+  await page.getByRole("button", { name: "Pause animations" }).click();
+  await expect(page.locator(".stride-live-prompt")).toHaveCSS("animation-play-state", "running");
 });
 
 test("opening a project from a card keeps the title and lands on the case study", async ({ page }) => {

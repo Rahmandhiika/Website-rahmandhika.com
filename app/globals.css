@@ -92,13 +92,9 @@
 
 
 
-/* Small motions that guide attention: hero entrance, gentle photo float, reveal on scroll. */
+/* Small motions that guide attention: hero entrance and reveal on scroll. */
 @keyframes enter {
   from { opacity: 0; transform: translateY(16px); }
-}
-
-@keyframes float {
-  50% { transform: translateY(-8px); }
 }
 
 @keyframes reveal {
@@ -107,7 +103,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .enter { animation: enter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both; }
-  .float { animation: float 6s ease-in-out infinite; }
 
   @supports (animation-timeline: view()) {
     .reveal {
@@ -727,7 +722,7 @@
 
 }
 
-/* Pause motion (nav toggle): freeze every looping animation. Scroll-linked reveals and the
+/* Pause animations (footer toggle): freeze every looping animation. Scroll-linked reveals and the
    entrance stay, since they only move when the visitor does. */
 :root[data-motion="paused"] *:not(.reveal, .enter, .bg-floor),
 :root[data-motion="paused"] *::before,

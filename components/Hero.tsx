@@ -74,7 +74,7 @@ export function Hero() {
               height={1000}
               priority
               sizes="(min-width: 768px) 448px, 384px"
-              className="float relative"
+              className="relative"
             />
           </div>
         </div>

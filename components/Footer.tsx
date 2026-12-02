@@ -1,4 +1,5 @@
 import { site } from "@/content/site";
+import { MotionToggle } from "./MotionToggle";
 
 const link = "font-bold underline decoration-2 underline-offset-4 hover:text-blue";
 
@@ -14,7 +15,10 @@ export function Footer() {
           <li><a className={link} href={site.portfolioHref} target="_blank" rel="noopener noreferrer">Portfolio PDF</a></li>
         </ul>
       </div>
-      <p className="mx-auto mt-8 max-w-6xl px-6 text-sm md:px-12 text-muted">© 2026 {site.name}</p>
+      <div className="mx-auto mt-8 flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 md:px-12">
+        <p className="text-sm text-muted">© 2026 {site.name}</p>
+        <MotionToggle />
+      </div>
     </footer>
   );
 }

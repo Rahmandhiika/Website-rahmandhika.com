@@ -45,8 +45,8 @@ export function RestMeCardGame() {
 
   return (
     <div role="group" aria-label="RestMe playable preview"
-      className="shrink-0 overflow-hidden rounded-[20px] border border-ink/20 bg-[#20150f]">
-      <div className="relative isolate aspect-[655/488] bg-[#683b2c] bg-[url('/work/restme/card-scene.webp')] bg-cover [image-rendering:pixelated]">
+      className="flex flex-1 flex-col justify-between overflow-hidden rounded-[20px] border border-ink/20 bg-[#20150f]">
+      <div className="relative isolate aspect-[655/488] flex-1 bg-[#683b2c] bg-[url('/work/restme/card-scene.webp')] bg-cover bg-center [image-rendering:pixelated]">
         <div ref={monster} data-testid="restme-monster" aria-hidden="true"
           className="absolute left-[4.8%] top-[13.5%] aspect-[192/222] w-[22%] bg-[url('/work/restme/card-monster.webp')] bg-contain bg-no-repeat" />
         <div aria-hidden="true" className={`absolute left-[16.8%] top-[6.2%] aspect-square w-[5.8%] bg-contain ${served

@@ -6,6 +6,7 @@ import { DisplayTitle } from "@/components/DisplayTitle";
 import { Polaroid } from "@/components/Polaroid";
 import { Footer } from "@/components/Footer";
 import { BadminKuyCardPreview } from "@/components/BadminKuyCardPreview";
+import { TriVoiCardPreview } from "@/components/TriVoiCardPreview";
 
 describe("ChipRow", () => {
   test("renders role, period, then each tool in order", () => {
@@ -79,5 +80,21 @@ describe("BadminKuyCardPreview", () => {
     expect(red).toHaveTextContent("4");
     expect(screen.getByText("Team Blue · Player 1")).toBeInTheDocument();
     expect(screen.getByText(/Serve from Right/)).toBeInTheDocument();
+  });
+});
+
+describe("TriVoiCardPreview", () => {
+  test("toggles choir members and plays/stops singing", () => {
+    render(<TriVoiCardPreview />);
+    expect(screen.getByText("4/4 active")).toBeInTheDocument();
+    const dika = screen.getByRole("button", { name: /Dika/ });
+    fireEvent.click(dika);
+    expect(dika).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByText("3/4 active")).toBeInTheDocument();
+
+    const play = screen.getByRole("button", { name: "Play choir" });
+    fireEvent.click(play);
+    expect(screen.getByText("3 parts singing together!")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Stop" })).toBeInTheDocument();
   });
 });

@@ -347,6 +347,32 @@ test("BadminKuy respects reduced motion and fits 320px without overflow", async 
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
+for (const width of [390, 1440]) {
+  test(`TriVoi toggles singers, plays choir, matches BadminKuy row height, and opens case study at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/#work");
+    const card = page.getByRole("article", { name: "TriVoi" });
+    const preview = card.getByRole("group", { name: "TriVoi interactive choir preview" });
+    await expect(preview.getByText("4/4 active")).toBeVisible();
+
+    if (width === 1440) {
+      const badminKuyHeight = await page.getByRole("article", { name: "BadminKuy" }).evaluate((el) => el.clientHeight);
+      const triVoiHeight = await card.evaluate((el) => el.clientHeight);
+      expect(Math.abs(badminKuyHeight - triVoiHeight)).toBeLessThanOrEqual(2);
+    }
+
+    const dika = preview.getByRole("button", { name: /Dika/ });
+    await dika.click();
+    await expect(preview.getByText("3/4 active")).toBeVisible();
+    await preview.getByRole("button", { name: "Play choir" }).click();
+    await expect(preview.getByText("3 parts singing together!")).toBeVisible();
+    await preview.getByRole("button", { name: "Stop" }).click();
+
+    await card.getByRole("link").click();
+    await expect(page).toHaveURL(/\/work\/trivoi$/);
+  });
+}
+
 test("BadminKuy’s title fits on one line across viewport sizes", async ({ page }) => {
   await page.goto("/work/badminkuy");
   await page.evaluate(() => document.fonts.ready);

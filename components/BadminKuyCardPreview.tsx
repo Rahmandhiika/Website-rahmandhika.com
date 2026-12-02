@@ -53,8 +53,8 @@ export function BadminKuyCardPreview() {
 
   return (
     <div role="group" aria-label="BadminKuy interactive scorekeeper"
-      className="flex min-w-0 shrink-0 flex-col gap-3 rounded-[20px] border border-ink/15 bg-[#ffecaa] p-3 sm:p-4">
-      <div className="relative min-w-0 rounded-[22px] border-[4px] border-[#16181d] bg-[radial-gradient(circle_at_50%_0%,#1f293d_0%,#0f1724_78%)] p-2.5 pl-4 shadow-[0_10px_22px_rgb(22_24_29/22%)] sm:p-3 sm:pl-5">
+      className="flex min-w-0 flex-1 flex-col justify-between gap-3 rounded-[20px] border border-ink/15 bg-[#ffecaa] p-3 sm:p-4">
+      <div className="relative flex min-w-0 flex-1 flex-col justify-between rounded-[22px] border-[4px] border-[#16181d] bg-[radial-gradient(circle_at_50%_0%,#1f293d_0%,#0f1724_78%)] p-2.5 pl-4 shadow-[0_10px_22px_rgb(22_24_29/22%)] sm:p-3 sm:pl-5">
         <span aria-hidden="true" className="absolute left-1.5 top-1/2 h-9 w-1 -translate-y-1/2 rounded-full bg-white/15" />
 
         <div aria-live="polite" className="mb-2.5 flex flex-col items-center justify-center gap-1 rounded-xl bg-white px-2.5 py-1.5 text-center shadow-sm">

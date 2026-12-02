@@ -134,7 +134,7 @@ export function StrideCaseStudy({ fieldPhoto }: { fieldPhoto: Img }) {
           </figure>
         </div>
       </section>
-      <section aria-labelledby="stride-next-title" className="rounded-3xl border border-ink/15 bg-[#c6e7ff] p-6 sm:p-8">
+      <section aria-labelledby="stride-next-title" className="theme-light rounded-3xl border border-ink/15 bg-[#c6e7ff] p-6 sm:p-8">
         <h2 id="stride-next-title" className={headingClass}>What I’d explore next</h2>
         <p className="mt-3 max-w-2xl text-lg leading-relaxed">I’d explore post-ride gamification through a shared recap. Once they arrive, riders could revisit the trip and celebrate milestones they reached together.</p>
       </section>

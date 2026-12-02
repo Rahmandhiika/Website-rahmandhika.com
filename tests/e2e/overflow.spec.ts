@@ -531,6 +531,6 @@ test("opening a project from a card keeps the title and lands on the case study"
   await page.getByRole("article", { name: "Cashier System" }).getByRole("link").click();
   await expect(page).toHaveURL(/\/work\/cashier-system$/);
   await expect(page.getByRole("heading", { level: 1, name: "Cashier System" })).toBeVisible();
-  await page.getByRole("link", { name: "← All work" }).click();
+  await page.getByRole("link", { name: "All work", exact: true }).click();
   await expect(page).toHaveURL(/\/#work$/);
 });

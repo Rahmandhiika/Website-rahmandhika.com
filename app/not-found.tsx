@@ -1,13 +1,12 @@
 import Link from "next/link";
-import { DisplayTitle } from "@/components/DisplayTitle";
 
 export default function NotFound() {
   return (
     <main className="grid min-h-screen place-items-center px-6 text-center">
       <div className="flex flex-col items-center gap-6">
-        <DisplayTitle text="Page not found" shadow="orange" as="h1" className="text-5xl md:text-7xl" />
+        <h1 className="text-5xl font-bold tracking-tight md:text-7xl">Page not found</h1>
         <p className="text-lg">This page doesn&apos;t exist, or it moved.</p>
-        <Link href="/" className="rounded-full bg-ink px-6 py-3 font-bold text-cream hover:bg-blue">Back to home</Link>
+        <Link href="/" className="inline-flex min-h-12 items-center rounded-full bg-ink px-6 font-bold text-cream transition-colors hover:bg-blue">Back to home</Link>
       </div>
     </main>
   );

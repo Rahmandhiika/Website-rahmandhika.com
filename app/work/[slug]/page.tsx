@@ -8,6 +8,7 @@ import { projectArtwork } from "@/content/project-artwork";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { DisplayTitle } from "@/components/DisplayTitle";
+import { Icon } from "@/components/Icon";
 import { StoryCard } from "@/components/StoryCard";
 import { ProjectArtwork } from "@/components/ProjectArtwork";
 import { StrideCaseStudy } from "@/components/StrideCaseStudy";
@@ -18,6 +19,9 @@ import { BadminKuyCaseStudy } from "@/components/BadminKuyCaseStudy";
 import { TriVoiCaseStudy } from "@/components/TriVoiCaseStudy";
 
 type Props = { params: Promise<{ slug: string }> };
+
+// Every slug is prerendered by generateStaticParams, so blocking on params costs nothing here.
+export const instant = false;
 
 export async function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
@@ -44,13 +48,12 @@ export default async function ProjectPage({ params }: Props) {
       <ViewTransition enter={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }}
         exit={{ "nav-forward": "nav-forward", "nav-back": "nav-back", default: "none" }} default="none">
       <main className="mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 lg:px-12">
-        <Link href="/#work" transitionTypes={["nav-back"]} className="inline-flex min-h-11 items-center font-bold underline decoration-2 underline-offset-4 hover:text-rust">← All work</Link>
+        <Link href="/#work" transitionTypes={["nav-back"]} className="group inline-flex min-h-11 items-center gap-2 font-bold hover:text-blue-ink"><Icon name="arrowLeft" size={16} className="transition-transform motion-safe:group-hover:-translate-x-1" />All work</Link>
         <header className="mt-5 grid items-center gap-7 lg:grid-cols-[minmax(0,0.84fr)_minmax(0,1fr)] lg:gap-14">
           <div className="min-w-0 @container">
             <ViewTransition name={`title-${project.slug}`} share="morph" default="none">
             <DisplayTitle
               text={project.title}
-              shadow="yellow"
               as="h1"
               className={project.slug === "badminkuy"
                 ? "whitespace-nowrap text-[min(13cqi,4.75rem)]"
@@ -58,18 +61,18 @@ export default async function ProjectPage({ params }: Props) {
             />
             </ViewTransition>
             <p className="mt-5 max-w-md text-[clamp(1.2rem,3vw,1.65rem)] leading-snug">{project.oneLiner}</p>
-            <p className="mt-5 border-l-4 border-yellow pl-3">
+            <p className="mt-5 border-l-4 border-blue pl-3">
               <span className="block font-bold">{project.chips.role}</span>
               <span className="text-sm text-muted">{project.footerRight}</span>
             </p>
             {project.appStoreUrl && (
-              <a href={project.appStoreUrl} className="mt-5 inline-flex min-h-11 items-center rounded-full border-2 border-ink bg-ink px-5 font-bold text-cream hover:bg-surface hover:text-ink">
-                View on the App Store →
+              <a href={project.appStoreUrl} className="group mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 font-bold text-cream shadow-[0_8px_20px_rgba(22,24,29,0.2)] transition hover:bg-blue motion-safe:hover:-translate-y-0.5">
+                View on the App Store <Icon name="arrowUpRight" size={16} className="transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
               </a>
             )}
             {project.slug === "restme" && (
-              <a href="#restme-gameplay" className="mt-5 inline-flex min-h-11 items-center rounded-full border-2 border-ink bg-ink px-5 font-bold text-cream hover:bg-surface hover:text-ink">
-                Watch gameplay ↓
+              <a href="#restme-gameplay" className="group mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 font-bold text-cream shadow-[0_8px_20px_rgba(22,24,29,0.2)] transition hover:bg-blue motion-safe:hover:-translate-y-0.5">
+                Watch gameplay <Icon name="chevronDown" size={16} className="transition-transform motion-safe:group-hover:translate-y-0.5" />
               </a>
             )}
           </div>
@@ -86,8 +89,8 @@ export default async function ProjectPage({ params }: Props) {
         {project.slug === "badminkuy" && <BadminKuyCaseStudy comparison={project.gallery[0]} />}
         {project.slug === "trivoi" && <TriVoiCaseStudy animation={project.gallery[0]} />}
         {!fieldPhoto && project.slug !== "chaingo" && project.slug !== "meander" && project.slug !== "badminkuy" && project.slug !== "trivoi" && visuals.length > 0 && (
-          <section aria-labelledby="project-visuals" className="mt-14 border-t border-ink/20 pt-8">
-            <h2 id="project-visuals" className="mb-5 font-display text-2xl uppercase md:text-3xl">Project visuals</h2>
+          <section aria-labelledby="project-visuals" className="reveal mt-16 border-t border-ink/10 pt-10">
+            <h2 id="project-visuals" className="mb-6 text-3xl font-bold tracking-tight md:text-4xl">Project visuals</h2>
             <div className={visuals.length > 1 ? "grid gap-5 md:grid-cols-2" : "max-w-4xl"}>
               {visuals.map((img) => (
                 <figure key={img.src} className={`project-evidence ${visuals.length === 1 ? "project-evidence--single" : ""}`}>
@@ -100,12 +103,12 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           </section>
         )}
-        <nav aria-label="More work" className="mt-14 border-t border-ink/20 pt-8">
-          <h2 className="mb-6 font-display text-3xl uppercase">More work</h2>
+        <nav aria-label="More work" className="mt-16 border-t border-ink/10 pt-10">
+          <h2 className="mb-6 text-3xl font-bold tracking-tight">More work</h2>
           <ul className="flex flex-wrap gap-3">
             {others.map((p) => (
               <li key={p.slug}>
-                <Link href={`/work/${p.slug}`} transitionTypes={["nav-forward"]} className="inline-block rounded-full border-2 border-ink bg-surface px-5 py-2 font-bold hover:border-ink/40">
+                <Link href={`/work/${p.slug}`} transitionTypes={["nav-forward"]} className="inline-flex min-h-11 items-center rounded-full border border-ink/15 bg-surface px-5 font-bold transition hover:border-ink/40 motion-safe:hover:-translate-y-0.5">
                   {p.title}
                 </Link>
               </li>

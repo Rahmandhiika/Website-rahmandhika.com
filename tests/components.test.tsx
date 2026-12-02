@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer";
 import { BadminKuyCardPreview } from "@/components/BadminKuyCardPreview";
 import { TriVoiCardPreview } from "@/components/TriVoiCardPreview";
 import { RestMeCardPreview } from "@/components/RestMeCardPreview";
+import { CaseSection, Decision, Evidence } from "@/components/CaseStudyKit";
 
 describe("ChipRow", () => {
   test("renders role, period, then each tool in order", () => {
@@ -28,7 +29,7 @@ describe("StatRow", () => {
 
 describe("DisplayTitle", () => {
   test("puts the title in the accessible tree exactly once", () => {
-    render(<DisplayTitle text="STRIDE" shadow="yellow" as="h1" />);
+    render(<DisplayTitle text="STRIDE" as="h1" />);
     expect(screen.getAllByRole("heading", { name: "STRIDE" })).toHaveLength(1);
     expect(screen.getAllByText("STRIDE")).toHaveLength(1);
   });
@@ -118,5 +119,23 @@ describe("RestMeCardPreview", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Watch gameplay" }));
     expect(container.querySelector("video")).not.toBeNull();
+  });
+});
+
+describe("CaseStudyKit", () => {
+  test("numbers the four parts in guide order and lays out a decision", () => {
+    render(<>
+      <CaseSection part="validation" title="Evidence"><p>x</p></CaseSection>
+      <CaseSection part="problem" title="Problem"><Decision title="Bigger controls" chose="A" alternatives="B" why="Gloves" tradeoff="Space" /></CaseSection>
+    </>);
+    expect(screen.getByText("04 · Validation & reflection")).toBeInTheDocument();
+    expect(screen.getByText("01 · Problem & context")).toBeInTheDocument();
+    for (const label of ["What I chose", "Alternatives", "Why", "Trade-off"]) expect(screen.getByText(label)).toBeInTheDocument();
+  });
+
+  test("Evidence hides a column with nothing in it", () => {
+    render(<Evidence proven={["Shipped to the App Store"]} assumed={[]} />);
+    expect(screen.getByRole("heading", { name: "What we know" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Still assumptions" })).toBeNull();
   });
 });

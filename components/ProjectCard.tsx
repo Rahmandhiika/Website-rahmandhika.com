@@ -11,6 +11,7 @@ import { MeanderCardPreview } from "./MeanderCardPreview";
 import { BadminKuyCardPreview } from "./BadminKuyCardPreview";
 import { TriVoiCardPreview } from "./TriVoiCardPreview";
 import { K3MartCardPreview } from "./K3MartCardPreview";
+import { MazDuCardPreview } from "./MazDuCardPreview";
 
 export function ProjectCard({ project, size = "large" }: { project: Project; size?: "large" | "small" }) {
   const id = `card-${project.slug}`;
@@ -21,7 +22,8 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
   const badminKuy = project.slug === "badminkuy";
   const triVoi = project.slug === "trivoi";
   const stride = project.slug === "stride";
-  const interactive = restMe || stride || meander || chainGo || badminKuy || triVoi;
+  const mazdu = project.slug === "mazdu";
+  const interactive = restMe || stride || meander || chainGo || badminKuy || triVoi || mazdu;
   const k3mart = project.slug === "k3mart";
   const hasIcon = interactive || k3mart;
   const cardStyle = "flex h-full flex-col gap-5 rounded-[32px] border border-ink/10 bg-surface p-4 shadow-[0_8px_24px_rgba(22,24,29,0.05)] md:p-5";
@@ -53,7 +55,7 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
       {interactive || k3mart ? (
         <div className={`${restMe ? "restme-card" : ""} ${cardStyle} hover:[&_h3]:underline`}>
           {k3mart ? <K3MartCardPreview project={project} /> : (
-            <div className="theme-light contents">{restMe ? <RestMeCardPreview /> : stride ? <StrideCardPreview /> : meander ? <MeanderCardPreview /> : chainGo ? <ChainGOCardPreview /> : badminKuy ? <BadminKuyCardPreview /> : <TriVoiCardPreview />}</div>
+            <div className="theme-light contents">{restMe ? <RestMeCardPreview /> : stride ? <StrideCardPreview /> : meander ? <MeanderCardPreview /> : chainGo ? <ChainGOCardPreview /> : badminKuy ? <BadminKuyCardPreview /> : mazdu ? <MazDuCardPreview /> : <TriVoiCardPreview />}</div>
           )}
           <Link href={`/work/${project.slug}`} transitionTypes={["nav-forward"]} className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink focus-visible:[&_h3]:underline">
             {details}

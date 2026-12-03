@@ -139,6 +139,32 @@ test("RestMe can serve and replay in the portfolio card", async ({ page }) => {
   await expect(page).toHaveURL(/\/work\/restme$/);
 });
 
+test("MazDu card loops the two-phone duel and opens a playable maze", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#work");
+  await expandProject(page, "MazDu");
+  const card = page.getByRole("article", { name: "MazDu" });
+  await expect(card.locator("video")).toHaveAttribute("src", "/work/mazdu/card-duel.mp4");
+  await card.getByRole("button", { name: "Try it yourself" }).click();
+  const game = card.getByRole("group", { name: /MazDu playable preview/ });
+  const diamond = game.getByRole("button", { name: /^Diamond/ });
+  await expect(diamond).toBeDisabled();
+
+  await game.focus();
+  for (const key of ["ArrowRight", "ArrowRight", "ArrowDown", "ArrowDown", "ArrowDown", "ArrowDown"]) await page.keyboard.press(key);
+  await expect(game.getByText("You have a die. Press ◆ to freeze the bot.")).toBeVisible();
+  await diamond.click();
+  await expect(game.getByText("Bot frozen! Keep going.")).toBeVisible();
+  await game.focus();
+  for (const key of ["ArrowUp", "ArrowUp", "ArrowLeft", "ArrowLeft", "ArrowDown", "ArrowDown", "ArrowDown", "ArrowDown", "ArrowRight",
+    "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowDown", "ArrowDown", "ArrowRight", "ArrowRight", "ArrowRight", "ArrowRight"]) await page.keyboard.press(key);
+  await expect(game.getByText("You win! The bot is still in the maze.")).toBeVisible();
+  await game.getByRole("button", { name: "Play again" }).click();
+  await expect(game.getByText(/Beat the bot/)).toBeVisible();
+  await card.getByRole("button", { name: "Watch the duel" }).click();
+  await expect(card.locator("video")).toBeVisible();
+});
+
 test("RestMe can be served with a tap on a touch screen", async ({ browser }) => {
   const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   try {

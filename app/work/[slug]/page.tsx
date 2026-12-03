@@ -20,6 +20,7 @@ import { TriVoiCaseStudy } from "@/components/TriVoiCaseStudy";
 import { CashierSystemCaseStudy } from "@/components/CashierSystemCaseStudy";
 import { GymFrontDeskCaseStudy } from "@/components/GymFrontDeskCaseStudy";
 import { K3MartCaseStudy } from "@/components/K3MartCaseStudy";
+import { MazDuCaseStudy } from "@/components/MazDuCaseStudy";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -99,13 +100,14 @@ export default async function ProjectPage({ params }: Props) {
         {project.slug === "cashier-system" && <CashierSystemCaseStudy />}
         {project.slug === "gym-front-desk" && <GymFrontDeskCaseStudy />}
         {project.slug === "k3mart" && <K3MartCaseStudy />}
+        {project.slug === "mazdu" && <MazDuCaseStudy />}
         {project.placeholder && (
           <section aria-labelledby="coming-soon" className="reveal mt-16 rounded-3xl border border-dashed border-ink/25 bg-surface px-6 py-10 text-center">
             <h2 id="coming-soon" className="text-3xl font-bold tracking-tight md:text-4xl">Case study coming soon</h2>
             <p className="mx-auto mt-3 max-w-prose text-lg text-muted">I&apos;m writing up the problem, process and decisions behind {project.title}. Meanwhile, explore my other work below.</p>
           </section>
         )}
-        {!fieldPhoto && project.slug !== "chaingo" && project.slug !== "meander" && project.slug !== "badminkuy" && project.slug !== "trivoi" && visuals.length > 0 && (
+        {!fieldPhoto && project.slug !== "chaingo" && project.slug !== "meander" && project.slug !== "badminkuy" && project.slug !== "trivoi" && project.slug !== "mazdu" && visuals.length > 0 && (
           <section aria-labelledby="project-visuals" className="reveal mt-16 border-t border-ink/10 pt-10">
             <h2 id="project-visuals" className="mb-6 text-3xl font-bold tracking-tight md:text-4xl">Project visuals</h2>
             <div className={visuals.length > 1 ? "grid gap-5 md:grid-cols-2" : "max-w-4xl"}>

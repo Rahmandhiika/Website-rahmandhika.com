@@ -347,8 +347,8 @@ export const projects: Project[] = [
     "slug": "mazdu",
     "title": "MazDu",
     "subtitle": "Two-phone maze duel",
-    "oneLiner": "A 1v1 maze duel for two iPhones that connect straight to each other, with no server or internet.",
-    "story": "In MazDu, two players race through a maze on iPhones that connect directly, so the game works offline. I built it solo for the Apple Developer Academy’s Compact game jam and ran the booth at the exhibition.",
+    "oneLiner": "Friends side by side often need internet or a server to duel on phones, so a quick game never starts.",
+    "story": "In MazDu, two players race through a maze on iPhones that connect directly, so the duel works with no internet or server. I built it alone in about a week for Very Disco Game Jam vol. 3 (theme COMPACT) at Apple Developer Academy, while also working on Stride, and ran the booth by myself at the offline showcase on 26 Sep 2026.",
     "chips": {
       "role": "Solo: design + code",
       "period": "Sep 2026",
@@ -359,20 +359,20 @@ export const projects: Project[] = [
     },
     "stats": [
       {
-        "value": "1",
-        "label": "Person team"
-      },
-      {
         "value": "0",
-        "label": "Servers needed"
+        "label": "Servers or internet needed"
       },
       {
-        "value": "2",
-        "label": "iPhones per match"
+        "value": "4",
+        "label": "Written judge reviews"
+      },
+      {
+        "value": "Public",
+        "label": "TestFlight beta"
       }
     ],
     "footerLeft": "Personal Project",
-    "footerRight": "Game Jam 2026",
+    "footerRight": "Very Disco Game Jam vol. 3 · Sep 2026",
     "accent": "orange",
     "cover": {
       "src": "/work/mazdu/duel.webp",
@@ -383,16 +383,16 @@ export const projects: Project[] = [
     "gallery": [
       {
         "src": "/work/mazdu/title.webp",
-      "width": 600,
-      "height": 1304,
-        "alt": "MazDu title screen styled like a handheld console",
+        "width": 610,
+        "height": 1267,
+        "alt": "MazDu title screen in an iPhone, styled like a handheld console",
         "caption": "Title screen"
       },
       {
         "src": "/work/mazdu/gameplay.webp",
-      "width": 600,
-      "height": 1304,
-        "alt": "A MazDu player moving through the maze with the timer and enemy indicator",
+        "width": 610,
+        "height": 1268,
+        "alt": "A MazDu player moving through the maze on an iPhone, with the timer and enemy indicator",
         "caption": "In the maze"
       }
     ],

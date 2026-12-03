@@ -402,7 +402,7 @@ export const projects: Project[] = [
   {
     "slug": "gym-front-desk",
     "title": "Gym Front Desk",
-    "subtitle": "Retail client",
+    "subtitle": "Client project · Live",
     "oneLiner": "Gym reception staff juggle arrivals and membership checks, making it harder to keep the front desk moving.",
     "story": "I visited the gym to learn how reception staff work across two shifts, designed the flows in Figma, and built the front end. I also shipped back-end changes for QR check-in and purchasing. Dimas built the initial back end, database and core data logic.",
     "chips": {

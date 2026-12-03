@@ -7,7 +7,7 @@ import type { Project } from "@/content/types";
 import { Icon } from "./Icon";
 import { ProjectCard } from "./ProjectCard";
 
-const appIcons = new Set(["badminkuy", "chaingo", "k3mart", "meander", "restme", "stride", "trivoi"]);
+const appIcons = new Set(["badminkuy", "chaingo", "k3mart", "mazdu", "meander", "restme", "stride", "trivoi"]);
 
 export function ExpandableProject({ project }: { project: Project }) {
   const [open, setOpen] = useState(false);

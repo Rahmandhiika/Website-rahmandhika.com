@@ -45,16 +45,16 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
     </div>
   );
   return (
-    <article aria-labelledby={id} className="reveal group">
+    <article aria-labelledby={id} className="reveal group h-full">
       {interactive ? (
-        <div className={`${restMe ? "restme-card" : ""} ${cardStyle} hover:[&_h3]:underline motion-safe:transition-transform motion-safe:hover:-translate-y-px`}>
+        <div className={`${restMe ? "restme-card" : ""} ${cardStyle} hover:[&_h3]:underline`}>
           <div className="theme-light contents">{restMe ? <RestMeCardPreview /> : meander ? <MeanderCardPreview /> : chainGo ? <ChainGOCardPreview /> : badminKuy ? <BadminKuyCardPreview /> : <TriVoiCardPreview />}</div>
           <Link href={`/work/${project.slug}`} transitionTypes={["nav-forward"]} className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink focus-visible:[&_h3]:underline">
             {details}
           </Link>
         </div>
       ) : (
-        <Link href={`/work/${project.slug}`} transitionTypes={["nav-forward"]} className={`project-card-link ${cardStyle} transition-transform ${project.slug === "stride" ? "motion-safe:hover:-translate-y-px hover:[&_h3]:underline focus-visible:[&_h3]:underline" : "motion-safe:hover:-translate-y-1"}`}>
+        <Link href={`/work/${project.slug}`} transitionTypes={["nav-forward"]} className={`project-card-link ${cardStyle} hover:[&_h3]:underline focus-visible:[&_h3]:underline`}>
           <ProjectArtwork project={project} small={!large} />
           {details}
         </Link>

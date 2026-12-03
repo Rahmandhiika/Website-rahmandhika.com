@@ -122,7 +122,7 @@ test("Stride shows the offline prompt still when motion is reduced", async ({ pa
   await expect(live.locator(".stride-live-signal")).toBeHidden();
 });
 
-test("RestMe loops its serving cues at rest and lifts on hover", async ({ page }) => {
+test("RestMe loops its serving cues at rest and reacts on hover", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#work");
   await expandProject(page, "RestMe");
@@ -153,7 +153,6 @@ test("RestMe loops its serving cues at rest and lifts on hover", async ({ page }
   expect(barWidths.slice(2)).toEqual([0, 1]);
   await card.getByTestId("restme-monster").hover();
   await expect(heading).toHaveCSS("text-decoration-line", "underline");
-  await expect(card).toHaveCSS("translate", "0px -1px");
   await expect(dish).toHaveCSS("animation-name", "restme-dish-float");
   await expect(progress).toHaveCSS("animation-name", "restme-order-drain");
   await burger.hover();
@@ -164,7 +163,6 @@ test("RestMe loops its serving cues at rest and lifts on hover", async ({ page }
   await page.mouse.up();
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(card).toHaveCSS("translate", "none");
   await expect(dish).toHaveCSS("animation-name", "none");
   await expect(progress).toHaveCSS("animation-name", "none");
 });
@@ -529,7 +527,7 @@ test("featured cards tilt toward the mouse and hero layers follow the pointer", 
   await page.mouse.move(box.x + box.width * 0.9, box.y + box.height * 0.2);
   await expect.poll(() => tilt.evaluate((el) => getComputedStyle(el).transform)).not.toBe("none");
   await page.mouse.move(box.x - 40, box.y - 40);
-  await expect.poll(() => tilt.evaluate((el) => el.style.getPropertyValue("--tx"))).toBe("");
+  await expect.poll(() => tilt.evaluate((el) => el.parentElement!.style.getPropertyValue("--tx"))).toBe("");
 
   await page.goto("/");
   await page.mouse.move(100, 100);

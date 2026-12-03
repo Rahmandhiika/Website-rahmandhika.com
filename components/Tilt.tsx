@@ -2,7 +2,8 @@
 
 import type { PointerEvent, ReactNode } from "react";
 
-// Tilts a card a few degrees toward the pointer, with a soft sheen (CSS in .tilt).
+// Tilts a card a few degrees toward the pointer, with a soft sheen (CSS in .tilt). The pointer is
+// read on a still outer box, so a tilted edge never slips out from under the cursor and flickers.
 export function Tilt({ children }: { children: ReactNode }) {
   function move(event: PointerEvent<HTMLDivElement>) {
     if (event.pointerType !== "mouse") return;
@@ -17,5 +18,5 @@ export function Tilt({ children }: { children: ReactNode }) {
   function leave(event: PointerEvent<HTMLDivElement>) {
     for (const name of ["--tx", "--ty", "--gx", "--gy"]) event.currentTarget.style.removeProperty(name);
   }
-  return <div className="tilt h-full" onPointerMove={move} onPointerLeave={leave}>{children}</div>;
+  return <div className="h-full" onPointerMove={move} onPointerLeave={leave}><div className="tilt h-full">{children}</div></div>;
 }

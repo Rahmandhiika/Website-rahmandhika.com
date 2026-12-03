@@ -469,8 +469,8 @@ export const projects: Project[] = [
     "slug": "mentoring",
     "title": "Mentoring",
     "subtitle": "Teaching back-end at BNCC",
-    "oneLiner": "For two batches at BNCC, BINUS's computer club, I taught students how to build the back end of a website with Laravel.",
-    "story": "For two batches at BNCC, BINUS's computer club, I taught students how to build the back end of a website with Laravel. Every one of my learners finished and put a website online. I also wrote the brief for an inventory website, Toko Meksiko, and built it myself in 3 days. It was chosen as Batch 36's official final project.",
+    "oneLiner": "First-time back-end learners at BNCC had to put a working website online to graduate. All 36 did.",
+    "story": "For two batches at BNCC, BINUS's computer club, I taught Laravel back-end development to 36 learners, most of them new to back end. I wrote the brief for Toko Meksiko, an inventory and ordering website, and built it myself in 3 days. It became Batch 36's official final project. Every learner deployed a website to graduate.",
     "chips": {
       "role": "Back-End Mentor",
       "period": "Sep 2024 – Apr 2026",
@@ -490,7 +490,7 @@ export const projects: Project[] = [
       },
       {
         "value": "100%",
-        "label": "Published a project"
+        "label": "Deployed a website"
       }
     ],
     "footerLeft": "Teaching",
@@ -500,7 +500,8 @@ export const projects: Project[] = [
       "src": "/work/mentoring/toko-meksiko.webp",
       "width": 813,
       "height": 412,
-      "alt": "Toko Meksiko inventory website, the brief Dika wrote and built"
+      "alt": "Toko Meksiko admin product list showing a photo, name, category, price and stock for each item, with edit and delete actions",
+      "caption": "The admin product list in Toko Meksiko, the reference build for the brief I wrote."
     },
     "gallery": [],
     "featured": false,

@@ -6,7 +6,7 @@ import { services } from "@/content/services";
 import { privateStrings } from "./private-strings";
 
 const SLUGS = ["stride", "chaingo", "meander", "badminkuy", "restme", "trivoi", "cashier-system", "mazdu", "gym-front-desk", "k3mart", "mentoring"];
-const PLACEHOLDERS = ["gym-front-desk", "k3mart"];
+const PLACEHOLDERS = ["k3mart"];
 
 describe("content", () => {
   test("projects has the 11 expected unique slugs", () => {

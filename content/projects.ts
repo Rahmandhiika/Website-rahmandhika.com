@@ -407,34 +407,37 @@ export const projects: Project[] = [
     "order": 7
   },
   {
-    // PLACEHOLDER: story, stats and visuals wait for the gym project chat (see .agent/CURRENT_TASK.md).
     "slug": "gym-front-desk",
     "title": "Gym Front Desk",
-    "subtitle": "Retail client · Case study coming soon",
-    "oneLiner": "A front desk system for the same retail client's gym: memberships, check-ins and payments in one place.",
-    "story": "I designed the gym's front desk system in Figma and built its interface on the foundation of the client's cashier system. It went live on 1 December 2026. The full case study is coming soon.",
+    "subtitle": "Retail client",
+    "oneLiner": "Gym reception staff juggle arrivals and membership checks, making it harder to keep the front desk moving.",
+    "story": "I visited the gym to learn how reception staff work across two shifts, designed the flows in Figma, and built the front end. I also shipped back-end changes for QR check-in and purchasing. Dimas built the initial back end, database and core data logic.",
     "chips": {
-      "role": "Design + Front end",
-      "period": "Oct 2026 – now",
+      "role": "Design + Full-stack",
+      "period": "Oct 2026 to present",
       "tools": [
         "Figma",
         "Next.js",
         "TypeScript"
       ]
     },
-    "stats": [],
+    "stats": [
+      { "value": "Live", "label": "Since 1 Dec 2026" },
+      { "value": "2", "label": "Ways to look up a member" },
+      { "value": "1", "label": "Page to register and review" }
+    ],
     "footerLeft": "Client Work",
     "footerRight": "Paid contract · 2026",
     "accent": "blue",
     "cover": {
       "src": "/work/gym-front-desk/cover.webp",
-      "width": 800,
-      "height": 600,
-      "alt": "Placeholder tile with the letters GF while the case study is in progress"
+      "width": 1600,
+      "height": 1200,
+      "alt": "Illustration of the front desk screen with scan or search, member status and a check-in confirmation",
+      "caption": "Reconstructed check-in screen with sample data."
     },
     "gallery": [],
     "featured": false,
-    "placeholder": true,
     "order": 9
   },
   {

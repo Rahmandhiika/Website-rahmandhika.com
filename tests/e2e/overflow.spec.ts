@@ -222,8 +222,9 @@ test("Meander walks through the real prototype screens and links to the Figma pr
   expect(initialHeight).toBeGreaterThanOrEqual(440);
   await expect(preview.getByRole("img", { name: /labelled quest pin/ })).toBeVisible();
 
-  // Autoplay moves to the quests, then stops once the visitor picks a step.
-  await page.clock.runFor(3300);
+  await page.clock.runFor(7000);
+  await expect(preview.getByRole("button", { name: /Find/ })).toHaveAttribute("aria-pressed", "true");
+  await preview.getByRole("button", { name: /Quest/ }).click();
   await expect(preview.getByRole("button", { name: /Quest/ })).toHaveAttribute("aria-pressed", "true");
   await preview.getByRole("button", { name: /Keep/ }).click();
   await expect(preview.getByText("Take home a photo strip of the walk.")).toBeVisible();

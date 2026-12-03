@@ -55,7 +55,7 @@
   --font-hand: var(--font-caveat);
 }
 
-/* Theme switch: the new theme grows as a circle from the toggle (see ThemeToggle). */
+/* ThemeToggle animates the root snapshot when switching themes. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -284,7 +284,74 @@
 
 .stride-stop[data-finish]::before { background: #2563eb; box-shadow: 0 0 0 4px color-mix(in srgb, #2563eb 25%, transparent); }
 
-.stride-swap { animation: stride-swap 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+.comparison-control {
+  --pill-fill: #0e254e;
+  --pill-selected: white;
+  --pill-inactive: #0e254e;
+  --pill-track: rgb(255 255 255 / 80%);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: fit-content;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--pill-track);
+}
+
+.comparison-meander .comparison-control {
+  --pill-fill: #fce99e;
+  --pill-selected: #132e58;
+  --pill-inactive: white;
+  --pill-track: rgb(255 255 255 / 15%);
+}
+
+.comparison-control::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4px auto 4px 4px;
+  width: calc(50% - 4px);
+  border-radius: inherit;
+  background: var(--pill-fill);
+  pointer-events: none;
+}
+
+.comparison-control[data-selected="After"]::before { transform: translateX(100%); }
+
+.comparison-control button {
+  min-height: 44px;
+  padding-inline: 20px;
+  border-radius: inherit;
+  color: var(--pill-inactive);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.comparison-control button[aria-pressed="true"] { color: var(--pill-selected); }
+.comparison-control button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.comparison-control button[aria-pressed="false"]:hover { background: rgb(127 127 127 / 12%); }
+
+.comparison-panel { grid-area: 1 / 1; min-width: 0; }
+.comparison-panel[inert] { opacity: 0; }
+.comparison-caption { color: var(--muted); }
+.comparison-meander .comparison-caption {
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: #10307a;
+  color: #e4ebff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-motion="paused"]) .comparison-control::before {
+    transition: transform 200ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  :root:not([data-motion="paused"]) :is(.comparison-panel, .meander-preview-screen) {
+    transition: opacity 180ms ease-out;
+  }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -303,14 +370,9 @@
   }
 }
 
-/* Paused freezes animations mid-way, which would hide the swap at opacity 0. */
+/* Make the end state visible when the site motion setting is paused. */
 :root[data-motion="paused"] .stride-route::after,
-:root[data-motion="paused"] .stride-stop::before,
-:root[data-motion="paused"] .stride-swap { animation: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .stride-swap { animation: none; }
-}
+:root[data-motion="paused"] .stride-stop::before { animation: none; }
 
 @keyframes stride-route-draw {
   from { transform: scaleY(0); }
@@ -323,7 +385,7 @@
 }
 
 @keyframes stride-swap {
-  from { opacity: 0; translate: 0 8px; }
+  from { opacity: 0.45; }
 }
 
 /* Stride case study hero. Sizes are cqw of the hero, so the iPhone frames scale as one drawing.
@@ -532,18 +594,6 @@
   background: #f27c7c;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .meander-step-timer {
-    animation: meander-step-timer 3200ms linear both;
-  }
-}
-
-:root[data-motion="paused"] .meander-step-timer { animation: none; }
-
-@keyframes meander-step-timer {
-  from { transform: scaleX(0); }
-}
-
 .chaingo-preview-stage {
   background-color: #dce9da;
   background-image: radial-gradient(circle at 50% 35%, #f4f7e9, transparent 68%),
@@ -554,7 +604,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .chaingo-preview-scene {
-    animation: chaingo-scene-enter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: chaingo-scene-enter 200ms ease-out both;
   }
 
   .chaingo-signal {
@@ -563,7 +613,7 @@
 }
 
 @keyframes chaingo-scene-enter {
-  from { opacity: 0; transform: translateY(7px) scale(0.98); }
+  from { opacity: 0.45; }
 }
 
 @keyframes chaingo-signal-pulse {
@@ -611,11 +661,11 @@
 
 /* Video preview to playable demo swap. */
 @keyframes preview-swap {
-  from { opacity: 0; transform: scale(0.97); filter: blur(6px); }
+  from { opacity: 0.65; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .preview-swap { animation: preview-swap 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .preview-swap { animation: preview-swap 200ms ease-out; }
 }
 
 .theme-icon-sun { display: none; }
@@ -635,24 +685,24 @@
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 72px 72px;
   transform-origin: 50% 100%;
-  transform: perspective(700px) rotateX(64deg) translateX(calc(var(--px, 0) * -40px));
+  transform: perspective(700px) rotateX(64deg) translateX(calc(var(--px, 0) * -16px));
   mask-image: linear-gradient(to top, black 10%, transparent 85%);
 }
 
 .bg-spot {
   position: absolute;
   inset: 0;
-  background: radial-gradient(520px circle at calc(50% + var(--px, 0) * 50%) calc(50% + var(--py, 0) * 50%), var(--spot), transparent 70%);
+  background: radial-gradient(520px circle at calc(50% + var(--px, 0) * 25%) calc(50% + var(--py, 0) * 25%), var(--spot), transparent 70%);
 }
 
-.bg-blob-a { translate: calc(var(--px, 0) * -3vmax) calc(var(--py, 0) * -2vmax); }
-.bg-blob-b { translate: calc(var(--px, 0) * 2vmax) calc(var(--py, 0) * 1.5vmax); }
+.bg-blob-a { translate: calc(var(--px, 0) * -1.5vmax) calc(var(--py, 0) * -1vmax); }
+.bg-blob-b { translate: calc(var(--px, 0) * 1vmax) calc(var(--py, 0) * 0.75vmax); }
 
 /* Hero depth: each layer follows the pointer by its own distance (--depth). */
-.depth { translate: calc(var(--px, 0) * var(--depth)) calc(var(--py, 0) * var(--depth) * 0.7); }
+.depth { translate: calc(var(--px, 0) * var(--depth) * 0.5) calc(var(--py, 0) * var(--depth) * 0.35); }
 
 @keyframes floor-travel {
-  to { background-position: 0 1440px; }
+  to { background-position: 0 216px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -667,7 +717,7 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .tilt {
     position: relative;
-    transform: perspective(1100px) rotateX(calc(var(--ty, 0) * -3deg)) rotateY(calc(var(--tx, 0) * 4deg));
+    transform: perspective(1100px) rotateX(calc(var(--ty, 0) * -1.5deg)) rotateY(calc(var(--tx, 0) * 2deg));
     transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
@@ -686,28 +736,32 @@
 
 }
 
-/* Pause animations (footer toggle): freeze every looping animation. Scroll-linked reveals and the
-   entrance stay, since they only move when the visitor does. */
-:root[data-motion="paused"] *:not(.reveal, .enter, .bg-floor),
-:root[data-motion="paused"] *::before,
-:root[data-motion="paused"] *::after {
+/* Pause the demo loops at their current frame. */
+:root[data-motion="paused"] :is(.badminkuy-win-card, .trivoi-sway, .trivoi-bob, .trivoi-sing, .restme-dish, .restme-order-progress) {
   animation-play-state: paused !important;
 }
 
-/* Page transitions (React <ViewTransition>): the project title morphs from card to case study,
-   and page content slides in the direction of travel. */
-::view-transition-group(.morph) { animation-duration: 420ms; }
-::view-transition-image-pair(.morph) { animation-name: vt-blur; }
+:root[data-motion="paused"] :is(.enter, .bg-floor, .preview-swap, .chaingo-preview-scene, .chaingo-signal, .badminkuy-pop, .badminkuy-win-crown) { animation: none; }
+:root[data-motion="paused"] :is(.bg-blob, .depth, .tilt) { translate: none; transform: none; transition: none; }
+:root[data-motion="paused"] .bg-floor { transform: perspective(700px) rotateX(64deg); transition: none; }
+:root[data-motion="paused"] .bg-spot { --px: 0; --py: 0; }
 
-::view-transition-old(.nav-forward) { --slide-offset: -60px; animation: 150ms ease-in both vt-fade reverse, 400ms ease-in-out both vt-slide reverse; }
-::view-transition-new(.nav-forward) { --slide-offset: 60px; animation: 210ms ease-out 150ms both vt-fade, 400ms ease-in-out both vt-slide; }
-::view-transition-old(.nav-back) { --slide-offset: 60px; animation: 150ms ease-in both vt-fade reverse, 400ms ease-in-out both vt-slide reverse; }
-::view-transition-new(.nav-back) { --slide-offset: -60px; animation: 210ms ease-out 150ms both vt-fade, 400ms ease-in-out both vt-slide; }
+::view-transition-group(.morph) { animation-duration: 280ms; }
+::view-transition-old(.nav-forward), ::view-transition-old(.nav-back) { animation: 160ms ease-out both vt-fade-out; }
+::view-transition-new(.nav-forward) { --slide-offset: 12px; }
+::view-transition-new(.nav-back) { --slide-offset: -12px; }
+::view-transition-new(.nav-forward), ::view-transition-new(.nav-back) {
+  animation: 240ms cubic-bezier(0.2, 0.75, 0.25, 1) both vt-enter;
+}
 
-@keyframes vt-blur { 30% { filter: blur(3px); } }
-@keyframes vt-fade { from { filter: blur(3px); opacity: 0; } to { filter: blur(0); opacity: 1; } }
-@keyframes vt-slide { from { translate: var(--slide-offset); } to { translate: 0; } }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-enter { from { opacity: 0; translate: var(--slide-offset); } }
+
+:root[data-motion="paused"]::view-transition-group(*),
+:root[data-motion="paused"]::view-transition-old(*),
+:root[data-motion="paused"]::view-transition-new(*) { animation: none !important; }
 
 @media (prefers-reduced-motion: reduce) {
+  .bg-blob, .bg-floor, .bg-spot, .depth { --px: 0; --py: 0; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

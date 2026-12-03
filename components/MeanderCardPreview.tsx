@@ -1,9 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Icon } from "./Icon";
-import { useMotionPaused } from "./motion";
 
 const prototypeUrl = "https://www.figma.com/proto/9ewKuUdZPBZ7qSvd6qEPG8/Challenge-4?node-id=2633-2882&p=f&viewport=-1761%2C177%2C0.05&t=5ZqCd068k9LDb9WX-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=2633%3A2882&page-id=0%3A1";
 
@@ -31,15 +30,6 @@ const steps = [
 
 export function MeanderCardPreview() {
   const [active, setActive] = useState(0);
-  const [touched, setTouched] = useState(false);
-  const paused = useMotionPaused();
-  const auto = !touched && !paused;
-
-  useEffect(() => {
-    if (!auto || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setTimeout(() => setActive((step) => (step + 1) % steps.length), 3200);
-    return () => clearTimeout(timer);
-  }, [active, auto]);
 
   return (
     <section aria-label="Meander quest preview" className="relative isolate flex min-h-[clamp(442px,36vw,490px)] flex-1 shrink-0 flex-col overflow-hidden rounded-[20px] bg-[#163a8c] text-white">
@@ -67,24 +57,23 @@ export function MeanderCardPreview() {
             height={1227}
             sizes="200px"
             aria-hidden={index !== active}
-            className={`absolute inset-0 size-full object-contain drop-shadow-[0_14px_22px_rgb(8_20_60/45%)] transition-[opacity,translate] duration-500 motion-reduce:transition-none ${index === active ? "opacity-100" : "translate-y-2 opacity-0"}`}
+            className={`meander-preview-screen absolute inset-0 size-full object-contain drop-shadow-[0_14px_22px_rgb(8_20_60/45%)] ${index === active ? "opacity-100" : "opacity-0"}`}
           />
         ))}
       </div>
 
       <div className="p-3 sm:p-4">
-        <p aria-live={auto ? "off" : "polite"} className="mx-auto mb-2 w-fit rounded-full bg-[#163a8c] px-3 py-1 text-center text-sm font-bold text-balance">{steps[active].caption}</p>
+        <p aria-live="polite" className="mx-auto mb-2 w-fit rounded-full bg-[#163a8c] px-3 py-1 text-center text-sm font-bold text-balance">{steps[active].caption}</p>
         <div role="group" aria-label="Walk through Meander" className="grid grid-cols-3 gap-1.5 rounded-2xl bg-white/15 p-1">
           {steps.map((step, index) => (
             <button
               key={step.label}
               type="button"
               aria-pressed={index === active}
-              onClick={() => { setActive(index); setTouched(true); }}
-              className={`relative min-h-11 overflow-hidden rounded-xl text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white ${index === active ? "bg-[#fce99e] text-[#132e58]" : "text-white hover:bg-white/15"}`}
+              onClick={() => setActive(index)}
+              className={`min-h-11 cursor-pointer rounded-xl text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white ${index === active ? "bg-[#fce99e] text-[#132e58]" : "text-white hover:bg-white/15"}`}
             >
               <span aria-hidden="true" className="mr-1 opacity-70">{index + 1}</span>{step.label}
-              {index === active && auto && <span key={active} aria-hidden="true" className="meander-step-timer absolute inset-x-0 bottom-0 h-0.5 origin-left bg-[#132e58]/50" />}
             </button>
           ))}
         </div>

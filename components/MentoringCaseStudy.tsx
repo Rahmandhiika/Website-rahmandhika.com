@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CaseSection, Decision, Evidence, Facts } from "./CaseStudyKit";
 import { Icon } from "./Icon";
 
@@ -10,6 +11,24 @@ const briefScope = [
   { area: "Cart and checkout", detail: "Add to cart, check out to an invoice with address and postal code" },
   { area: "Invoices", detail: "Line items saved per order, downloadable as a PDF by the owner or an admin" },
   { area: "Admin", detail: "Create, edit and delete products and categories" },
+];
+
+const certificates = [
+  {
+    src: "/work/mentoring/praetorian-36.webp",
+    alt: "BNCC certificate of appreciation for training the Back-End Development class of 2024/2025",
+    caption: "Praetorian 36, Back-End Development, 2024/2025.",
+  },
+  {
+    src: "/work/mentoring/praetorian-37.webp",
+    alt: "BNCC certificate of completion for training the Back-End Development class of 2025/2026",
+    caption: "Praetorian 37, Back-End Development, 2025/2026.",
+  },
+  {
+    src: "/work/mentoring/bslc-mentor.webp",
+    alt: "BSLC certificate of appreciation as a mentor for the odd semester of 2024/2025, graded Excellent",
+    caption: "BSLC UI/UX mentor, odd semester 2024/2025, graded Excellent.",
+  },
 ];
 
 const meetingRhythm = ["Live-code the week’s piece", "Learners build it on their own project", "Check the week’s target", "1:1 help for anyone stuck", "Deploy the finished site"];
@@ -78,12 +97,21 @@ export function MentoringCaseStudy() {
           proven={[
             "All 36 learners across both batches built and deployed a website as their graduation project.",
             "BNCC chose my Toko Meksiko brief as Batch 36’s official final project.",
-            "BNCC gave me Praetorian 36 and Praetorian 37 Back-End Mentor certificates.",
+            "BNCC certified me as a Back-End Development mentor for both batches. BSLC, another BINUS learning community, graded my UI/UX mentoring in the 2024/2025 odd semester as Excellent.",
           ]}
           assumed={[
             "I can’t say how much each technique contributed on its own. I didn’t compare classes or survey learners about which part helped most.",
           ]}
         />
+        <div className="grid gap-4 md:grid-cols-3">
+          {certificates.map((cert) => (
+            <figure key={cert.src} className="min-w-0 overflow-hidden rounded-2xl border border-ink/15 bg-surface">
+              <Image src={cert.src} alt={cert.alt} width={1000} height={711} sizes="(min-width: 768px) 30vw, 90vw" className="w-full" />
+              <figcaption className="px-4 py-3 text-sm text-muted">{cert.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="text-sm text-muted">Student ID numbers and signatures are blurred.</p>
         <div className="flex flex-col gap-4 rounded-3xl bg-ink p-5 text-cream sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div>
             <p className="text-xl font-bold tracking-tight">See the reference build</p>

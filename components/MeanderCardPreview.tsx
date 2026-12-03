@@ -12,7 +12,7 @@ const steps = [
   {
     label: "Find",
     caption: "Spot a quest pin near you on the map.",
-    src: "/work/meander/screen-map.webp",
+    src: "/work/meander/markers-after.webp",
     alt: "Meander map of The Breeze BSD with a labelled quest pin and an event pin",
   },
   {

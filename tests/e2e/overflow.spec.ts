@@ -12,114 +12,51 @@ const viewports = [
   { width: 1440, height: 900 },
 ];
 
-test("Stride lifts each screen individually after a subtle card hover", async ({ page }) => {
+test("Stride card loops the campaign ride and opens a playable demo", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#work");
-  const link = page.getByRole("article", { name: "Stride" }).getByRole("link");
-  const phones = link.locator(".stride-card-screen");
-  await expect(phones).toHaveCount(3);
+  const card = page.getByRole("article", { name: "Stride" });
+  const video = card.locator("video");
+  await expect(video).toHaveAttribute("src", "/work/stride/card-ride.mp4");
+  await expect.poll(() => video.evaluate((el: HTMLVideoElement) => !el.paused && el.muted && el.loop)).toBe(true);
 
-  const positions = () => phones.evaluateAll((images) => images.map((img) => {
-    const phone = img.getBoundingClientRect();
-    const card = img.closest("a")!.getBoundingClientRect();
-    return { x: phone.x + phone.width / 2 - card.x, y: phone.top - card.top };
-  }));
+  await card.getByRole("button", { name: "Try it yourself" }).click();
+  const demo = card.getByRole("group", { name: "Stride playable preview" });
+  const rc = demo.getByRole("img", { name: /^Road captain’s/ });
+  const dika = demo.getByRole("img", { name: /^Dika’s/ });
+  await expect(rc).toHaveAttribute("src", /demo-rc-ride/);
+  await demo.getByRole("button", { name: "Off route" }).click();
+  await expect(rc).toHaveAttribute("alt", /Dika is off route/);
+  await expect(dika).toHaveAttribute("alt", /You’re off route/);
+  await demo.getByRole("button", { name: "No signal" }).click();
+  await expect(rc).toHaveAttribute("src", /offline-prompt/);
+  await expect(demo.locator(".stride-demo-offline")).toHaveCount(1);
+  await demo.getByRole("button", { name: "Riding" }).click();
+  await expect(demo.locator(".stride-demo-back")).toHaveCount(2);
+  await expect(demo.getByText("Both phones say Back online")).toBeVisible();
 
-  // The card tilt shifts phones by a fraction of a pixel with the pointer, so compare to 1 px.
-  const near = (expected: { x: number; y: number }[]) => async () =>
-    (await positions()).every(({ x, y }, i) => Math.abs(x - expected[i].x) < 1 && Math.abs(y - expected[i].y) < 1);
-
-  const resting = await positions();
-  const heading = link.getByRole("heading", { name: "Stride" });
-  await heading.hover();
-  await expect(heading).toHaveCSS("text-decoration-line", "underline");
-  await expect.poll(async () => {
-    return (await positions()).every(({ y }, index) => y > 0 && resting[index].y - y > 4 && resting[index].y - y < 16);
-  }).toBe(true);
-  await link.evaluate((el) => Promise.all(el.getAnimations({ subtree: true })
-    .filter((animation) => animation instanceof CSSTransition).map((animation) => animation.finished)));
-  const spread = await positions();
-
-  for (const [index, position] of ["left", "center", "right"].entries()) {
-    await link.locator(`.stride-card-phone[data-position="${position}"]`).hover();
-    await expect.poll(async () => {
-      const current = await positions();
-      const dx = current[index].x - spread[index].x;
-      const movesInDirection = index === 0 ? dx < -5 : index === 2 ? dx > 5 : Math.abs(dx) < 2;
-      return movesInDirection && spread[index].y - current[index].y > 28
-        && current.every(({ y }, other) => other === index || Math.abs(y - spread[other].y) < 2);
-    }).toBe(true);
-    await heading.hover();
-    await expect.poll(near(spread)).toBe(true);
-  }
-
-  await page.getByRole("button", { name: "All", exact: true }).hover();
-  await expect.poll(near(resting)).toBe(true);
-  await page.keyboard.press("Tab");
-  await link.focus();
-  // Focus spreads the phones like hover, without the pointer tilt.
-  await expect.poll(async () => (await positions()).every(({ y }, index) =>
-    resting[index].y - y > 4 && resting[index].y - y < 16)).toBe(true);
-
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await link.locator('.stride-card-phone[data-position="center"]').hover();
-  await expect.poll(async () => (await positions()).every(({ x, y }, index) =>
-    Math.abs(x - resting[index].x) < 0.1 && Math.abs(y - resting[index].y) < 0.1,
-  )).toBe(true);
+  await card.getByRole("button", { name: "Watch the ride" }).click();
+  await expect(card.locator("video")).toBeVisible();
+  await card.getByRole("link").click();
+  await expect(page).toHaveURL(/\/work\/stride$/);
 });
 
-for (const width of [390, 1440]) {
-  test(`Stride plays the offline voice scene on its own at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto("/#work");
-    const link = page.getByRole("article", { name: "Stride" }).getByRole("link");
-    const live = link.locator(".stride-live");
-    const prompt = live.locator(".stride-live-prompt");
-
-    // Runs without hover: the prompt reaches full opacity on its own.
-    await page.mouse.move(0, 0);
-    await expect.poll(() => prompt.evaluate((el) => +getComputedStyle(el).opacity), { timeout: 12_000 }).toBeGreaterThan(0.95);
-
-    const sceneAt = (seconds: number) => live.evaluate((el, ms) => {
-      el.getAnimations({ subtree: true }).forEach((animation) => {
-        const name = (animation as CSSAnimation).animationName;
-        if (name !== "stride-talk" && name !== "stride-ring") { animation.pause(); animation.currentTime = ms; }
-      });
-      const opacity = (selector: string) => +getComputedStyle(el.querySelector(selector)!).opacity;
-      const clipWidth = el.querySelector(".stride-live-clip")!.getBoundingClientRect().width;
-      return {
-        eta: opacity(".stride-live-eta"), prompt: opacity(".stride-live-prompt"),
-        backOnline: opacity(".stride-live-back-online"),
-        voice: opacity(".stride-live-voice"),
-        promptScale: el.querySelector(".stride-live-prompt")!.getBoundingClientRect().width / clipWidth,
-        backOnlineScale: el.querySelector(".stride-live-back-online")!.getBoundingClientRect().width / clipWidth,
-      };
-    }, seconds * 1000);
-
-    expect(await sceneAt(1)).toMatchObject({ eta: 1, prompt: 0, backOnline: 0, voice: 1 });
-    const prompting = await sceneAt(4.5);
-    expect(prompting).toMatchObject({ eta: 0, prompt: 1, backOnline: 0, voice: 0 });
-    expect(prompting.promptScale).toBeGreaterThan(1.15);
-    expect(await sceneAt(7.5)).toMatchObject({ eta: 1, prompt: 0, backOnline: 0, voice: 1 });
-    const backOnline = await sceneAt(10.2);
-    expect(backOnline).toMatchObject({ eta: 1, prompt: 0, backOnline: 1, voice: 1 });
-    expect(backOnline.backOnlineScale).toBeGreaterThan(1.15);
-
-    await link.click();
-    await expect(page).toHaveURL(/\/work\/stride$/);
-  });
-}
-
-test("Stride shows the offline prompt still when motion is reduced", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+test("Stride demo fits a 360px screen and the video stays still with reduced motion", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 360, height: 740 } });
+  const page = await ctx.newPage();
   await page.goto("/#work");
-  const live = page.getByRole("article", { name: "Stride" }).locator(".stride-live");
-  await expect(live.getByRole("img")).toHaveAttribute("src", /offline-prompt/);
-  expect(await live.evaluate((el) => el.getAnimations({ subtree: true }).length)).toBe(0);
-  for (const overlay of [".stride-live-eta", ".stride-live-prompt", ".stride-live-back-online", ".stride-live-voice"]) {
-    await expect(live.locator(overlay)).toHaveCSS("opacity", "0");
+  const card = page.getByRole("article", { name: "Stride" });
+  await expect.poll(() => card.locator("video").evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
+  await card.getByRole("button", { name: "Try it yourself" }).click();
+  const demo = card.getByRole("group", { name: "Stride playable preview" });
+  await demo.getByRole("button", { name: "Off route" }).click();
+  await expect(demo.getByRole("img", { name: /Dika is off route/ })).toBeVisible();
+  for (const button of await demo.getByRole("button").all()) {
+    const box = (await button.boundingBox())!;
+    expect(box.height).toBeGreaterThanOrEqual(44);
   }
-  await expect(live.locator(".stride-live-signal")).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  await ctx.close();
 });
 
 test("RestMe loops its serving cues at rest and reacts on hover", async ({ page }) => {
@@ -452,7 +389,7 @@ test("reduced motion keeps the background, entrance and photo still", async ({ b
   const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1440, height: 900 } });
   const page = await ctx.newPage();
   await page.goto("/");
-  for (const blob of await page.locator(".bg-floor, .enter, .reveal, .stride-live-prompt").all()) {
+  for (const blob of await page.locator(".bg-floor, .enter, .reveal").all()) {
     expect(await blob.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
   }
   await ctx.close();
@@ -540,7 +477,8 @@ test("Pause animations freezes looping animations and the RestMe video, and reme
   const toggle = page.getByRole("button", { name: "Pause animations" });
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".stride-live-prompt")).toHaveCSS("animation-play-state", "paused");
+  const strideVideo = page.getByRole("article", { name: "Stride" }).locator("video");
+  await expect.poll(() => strideVideo.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
   await expandProject(page, "RestMe");
   const video = page.getByRole("article", { name: "RestMe" }).locator("video");
   await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
@@ -548,7 +486,7 @@ test("Pause animations freezes looping animations and the RestMe video, and reme
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-motion", "paused");
   await page.getByRole("button", { name: "Pause animations" }).click();
-  await expect(page.locator(".stride-live-prompt")).toHaveCSS("animation-play-state", "running");
+  await expect.poll(() => page.getByRole("article", { name: "Stride" }).locator("video").evaluate((el: HTMLVideoElement) => el.paused)).toBe(false);
 });
 
 test("opening a project from a card keeps the title and lands on the case study", async ({ page }) => {

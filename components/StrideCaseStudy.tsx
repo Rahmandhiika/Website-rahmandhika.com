@@ -5,6 +5,7 @@ import { projects } from "@/content/projects";
 import { CaseSection, Decision, Evidence, Facts } from "./CaseStudyKit";
 import { Icon } from "./Icon";
 import { StrideBeforeAfter } from "./StrideBeforeAfter";
+import { StrideFilm } from "./StrideFilm";
 
 // Sources for every claim: Frontend-Stride/case-study/CASE-STUDY.md in the Stride repo.
 const screen = (src: string, alt: string, width = 402, height = 874) => ({ src: `/work/stride/${src}.webp`, width, height, alt });
@@ -202,6 +203,10 @@ export function StrideCaseStudy({ fieldPhoto }: { fieldPhoto: Img }) {
             finish: true,
           },
         ]} />
+        <div className="flex max-w-4xl flex-col gap-4">
+          <h3 className="text-2xl font-bold tracking-tight">The launch film</h3>
+          <StrideFilm />
+        </div>
         <Evidence
           proven={[
             "The off-route alert, the offline prompt and the offline group call all worked on a 172 km ride with 6 iPhones.",

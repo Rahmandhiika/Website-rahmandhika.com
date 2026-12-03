@@ -39,7 +39,7 @@ export default async function ProjectPage({ params }: Props) {
   const others = projects.filter((p) => p.slug !== project.slug).sort((a, b) => a.order - b.order);
   const heroShots = projectArtwork(project);
   const visuals = [project.cover, ...project.gallery].filter((img) => !heroShots.includes(img));
-  const heroCaption = project.slug === "stride" ? "Off-route warning and group tour details" : heroShots[0].caption;
+  const heroCaption = project.slug === "stride" ? "Offline prompt, off-route warning and group tour details" : heroShots[0].caption;
   const fieldPhoto = project.slug === "stride" ? project.gallery.find((img) => img.src.endsWith("/anyer.webp")) : undefined;
 
   return (

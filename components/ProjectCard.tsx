@@ -5,6 +5,7 @@ import type { Project } from "@/content/types";
 import { ChipRow } from "./ChipRow";
 import { ProjectArtwork } from "./ProjectArtwork";
 import { RestMeCardPreview } from "./RestMeCardPreview";
+import { StrideCardPreview } from "./StrideCardPreview";
 import { ChainGOCardPreview } from "./ChainGOCardPreview";
 import { MeanderCardPreview } from "./MeanderCardPreview";
 import { BadminKuyCardPreview } from "./BadminKuyCardPreview";
@@ -18,8 +19,9 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
   const chainGo = project.slug === "chaingo";
   const badminKuy = project.slug === "badminkuy";
   const triVoi = project.slug === "trivoi";
-  const interactive = restMe || meander || chainGo || badminKuy || triVoi;
-  const hasIcon = interactive || project.slug === "stride";
+  const stride = project.slug === "stride";
+  const interactive = restMe || stride || meander || chainGo || badminKuy || triVoi;
+  const hasIcon = interactive;
   const cardStyle = "flex h-full flex-col gap-5 rounded-[32px] border border-ink/10 bg-surface p-4 shadow-[0_8px_24px_rgba(22,24,29,0.05)] md:p-5";
   const details = (
     <div className="flex flex-col gap-3">
@@ -48,7 +50,7 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
     <article aria-labelledby={id} className="reveal group h-full">
       {interactive ? (
         <div className={`${restMe ? "restme-card" : ""} ${cardStyle} hover:[&_h3]:underline`}>
-          <div className="theme-light contents">{restMe ? <RestMeCardPreview /> : meander ? <MeanderCardPreview /> : chainGo ? <ChainGOCardPreview /> : badminKuy ? <BadminKuyCardPreview /> : <TriVoiCardPreview />}</div>
+          <div className="theme-light contents">{restMe ? <RestMeCardPreview /> : stride ? <StrideCardPreview /> : meander ? <MeanderCardPreview /> : chainGo ? <ChainGOCardPreview /> : badminKuy ? <BadminKuyCardPreview /> : <TriVoiCardPreview />}</div>
           <Link href={`/work/${project.slug}`} transitionTypes={["nav-forward"]} className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink focus-visible:[&_h3]:underline">
             {details}
           </Link>

@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
+const prototypeUrl = "https://www.figma.com/proto/9ewKuUdZPBZ7qSvd6qEPG8/Challenge-4?node-id=2696-2947&p=f&viewport=-1761%2C177%2C0.05&t=5ZqCd068k9LDb9WX-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=2633%3A2882&page-id=0%3A1";
+
 const stops = [
   { name: "Quest 1", clue: "Find this spot and take a picture in front of the river. Do you know what is the name of the river?" },
   { name: "Quest 2", clue: "Explore the same spot and recreate the photo with the same pose." },
@@ -12,7 +14,7 @@ const stops = [
 export function MeanderCardPreview() {
   const stageHeading = useRef<HTMLElement>(null);
   const interacted = useRef(false);
-  const [stage, setStage] = useState<"map" | "route" | "quest" | "result" | "video">("map");
+  const [stage, setStage] = useState<"map" | "route" | "quest" | "result">("map");
   const [selected, setSelected] = useState(0);
   const [completed, setCompleted] = useState(0);
   const found = selected < completed;
@@ -33,28 +35,13 @@ export function MeanderCardPreview() {
 
   return (
     <section aria-label="Meander quest preview" className="meander-preview relative isolate grid flex-1 overflow-hidden rounded-[20px] border border-[#c7d2bf] bg-[#edf0e3] text-[#132e58]">
-      {stage === "video" ? (
-        <div className="flex min-h-0 flex-col items-center gap-2 bg-[#132e58] p-3">
-          <button ref={(element) => { stageHeading.current = element; }} type="button" onClick={() => setStage("map")} className="min-h-11 self-start rounded-lg px-3 text-sm font-bold text-white focus-visible:outline-2">
-            ← Back to demo
-          </button>
-          <video
-            aria-label="Simulator recording showing the map, three quests, and the photo-strip reward"
-            className="min-h-0 w-full flex-1 rounded-xl"
-            src="/work/meander/meander-preview.mp4"
-            poster="/work/meander/meander-preview-poster.webp"
-            preload="none"
-            controls
-            playsInline
-          />
-        </div>
-      ) : stage === "map" ? (
+      {stage === "map" ? (
         <div className="meander-map relative isolate grid h-full grid-rows-[auto_1fr_auto] gap-3 p-3 sm:p-4">
           <div className="flex items-start justify-between gap-1">
             <p className="w-fit rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold shadow-sm">BSD City · Tangerang</p>
-            <button type="button" onClick={() => { interacted.current = true; setStage("video"); }} className="min-h-11 shrink-0 rounded-lg bg-white/95 px-2.5 text-xs font-bold shadow-sm hover:bg-white focus-visible:outline-2">
-              Watch preview
-            </button>
+            <a href={prototypeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 shrink-0 items-center rounded-lg bg-white/95 px-2.5 text-xs font-bold shadow-sm hover:bg-white focus-visible:outline-2">
+              Figma prototype
+            </a>
           </div>
           <div className="grid place-items-center">
             <button ref={(element) => { stageHeading.current = element; }} type="button" onClick={openRoute} className="group/pin relative flex max-w-full flex-col items-center gap-2 rounded-xl px-2 py-1 text-center focus-visible:outline-2 focus-visible:outline-offset-4">

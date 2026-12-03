@@ -213,11 +213,9 @@ test("Meander starts at the Academy pin and turns the three quest photos into a 
   await page.goto("/#work");
   const card = page.getByRole("article", { name: "Meander" });
   const preview = card.getByRole("region", { name: "Meander quest preview" });
-  await preview.getByRole("button", { name: "Watch preview" }).click();
-  const video = preview.locator("video");
-  await expect(video).toHaveAttribute("src", "/work/meander/meander-preview.mp4");
-  expect((await page.request.get("/work/meander/meander-preview.mp4")).ok()).toBe(true);
-  await preview.getByRole("button", { name: "Back to demo" }).click();
+  const prototype = preview.getByRole("link", { name: "Figma prototype" });
+  await expect(prototype).toHaveAttribute("href", /https:\/\/www\.figma\.com\/proto\/9ewKuUdZPBZ7qSvd6qEPG8\/Challenge-4\?node-id=2696-2947/);
+  await expect(prototype).toHaveAttribute("target", "_blank");
 
   const initialHeight = await preview.evaluate((element) => element.clientHeight);
   await preview.getByRole("button", { name: "Apple Developer Academy" }).press("Enter");
@@ -246,7 +244,7 @@ test("Meander starts at the Academy pin and turns the three quest photos into a 
   expect(bounds!.height).toBeGreaterThan(bounds!.width * 2.4);
   await preview.getByRole("button", { name: "Walk again" }).click();
   await expect(preview.getByRole("button", { name: "Apple Developer Academy" })).toBeVisible();
-  await card.getByRole("link").click();
+  await card.locator('a[href="/work/meander"]').click();
   await expect(page).toHaveURL(/\/work\/meander$/);
 });
 

@@ -120,8 +120,8 @@ export const projects: Project[] = [
     "slug": "meander",
     "title": "Meander",
     "subtitle": "Quests for city explorers",
-    "oneLiner": "Follow quests to discover places and community events nearby.",
-    "story": "Meander was an iPhone prototype for discovering local places and community events on foot. I led design for our six-person team, divided the work, and guided teammates who were new to design. We interviewed people on the street and used feedback on the prototype to revise the experience.",
+    "oneLiner": "Urban walkers struggle to find unfamiliar places and local events because information is scattered across apps.",
+    "story": "I led design for Meander, an iPhone prototype for discovering local places and community events on foot. I interviewed seven people, divided the design work, and coached two teammates in Figma. I proposed cutting the route from six quests to three and arranged the photo-strip reward layout using a teammate’s artwork.",
     "chips": {
       "role": "Design Lead",
       "period": "Jun – Jul 2026",
@@ -131,16 +131,16 @@ export const projects: Project[] = [
     },
     "stats": [
       {
-        "value": "6",
-        "label": "Team members"
+        "value": "7",
+        "label": "People I interviewed"
       },
       {
-        "value": "2",
-        "label": "Days of interviews"
+        "value": "6 → 3",
+        "label": "Quests on the revised route"
       },
       {
         "value": "3",
-        "label": "Redesign rounds"
+        "label": "Feedback-driven revisions"
       }
     ],
     "footerLeft": "Product Design",

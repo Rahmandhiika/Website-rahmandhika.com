@@ -81,9 +81,13 @@ describe("project pages", () => {
 
   test("shows Meander’s quest decision with the before and after evidence", async () => {
     render(await Page(params("meander")));
-    const caseStudy = screen.getByRole("region", { name: "Six quests became three" });
-    expect(within(caseStudy).getByText(/I suggested cutting the route/)).toBeInTheDocument();
-    expect(within(caseStudy).getByRole("link", { name: /full-size Meander quest comparison/i })).toHaveAttribute("href", "/work/meander/feedback.webp");
+    const approach = screen.getByRole("region", { name: "Finding out why people walk for fun" });
+    const solution = screen.getByRole("region", { name: "Three changes after prototype feedback" });
+    const comparison = within(approach).getByRole("link", { name: /full-size Meander quest comparison/i });
+    expect(comparison).toHaveAttribute("href", "/work/meander/feedback.webp");
+    expect(comparison.closest("figure")).toHaveAttribute("id", "meander-quests");
+    expect(within(solution).getByRole("heading", { name: "Six quests became three" })).toBeInTheDocument();
+    expect(within(solution).getByText(/I proposed cutting the route/)).toBeInTheDocument();
   });
 
   test("shows BadminKuy’s solo serving indicator separately from its team concept", async () => {

@@ -12,7 +12,7 @@ const stops = [
 export function MeanderCardPreview() {
   const stageHeading = useRef<HTMLElement>(null);
   const interacted = useRef(false);
-  const [stage, setStage] = useState<"map" | "route" | "quest" | "result">("map");
+  const [stage, setStage] = useState<"map" | "route" | "quest" | "result" | "video">("map");
   const [selected, setSelected] = useState(0);
   const [completed, setCompleted] = useState(0);
   const found = selected < completed;
@@ -33,9 +33,29 @@ export function MeanderCardPreview() {
 
   return (
     <section aria-label="Meander quest preview" className="meander-preview relative isolate grid flex-1 overflow-hidden rounded-[20px] border border-[#c7d2bf] bg-[#edf0e3] text-[#132e58]">
-      {stage === "map" ? (
+      {stage === "video" ? (
+        <div className="flex min-h-0 flex-col items-center gap-2 bg-[#132e58] p-3">
+          <button ref={(element) => { stageHeading.current = element; }} type="button" onClick={() => setStage("map")} className="min-h-11 self-start rounded-lg px-3 text-sm font-bold text-white focus-visible:outline-2">
+            ← Back to demo
+          </button>
+          <video
+            aria-label="Simulator recording showing the map, three quests, and the photo-strip reward"
+            className="min-h-0 w-full flex-1 rounded-xl"
+            src="/work/meander/meander-preview.mp4"
+            poster="/work/meander/meander-preview-poster.webp"
+            preload="none"
+            controls
+            playsInline
+          />
+        </div>
+      ) : stage === "map" ? (
         <div className="meander-map relative isolate grid h-full grid-rows-[auto_1fr_auto] gap-3 p-3 sm:p-4">
-          <p className="w-fit rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold shadow-sm">BSD City · Tangerang</p>
+          <div className="flex items-start justify-between gap-1">
+            <p className="w-fit rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold shadow-sm">BSD City · Tangerang</p>
+            <button type="button" onClick={() => { interacted.current = true; setStage("video"); }} className="min-h-11 shrink-0 rounded-lg bg-white/95 px-2.5 text-xs font-bold shadow-sm hover:bg-white focus-visible:outline-2">
+              Watch preview
+            </button>
+          </div>
           <div className="grid place-items-center">
             <button ref={(element) => { stageHeading.current = element; }} type="button" onClick={openRoute} className="group/pin relative flex max-w-full flex-col items-center gap-2 rounded-xl px-2 py-1 text-center focus-visible:outline-2 focus-visible:outline-offset-4">
               <span aria-hidden="true" className="meander-map-pin grid size-14 place-items-center overflow-hidden rounded-[16px] border border-[#132e58]/15 bg-white shadow-lg">

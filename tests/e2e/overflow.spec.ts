@@ -213,6 +213,12 @@ test("Meander starts at the Academy pin and turns the three quest photos into a 
   await page.goto("/#work");
   const card = page.getByRole("article", { name: "Meander" });
   const preview = card.getByRole("region", { name: "Meander quest preview" });
+  await preview.getByRole("button", { name: "Watch preview" }).click();
+  const video = preview.locator("video");
+  await expect(video).toHaveAttribute("src", "/work/meander/meander-preview.mp4");
+  expect((await page.request.get("/work/meander/meander-preview.mp4")).ok()).toBe(true);
+  await preview.getByRole("button", { name: "Back to demo" }).click();
+
   const initialHeight = await preview.evaluate((element) => element.clientHeight);
   await preview.getByRole("button", { name: "Apple Developer Academy" }).press("Enter");
   await expect(preview.getByText("0 / 3 found")).toBeVisible();

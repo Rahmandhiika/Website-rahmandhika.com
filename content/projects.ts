@@ -1,6 +1,14 @@
 import type { Project } from "./types";
 
 // Project summaries are shared with the portfolio slides in Figma.
+const cashierScreen = {
+  "src": "/work/cashier-system/screen.webp",
+  "width": 1187,
+  "height": 800,
+  "alt": "The sales screen of the cashier system, recreated with made-up data",
+  "caption": "Recreated with made-up data to protect the client"
+};
+
 export const projects: Project[] = [
   {
     "slug": "stride",
@@ -307,50 +315,38 @@ export const projects: Project[] = [
   {
     "slug": "cashier-system",
     "title": "Cashier System",
-    "subtitle": "Live client project · Retail",
-    "oneLiner": "A point-of-sale and inventory system used in multiple stores.",
-    "story": "I refined the front end of a retail cashier and inventory system that has been live since August 2026. For the same client, I designed a gym cashier and membership system in Figma and worked on its front end. Both are live. My tickets can involve front-end or back-end changes.",
+    "subtitle": "Retail client · Interactive case study",
+    "oneLiner": "A grocery owner couldn’t trust sales and stock figures because the cashier tracked both on paper.",
+    "story": "I designed the UI, built the front end, and tested the sales flow with the cashier at the counter. After launch, I took over back-end fixes, testing and releases.",
     "chips": {
-      "role": "Designer + Front-End",
+      "role": "Design + Full-stack",
       "period": "Jul 2026 – now",
       "tools": [
         "Next.js",
-        "React",
-        "TS"
+        "TypeScript"
       ]
     },
     "stats": [
       {
-        "value": "Live",
-        "label": "Since Aug 2026"
-      },
-      {
-        "value": "3",
-        "label": "Access levels"
-      },
-      {
         "value": "2",
-        "label": "Live systems"
+        "label": "Stores using it"
+      },
+      {
+        "value": "2,900+",
+        "label": "Sales line items"
+      },
+      {
+        "value": "Live",
+        "label": "Since Sep 2026"
       }
     ],
     "footerLeft": "Client Work",
     "footerRight": "Paid contract · 2026",
     "accent": "yellow",
-    "cover": {
-      "src": "/work/cashier-system/system-overview.webp",
-      "width": 885,
-      "height": 866,
-      "alt": "Diagram of how the cashier system works: three roles, web app, database, server, invoices, and login"
-    },
-    "gallery": [
-      {
-        "src": "/work/cashier-system/screen.webp",
-      "width": 1187,
-      "height": 800,
-        "alt": "The sales screen of the cashier system, recreated with made-up data",
-        "caption": "Recreated with made-up data to protect the client"
-      }
-    ],
+    // Same object for cover and hero, so the page's generic "Project visuals" block stays empty:
+    // the system diagram lives inside CashierSystemCaseStudy instead.
+    "cover": cashierScreen,
+    "gallery": [cashierScreen],
     "featured": true,
     "order": 2
   },

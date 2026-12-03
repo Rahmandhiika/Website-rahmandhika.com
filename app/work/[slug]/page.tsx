@@ -17,6 +17,7 @@ import { ChainGOCaseStudy } from "@/components/ChainGOCaseStudy";
 import { MeanderCaseStudy } from "@/components/MeanderCaseStudy";
 import { BadminKuyCaseStudy } from "@/components/BadminKuyCaseStudy";
 import { TriVoiCaseStudy } from "@/components/TriVoiCaseStudy";
+import { CashierSystemCaseStudy } from "@/components/CashierSystemCaseStudy";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -75,6 +76,11 @@ export default async function ProjectPage({ params }: Props) {
                 Watch gameplay <Icon name="chevronDown" size={16} className="transition-transform motion-safe:group-hover:translate-y-0.5" />
               </a>
             )}
+            {project.slug === "cashier-system" && (
+              <a href="#cashier-sales-demo" className="group mt-5 inline-flex min-h-12 items-center gap-2 rounded-full bg-ink px-6 font-bold text-cream shadow-[0_8px_20px_rgba(22,24,29,0.2)] transition hover:bg-blue motion-safe:hover:-translate-y-0.5">
+                Try the sales demo <Icon name="chevronDown" size={16} className="transition-transform motion-safe:group-hover:translate-y-0.5" />
+              </a>
+            )}
           </div>
           <figure className="min-w-0">
             <ProjectArtwork project={project} detail />
@@ -88,6 +94,7 @@ export default async function ProjectPage({ params }: Props) {
         {project.slug === "meander" && <MeanderCaseStudy comparison={project.gallery[0]} />}
         {project.slug === "badminkuy" && <BadminKuyCaseStudy comparison={project.gallery[0]} />}
         {project.slug === "trivoi" && <TriVoiCaseStudy animation={project.gallery[0]} />}
+        {project.slug === "cashier-system" && <CashierSystemCaseStudy />}
         {!fieldPhoto && project.slug !== "chaingo" && project.slug !== "meander" && project.slug !== "badminkuy" && project.slug !== "trivoi" && visuals.length > 0 && (
           <section aria-labelledby="project-visuals" className="reveal mt-16 border-t border-ink/10 pt-10">
             <h2 id="project-visuals" className="mb-6 text-3xl font-bold tracking-tight md:text-4xl">Project visuals</h2>

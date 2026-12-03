@@ -35,14 +35,14 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
         </div>
       </div>
       <p className="leading-relaxed">{project.oneLiner}</p>
-      <dl className="grid grid-cols-3 gap-3 border-y border-ink/10 py-3">
+      {project.stats.length > 0 && <dl className="grid grid-cols-3 gap-3 border-y border-ink/10 py-3">
         {project.stats.map((s) => (
           <div key={s.label} className="flex flex-col-reverse justify-end">
             <dt className="text-sm leading-snug text-muted">{s.label}</dt>
             <dd className="text-xl font-bold tracking-tight">{s.value}</dd>
           </div>
         ))}
-      </dl>
+      </dl>}
       <ChipRow chips={project.chips} />
     </div>
   );

@@ -20,6 +20,8 @@ export type Project = {
   featured: boolean;
   /** Listed as a short row instead of a card on the home page. */
   compact?: boolean;
+  /** Card and page are a skeleton until the project chat writes the case study. */
+  placeholder?: boolean;
   order: number;
 };
 

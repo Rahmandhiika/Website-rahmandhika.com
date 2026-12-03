@@ -33,7 +33,7 @@ describe("project pages", () => {
     );
     const more = within(screen.getByRole("navigation", { name: "More work" }));
     const hrefs = more.getAllByRole("link").map((a) => a.getAttribute("href"));
-    expect(hrefs).toHaveLength(8);
+    expect(hrefs).toHaveLength(10);
     expect(hrefs).not.toContain("/work/stride");
   });
 

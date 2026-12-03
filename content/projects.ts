@@ -407,6 +407,66 @@ export const projects: Project[] = [
     "order": 7
   },
   {
+    // PLACEHOLDER: story, stats and visuals wait for the gym project chat (see .agent/CURRENT_TASK.md).
+    "slug": "gym-front-desk",
+    "title": "Gym Front Desk",
+    "subtitle": "Retail client · Case study coming soon",
+    "oneLiner": "A front desk system for the same retail client's gym: memberships, check-ins and payments in one place.",
+    "story": "I designed the gym's front desk system in Figma and built its interface on the foundation of the client's cashier system. It went live on 1 December 2026. The full case study is coming soon.",
+    "chips": {
+      "role": "Design + Front end",
+      "period": "Oct 2026 – now",
+      "tools": [
+        "Figma",
+        "Next.js",
+        "TypeScript"
+      ]
+    },
+    "stats": [],
+    "footerLeft": "Client Work",
+    "footerRight": "Paid contract · 2026",
+    "accent": "blue",
+    "cover": {
+      "src": "/work/gym-front-desk/cover.webp",
+      "width": 800,
+      "height": 600,
+      "alt": "Placeholder tile with the letters GF while the case study is in progress"
+    },
+    "gallery": [],
+    "featured": false,
+    "placeholder": true,
+    "order": 9
+  },
+  {
+    // PLACEHOLDER: problem framing, stats and case study wait for a K3Mart chat (see .agent/CURRENT_TASK.md).
+    "slug": "k3mart",
+    "title": "K3Mart",
+    "subtitle": "Bootcamp app · Case study coming soon",
+    "oneLiner": "An online shopping app for Korean food, designed with a six-person team at Coding Studio Bootcamp.",
+    "story": "For Coding Studio Bootcamp's final group project, I designed the wireframes, high-fidelity screens and interaction flow for a full shopping experience: browsing, cart, checkout and order tracking. The full case study is coming soon.",
+    "chips": {
+      "role": "UI/UX Designer",
+      "period": "2024",
+      "tools": [
+        "Figma"
+      ]
+    },
+    "stats": [],
+    "footerLeft": "UI/UX Design",
+    "footerRight": "Coding Studio Bootcamp",
+    "accent": "green",
+    "cover": {
+      "src": "/work/k3mart/cover.webp",
+      "width": 780,
+      "height": 703,
+      "alt": "Seven K3Mart phone screens: welcome, home, product, payment, cart, profile and order detail"
+    },
+    "gallery": [],
+    "featured": false,
+    "placeholder": true,
+    "order": 10
+  },
+  {
     "slug": "mentoring",
     "title": "Mentoring",
     "subtitle": "Teaching back-end at BNCC",
@@ -446,7 +506,7 @@ export const projects: Project[] = [
     "gallery": [],
     "featured": false,
     "compact": true,
-    "order": 9
+    "order": 11
   }
 ];
 

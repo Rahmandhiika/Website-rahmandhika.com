@@ -5,12 +5,13 @@ import { experience } from "@/content/experience";
 import { services } from "@/content/services";
 import { privateStrings } from "./private-strings";
 
-const SLUGS = ["stride", "chaingo", "meander", "badminkuy", "restme", "trivoi", "cashier-system", "mazdu", "mentoring"];
+const SLUGS = ["stride", "chaingo", "meander", "badminkuy", "restme", "trivoi", "cashier-system", "mazdu", "gym-front-desk", "k3mart", "mentoring"];
+const PLACEHOLDERS = ["gym-front-desk", "k3mart"];
 
 describe("content", () => {
-  test("projects has the 9 expected unique slugs", () => {
+  test("projects has the 11 expected unique slugs", () => {
     const slugs = projects.map((p) => p.slug);
-    expect(new Set(slugs).size).toBe(9);
+    expect(new Set(slugs).size).toBe(11);
     expect([...slugs].sort()).toEqual([...SLUGS].sort());
   });
 
@@ -19,7 +20,7 @@ describe("content", () => {
     expect(featured).toEqual(["stride", "cashier-system", "meander", "chaingo"]);
   });
 
-  test.each(SLUGS)("%s has chips, 3 stats, a story and alt text", (slug) => {
+  test.each(SLUGS.filter((s) => !PLACEHOLDERS.includes(s)))("%s has chips, 3 stats, a story and alt text", (slug) => {
     const p = getProject(slug)!;
     expect(p.chips.role).not.toBe("");
     expect(p.chips.period).not.toBe("");
@@ -27,6 +28,14 @@ describe("content", () => {
     expect(p.stats).toHaveLength(3);
     expect(p.story.length).toBeGreaterThan(50);
     expect(p.cover.alt).not.toBe("");
+  });
+
+  test.each(PLACEHOLDERS)("%s is a marked placeholder with chips and no invented stats", (slug) => {
+    const p = getProject(slug)!;
+    expect(p.placeholder).toBe(true);
+    expect(p.featured).toBe(false);
+    expect(p.chips.tools.length).toBeGreaterThan(0);
+    expect(p.stats).toHaveLength(0);
   });
 
   test("no private strings anywhere in content", () => {

@@ -14,6 +14,8 @@ const categories: Record<string, readonly Category[]> = {
   restme: ["iOS & Games"],
   mazdu: ["iOS & Games"],
   trivoi: ["UI/UX", "iOS & Games"],
+  "gym-front-desk": ["UI/UX", "Web"],
+  k3mart: ["UI/UX"],
   mentoring: ["Web"],
 };
 

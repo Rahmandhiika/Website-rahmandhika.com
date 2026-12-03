@@ -266,8 +266,8 @@ export const projects: Project[] = [
     "slug": "trivoi",
     "title": "TriVoi",
     "subtitle": "Voice + karaoke prototype",
-    "oneLiner": "A voice and karaoke prototype set in a top-down pixel-art world.",
-    "story": "I built TriVoi as a keepsake for my first mentoring group at the Apple Developer Academy. I turned our group into pixel-art characters in a top-down world and added voice recording and karaoke.",
+    "oneLiner": "Challenge teams split my Academy mentoring group apart, and we had nothing that kept our voices together.",
+    "story": "I drew our mentoring group as pixel-art characters in Aseprite, designed the screens and built the app in SwiftUI and SpriteKit. Gemini made the reference images I traced, AI helped me translate my Java logic into Swift, and my mentor challenged me to add recording and karaoke.",
     "chips": {
       "role": "Solo designer & prototype developer",
       "period": "Mar – Apr 2026",
@@ -278,16 +278,16 @@ export const projects: Project[] = [
     },
     "stats": [
       {
-        "value": "1",
-        "label": "Person"
-      },
-      {
-        "value": "2",
-        "label": "Weeks"
+        "value": "7",
+        "label": "Group members drawn"
       },
       {
         "value": "2",
         "label": "Recording modes"
+      },
+      {
+        "value": "1",
+        "label": "Shared choir track"
       }
     ],
     "footerLeft": "UI/UX Design",

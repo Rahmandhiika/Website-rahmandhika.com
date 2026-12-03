@@ -79,15 +79,16 @@ describe("project pages", () => {
     expect(screen.getByText(/original demo backend is now offline/i)).toBeInTheDocument();
   });
 
-  test("shows Meander’s quest decision with the before and after evidence", async () => {
+  test("shows Meander’s research route and before-and-after decisions with real screens", async () => {
     render(await Page(params("meander")));
-    const approach = screen.getByRole("region", { name: "Finding out why people walk for fun" });
-    const solution = screen.getByRole("region", { name: "Three changes after prototype feedback" });
-    const comparison = within(approach).getByRole("link", { name: /full-size Meander quest comparison/i });
-    expect(comparison).toHaveAttribute("href", "/work/meander/feedback.webp");
-    expect(comparison.closest("figure")).toHaveAttribute("id", "meander-quests");
-    expect(within(solution).getByRole("heading", { name: "Six quests became three" })).toBeInTheDocument();
+    const approach = screen.getByRole("region", { name: /why do they/i });
+    expect(within(approach).getByRole("list", { name: "Research timeline" })).toBeInTheDocument();
+    expect(within(approach).getByRole("link", { name: /Today Mission/i })).toHaveAttribute("href", "/work/meander/today-mission.webp");
+    const solution = screen.getByRole("region", { name: "Three changes after the first test" });
+    expect(within(solution).getByRole("heading", { name: "Six quests became three" }).closest("#meander-quests")).not.toBeNull();
     expect(within(solution).getByText(/I proposed cutting the route/)).toBeInTheDocument();
+    expect(within(solution).getAllByRole("group", { name: /tested or revised design/ })).toHaveLength(3);
+    expect(within(solution).getByRole("img", { name: /Revised route with three quest cards/ })).toBeInTheDocument();
   });
 
   test("shows BadminKuy’s solo serving indicator separately from its team concept", async () => {

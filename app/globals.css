@@ -507,36 +507,41 @@
   96%, 100% { transform: scaleX(0); }
 }
 
-.meander-preview {
-  min-height: clamp(442px, 36vw, 490px);
-  contain: size;
-  grid-template-rows: minmax(0, 1fr);
+/* Shapes borrowed from the team's presentation: a sun-yellow arc and a coral blob behind the phone. */
+.meander-blob-sun,
+.meander-blob-coral {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
 }
 
-.meander-map {
-  background: #efedda url("/work/meander/card-map.webp") center / cover;
+.meander-blob-sun {
+  width: 78%;
+  aspect-ratio: 1;
+  right: -30%;
+  bottom: 14%;
+  border: 34px solid #f4d51f;
 }
 
-.meander-quest-sheet {
-  background: linear-gradient(155deg, #f7f9ef, #e5eddf);
+.meander-blob-coral {
+  width: 55%;
+  aspect-ratio: 1.3;
+  left: -22%;
+  top: 30%;
+  background: #f27c7c;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .meander-map-pin {
-    animation: meander-pin-breathe 2.6s ease-in-out infinite;
-  }
-
-  .meander-quest-sheet {
-    animation: meander-sheet-enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  .meander-step-timer {
+    animation: meander-step-timer 3200ms linear both;
   }
 }
 
-@keyframes meander-pin-breathe {
-  50% { box-shadow: 0 0 0 8px rgb(23 71 137 / 20%); }
-}
+:root[data-motion="paused"] .meander-step-timer { animation: none; }
 
-@keyframes meander-sheet-enter {
-  from { opacity: 0; transform: translateY(6px); }
+@keyframes meander-step-timer {
+  from { transform: scaleX(0); }
 }
 
 .chaingo-preview-stage {

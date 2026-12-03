@@ -1,124 +1,94 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import { Icon } from "./Icon";
+import { useMotionPaused } from "./motion";
 
 const prototypeUrl = "https://www.figma.com/proto/9ewKuUdZPBZ7qSvd6qEPG8/Challenge-4?node-id=2633-2882&p=f&viewport=-1761%2C177%2C0.05&t=5ZqCd068k9LDb9WX-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=2633%3A2882&page-id=0%3A1";
 
-const stops = [
-  { name: "Quest 1", clue: "Find this spot and take a picture in front of the river. Do you know what is the name of the river?" },
-  { name: "Quest 2", clue: "Explore the same spot and recreate the photo with the same pose." },
-  { name: "Quest 3", clue: "Explore the same spot and recreate the photo with the same pose." },
-];
+// Final hi-fi screens from the team's Figma prototype, exported from the final presentation.
+const steps = [
+  {
+    label: "Find",
+    caption: "Spot a quest pin near you on the map.",
+    src: "/work/meander/screen-map.webp",
+    alt: "Meander map of The Breeze BSD with a labelled quest pin and an event pin",
+  },
+  {
+    label: "Quest",
+    caption: "Finish three photo quests, in order.",
+    src: "/work/meander/quests-after.webp",
+    alt: "The Breeze BSD route with three completed photo quests",
+  },
+  {
+    label: "Keep",
+    caption: "Take home a photo strip of the walk.",
+    src: "/work/meander/reward-after.webp",
+    alt: "Quest reward: a blue photo strip made from the three quest photos",
+  },
+] as const;
 
 export function MeanderCardPreview() {
-  const stageHeading = useRef<HTMLElement>(null);
-  const interacted = useRef(false);
-  const [stage, setStage] = useState<"map" | "route" | "quest" | "result">("map");
-  const [selected, setSelected] = useState(0);
-  const [completed, setCompleted] = useState(0);
-  const found = selected < completed;
+  const [active, setActive] = useState(0);
+  const [touched, setTouched] = useState(false);
+  const paused = useMotionPaused();
+  const auto = !touched && !paused;
 
   useEffect(() => {
-    if (interacted.current) stageHeading.current?.focus({ preventScroll: true });
-  }, [stage]);
-
-  function openRoute() {
-    interacted.current = true;
-    setStage("route");
-  }
-
-  function reset() {
-    setCompleted(0);
-    setStage("map");
-  }
+    if (!auto || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setTimeout(() => setActive((step) => (step + 1) % steps.length), 3200);
+    return () => clearTimeout(timer);
+  }, [active, auto]);
 
   return (
-    <section aria-label="Meander quest preview" className="meander-preview relative isolate grid flex-1 overflow-hidden rounded-[20px] border border-[#c7d2bf] bg-[#edf0e3] text-[#132e58]">
-      {stage === "map" ? (
-        <div className="meander-map relative isolate grid h-full grid-rows-[auto_1fr_auto] gap-3 p-3 sm:p-4">
-          <div className="flex items-start justify-between gap-1">
-            <p className="w-fit rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold shadow-sm">BSD City · Tangerang</p>
-            <a href={prototypeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 shrink-0 items-center rounded-lg bg-white/95 px-2.5 text-xs font-bold shadow-sm hover:bg-white focus-visible:outline-2">
-              Figma prototype
-            </a>
-          </div>
-          <div className="grid place-items-center">
-            <button ref={(element) => { stageHeading.current = element; }} type="button" onClick={openRoute} className="group/pin relative flex max-w-full flex-col items-center gap-2 rounded-xl px-2 py-1 text-center focus-visible:outline-2 focus-visible:outline-offset-4">
-              <span aria-hidden="true" className="meander-map-pin grid size-14 place-items-center overflow-hidden rounded-[16px] border border-[#132e58]/15 bg-white shadow-lg">
-                <Image src="/work/meander/app-icon.webp" alt="Meander logo" width={56} height={56} />
-              </span>
-              <span className="rounded-lg bg-white px-3 py-2 text-sm font-bold shadow-md group-hover/pin:bg-[#fce99e]">Apple Developer Academy</span>
-            </button>
-          </div>
-          <div className="flex items-center justify-between gap-2 rounded-xl bg-[#13356d] px-3 py-2.5 text-white shadow-md sm:px-4">
-            <div>
-              <p className="text-sm font-bold">Explore The Breeze BSD</p>
-              <p className="text-xs text-[#d9e5ff]">3 photo quests · Map illustration</p>
-            </div>
-            <button type="button" onClick={openRoute} className="min-h-11 shrink-0 rounded-lg bg-[#fce99e] px-2.5 text-xs font-bold text-[#132e58] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Start walk</button>
-          </div>
-        </div>
-      ) : (
-        <div className="meander-quest-sheet flex min-h-0 flex-col gap-3 overflow-y-auto p-3 sm:p-4">
-          <header className="flex shrink-0 items-center justify-between gap-2">
-            <button type="button" onClick={() => setStage(stage === "route" ? "map" : "route")} className="min-h-11 rounded-lg px-2 text-xs font-bold hover:bg-white focus-visible:outline-2">
-              ← {stage === "route" ? "Map" : "Quests"}
-            </button>
-            <p ref={(element) => { stageHeading.current = element; }} tabIndex={-1} className="text-center text-sm leading-tight font-bold">
-              {stage === "result" ? "Apple Developer Academy" : "The Breeze BSD"}
-            </p>
-            <span className="shrink-0 text-xs font-bold">{completed} / {stops.length} found</span>
-          </header>
+    <section aria-label="Meander quest preview" className="relative isolate flex min-h-[clamp(442px,36vw,490px)] flex-1 shrink-0 flex-col overflow-hidden rounded-[20px] bg-[#163a8c] text-white">
+      <span aria-hidden="true" className="meander-blob-sun" />
+      <span aria-hidden="true" className="meander-blob-coral" />
 
-          {stage === "route" ? (
-            <div className="grid flex-1 grid-rows-3 gap-1.5">
-              {stops.map(({name}, index) => (
-                <button type="button" key={name} disabled={index > completed} onClick={() => { setSelected(index); setStage("quest"); }} className="relative flex min-h-11 items-end overflow-hidden rounded-lg bg-[#20476d] px-2.5 py-1.5 text-left text-sm font-bold text-white outline-offset-2 focus-visible:outline-2">
-                  <Image src={`/work/meander/card-stop-${index + 1}.webp`} alt="" fill sizes="(min-width: 768px) 440px, 85vw" className="object-cover" />
-                  <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
-                  {index > completed && <span className="absolute inset-0 bg-black/40" aria-hidden="true" />}
-                  <span className="relative">{name}</span>
-                  {index !== completed && <span className="relative ml-auto rounded-full bg-white px-2 py-0.5 text-xs text-[#153a37]">{index < completed ? "Found" : "Locked"}</span>}
-                </button>
-              ))}
-            </div>
-          ) : stage === "quest" ? (
-            <div className="flex flex-1 flex-col gap-2">
-              <div className="relative aspect-[2.28/1] max-h-[190px] w-full shrink-0 overflow-hidden rounded-xl bg-[#20476d]">
-                <Image src={`/work/meander/card-clue-${selected + 1}.webp`} alt={`Reference photo for ${stops[selected].name}`} fill sizes="(min-width: 768px) 440px, 85vw" className="object-cover" />
-              </div>
-              <h4 className="font-bold">{stops[selected].name}</h4>
-              <p className="text-sm leading-snug">{stops[selected].clue}</p>
-              <button type="button" onClick={() => {
-                if (!found) setCompleted(selected + 1);
-                setStage("route");
-              }} className="mt-2 flex min-h-24 w-full flex-1 flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-[#496c9f] bg-[#e7efff] px-3 py-3 text-center hover:bg-[#dbe8ff] focus-visible:outline-2 focus-visible:outline-offset-2">
-                <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded border border-current text-base leading-none">
-                  {found ? "✓" : (
-                    <span className="relative size-3 before:absolute before:inset-x-0 before:top-1/2 before:h-0.5 before:-translate-y-1/2 before:rounded-full before:bg-current after:absolute after:inset-y-0 after:left-1/2 after:w-0.5 after:-translate-x-1/2 after:rounded-full after:bg-current" />
-                  )}
-                </span>
-                <span className="text-sm font-bold">{found ? "Back to quests" : "Use sample photo"}</span>
-                <span className="text-xs text-[#39577e]">{found ? "Sample photo added" : "Demo photo upload"}</span>
-              </button>
-            </div>
-          ) : (
-            <div className="grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-2">
-              <h4 className="text-center text-lg leading-snug font-bold sm:text-xl">Your photo strip</h4>
-              <div className="grid place-items-center [container-type:size]">
-                <div className="relative w-[min(124px,calc((100cqh-14px)/3))] rotate-[2.68deg]">
-                  <Image src="/work/meander/card-photo-strip.webp" alt="Original Meander quest reward with three photos in a tall blue strip with pink and yellow decorations" width={500} height={1499} sizes="124px" className="h-auto w-full rounded-[14%/4.7%] shadow-md" />
-                  <span aria-hidden="true" className="absolute -top-1 left-[38%] h-3 w-[29%] rotate-4 rounded-[2px] bg-[#f4d51f]/90" />
-                </div>
-              </div>
-            </div>
-          )}
-
-          {stage === "route" && completed === stops.length && <button type="button" onClick={() => setStage("result")} className="min-h-11 shrink-0 rounded-lg bg-[#13356d] px-3 text-sm font-bold text-white hover:bg-[#20488d] focus-visible:outline-2 focus-visible:outline-offset-2">View result</button>}
-          {stage === "result" && <button type="button" onClick={reset} className="min-h-11 shrink-0 rounded-lg bg-[#13356d] px-3 text-sm font-bold text-white hover:bg-[#20488d] focus-visible:outline-2 focus-visible:outline-offset-2">Walk again</button>}
+      <div className="flex items-start justify-between gap-2 p-3 sm:p-4">
+        <div className="flex min-w-0 items-center gap-2">
+          <Image src="/work/meander/app-icon.webp" alt="Meander logo" width={36} height={36} className="size-9 shrink-0 rounded-[10px] bg-white" />
+          <p className="min-w-0 text-xs leading-tight font-bold">The Breeze BSD<span className="block font-medium text-[#cfdcff]">iPhone prototype</span></p>
         </div>
-      )}
+        <a href={prototypeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-full bg-white px-3.5 text-xs font-bold text-[#163a8c] shadow-sm transition hover:bg-[#fce99e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+          Figma prototype
+          <Icon name="arrowUpRight" size={14} />
+        </a>
+      </div>
+
+      <div className="relative min-h-0 flex-1">
+        {steps.map((step, index) => (
+          <Image
+            key={step.src}
+            src={step.src}
+            alt={step.alt}
+            width={600}
+            height={1227}
+            sizes="200px"
+            aria-hidden={index !== active}
+            className={`absolute inset-0 size-full object-contain drop-shadow-[0_14px_22px_rgb(8_20_60/45%)] transition-[opacity,translate] duration-500 motion-reduce:transition-none ${index === active ? "opacity-100" : "translate-y-2 opacity-0"}`}
+          />
+        ))}
+      </div>
+
+      <div className="p-3 sm:p-4">
+        <p aria-live={auto ? "off" : "polite"} className="mx-auto mb-2 w-fit rounded-full bg-[#163a8c] px-3 py-1 text-center text-sm font-bold text-balance">{steps[active].caption}</p>
+        <div role="group" aria-label="Walk through Meander" className="grid grid-cols-3 gap-1.5 rounded-2xl bg-white/15 p-1">
+          {steps.map((step, index) => (
+            <button
+              key={step.label}
+              type="button"
+              aria-pressed={index === active}
+              onClick={() => { setActive(index); setTouched(true); }}
+              className={`relative min-h-11 overflow-hidden rounded-xl text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white ${index === active ? "bg-[#fce99e] text-[#132e58]" : "text-white hover:bg-white/15"}`}
+            >
+              <span aria-hidden="true" className="mr-1 opacity-70">{index + 1}</span>{step.label}
+              {index === active && auto && <span key={active} aria-hidden="true" className="meander-step-timer absolute inset-x-0 bottom-0 h-0.5 origin-left bg-[#132e58]/50" />}
+            </button>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }

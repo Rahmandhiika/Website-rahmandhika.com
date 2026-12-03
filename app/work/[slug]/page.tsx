@@ -91,7 +91,7 @@ export default async function ProjectPage({ params }: Props) {
         {fieldPhoto && <StrideCaseStudy fieldPhoto={fieldPhoto} />}
         {project.slug === "restme" && <RestMeCaseStudy />}
         {project.slug === "chaingo" && <ChainGOCaseStudy overview={project.gallery[0]} />}
-        {project.slug === "meander" && <MeanderCaseStudy comparison={project.gallery[0]} />}
+        {project.slug === "meander" && <MeanderCaseStudy />}
         {project.slug === "badminkuy" && <BadminKuyCaseStudy comparison={project.gallery[0]} />}
         {project.slug === "trivoi" && <TriVoiCaseStudy animation={project.gallery[0]} />}
         {project.slug === "cashier-system" && <CashierSystemCaseStudy />}

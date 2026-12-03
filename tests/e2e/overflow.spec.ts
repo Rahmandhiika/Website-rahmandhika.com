@@ -208,8 +208,9 @@ test("ChainGO plays in view and pauses at the iPhone alert", async ({ page }) =>
   await expect(preview.getByRole("button", { name: "Mark as checked" })).toBeVisible();
 });
 
-test("Meander starts at the Academy pin and turns the three quest photos into a strip", async ({ page }) => {
+test("Meander walks through the real prototype screens and links to the Figma prototype", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.clock.install();
   await page.goto("/#work");
   const card = page.getByRole("article", { name: "Meander" });
   const preview = card.getByRole("region", { name: "Meander quest preview" });
@@ -218,32 +219,19 @@ test("Meander starts at the Academy pin and turns the three quest photos into a 
   await expect(prototype).toHaveAttribute("target", "_blank");
 
   const initialHeight = await preview.evaluate((element) => element.clientHeight);
-  await preview.getByRole("button", { name: "Apple Developer Academy" }).press("Enter");
-  await expect(preview.getByText("0 / 3 found")).toBeVisible();
+  expect(initialHeight).toBeGreaterThanOrEqual(440);
+  await expect(preview.getByRole("img", { name: /labelled quest pin/ })).toBeVisible();
 
-  await expect(preview.getByRole("button", { name: "Quest 2 Locked" })).toBeDisabled();
-  for (const [index, stop] of ["Quest 1", "Quest 2", "Quest 3"].entries()) {
-    await preview.getByRole("button", { name: stop }).click();
-    await expect(preview.getByRole("img", { name: `Reference photo for ${stop}` })).toBeVisible();
-    const upload = preview.getByRole("button", { name: /Use sample photo/ });
-    await expect(upload).toBeVisible();
-    await expect(upload).toHaveCSS("border-top-style", "dashed");
-    expect(await preview.evaluate((element) => element.clientHeight)).toBe(initialHeight);
-    await upload.click();
-    await expect(preview.getByText(`${index + 1} / 3 found`)).toBeVisible();
-  }
-
-  await preview.getByRole("button", { name: "View result" }).click();
-  await expect(preview.getByText("Apple Developer Academy", { exact: true })).toBeVisible();
-  await expect(preview.getByRole("heading", { name: "Your photo strip" })).toBeVisible();
-  const photoStrip = preview.getByRole("img", { name: /Original Meander quest reward/ });
-  await expect(photoStrip).toBeVisible();
-  await photoStrip.evaluate((image: HTMLImageElement) => image.decode());
+  // Autoplay moves to the quests, then stops once the visitor picks a step.
+  await page.clock.runFor(3300);
+  await expect(preview.getByRole("button", { name: /Quest/ })).toHaveAttribute("aria-pressed", "true");
+  await preview.getByRole("button", { name: /Keep/ }).click();
+  await expect(preview.getByText("Take home a photo strip of the walk.")).toBeVisible();
+  await expect(preview.getByRole("img", { name: /photo strip made from the three quest photos/ })).toBeVisible();
+  await page.clock.runFor(7000);
+  await expect(preview.getByRole("button", { name: /Keep/ })).toHaveAttribute("aria-pressed", "true");
   expect(await preview.evaluate((element) => element.clientHeight)).toBe(initialHeight);
-  const bounds = await photoStrip.boundingBox();
-  expect(bounds!.height).toBeGreaterThan(bounds!.width * 2.4);
-  await preview.getByRole("button", { name: "Walk again" }).click();
-  await expect(preview.getByRole("button", { name: "Apple Developer Academy" })).toBeVisible();
+
   await card.locator('a[href="/work/meander"]').click();
   await expect(page).toHaveURL(/\/work\/meander$/);
 });

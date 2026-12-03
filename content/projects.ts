@@ -211,7 +211,7 @@ export const projects: Project[] = [
       }
     ],
     "featured": false,
-    "order": 5
+    "order": 9
   },
   {
     "slug": "restme",
@@ -310,7 +310,7 @@ export const projects: Project[] = [
       }
     ],
     "featured": false,
-    "order": 8
+    "order": 10
   },
   {
     "slug": "cashier-system",
@@ -404,7 +404,7 @@ export const projects: Project[] = [
       }
     ],
     "featured": false,
-    "order": 7
+    "order": 5
   },
   {
     "slug": "gym-front-desk",
@@ -438,7 +438,7 @@ export const projects: Project[] = [
     },
     "gallery": [],
     "featured": false,
-    "order": 9
+    "order": 7
   },
   {
     "slug": "k3mart",
@@ -470,7 +470,7 @@ export const projects: Project[] = [
     },
     "gallery": [],
     "featured": false,
-    "order": 10
+    "order": 8
   },
   {
     "slug": "mentoring",

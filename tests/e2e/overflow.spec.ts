@@ -158,54 +158,41 @@ test("RestMe can be served with a tap on a touch screen", async ({ browser }) =>
   }
 });
 
-test("ChainGO follows a crate through both hardware units and acknowledges the iPhone alert", async ({ page }) => {
+test("Chain-Go walks from the crate sensor to the iPhone alert with real screens", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#work");
-  const card = page.getByRole("article", { name: "ChainGO" });
-  const preview = card.getByRole("region", { name: "ChainGO shipment simulation" });
-  await expect(preview.getByText("Temperature above target")).toBeVisible();
-  await expect(preview.getByRole("button", { name: "Play preview" })).toBeEnabled();
-  await page.evaluate(() => document.fonts.ready);
+  const card = page.getByRole("article", { name: "Chain-Go" });
+  const preview = card.getByRole("region", { name: "Chain-Go delivery preview" });
+  await expect(preview.getByText("A sensor unit rides with the mangoes.")).toBeVisible();
+  await expect(preview.getByRole("list", { name: "Crate readings" })).toBeVisible();
   const initialHeight = await card.evaluate((element) => element.clientHeight);
 
-  await preview.getByRole("button", { name: "Next step" }).click();
-  await expect(preview.getByRole("img", { name: /original cargo sensor/ })).toBeVisible();
-  await preview.getByRole("button", { name: "Next step" }).click();
-  await expect(preview.getByRole("img", { name: /original front-cab/ })).toBeVisible();
-  await preview.getByRole("button", { name: "Next step" }).click();
-  await expect(preview.getByText("17.3 °C · Target 10–13 °C")).toBeVisible();
-  await preview.getByRole("button", { name: "Next step" }).click();
-  await expect(preview.getByText("Action required", { exact: true })).toBeVisible();
-  await expect(preview.getByText(/Check the cooler lid/)).toBeVisible();
-  await expect(preview.locator(".chaingo-preview-stage").getByRole("button")).toHaveCount(0);
+  const steps = preview.getByRole("group", { name: "Walk through Chain-Go" });
+  await steps.getByRole("button", { name: /Days left/ }).click();
+  await expect(preview.getByRole("img", { name: /KRT-03 has 3 and is overripe/ })).toBeVisible();
+  await steps.getByRole("button", { name: /Priority/ }).click();
+  await expect(preview.getByRole("img", { name: /crate that runs out first/ })).toBeVisible();
+  await steps.getByRole("button", { name: /Act/ }).click();
+  await expect(steps.getByRole("button", { name: /Act/ })).toHaveAttribute("aria-pressed", "true");
+  await expect(preview.getByText("The truck assistant sees what to check.")).toBeVisible();
   expect(await card.evaluate((element) => element.clientHeight)).toBe(initialHeight);
-  await preview.getByRole("button", { name: "Mark as checked" }).press("Enter");
-  await expect(preview.getByText("Alert handled", { exact: true })).toBeVisible();
-  expect(await card.evaluate((element) => element.clientHeight)).toBe(initialHeight);
-  await expect(preview.getByRole("button", { name: "Replay shipment" })).toBeFocused();
-  await preview.getByRole("button", { name: "Replay shipment" }).click();
-  await expect(preview.getByText("Temperature above target")).toBeVisible();
+  expect(await page.locator("body").textContent()).not.toMatch(/biki/i);
   await card.getByRole("link").click();
   await expect(page).toHaveURL(/\/work\/chaingo$/);
 });
 
-test("ChainGO plays in view and pauses at the iPhone alert", async ({ page }) => {
+test("Chain-Go waits for the visitor instead of autoplaying", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.clock.install();
   await page.goto("/#work");
-  const preview = page.getByRole("region", { name: "ChainGO shipment simulation" });
+  const preview = page.getByRole("region", { name: "Chain-Go delivery preview" });
   await preview.scrollIntoViewIfNeeded();
-  await expect(preview.getByRole("button", { name: "Pause preview" })).toBeVisible();
-  await expect(preview.getByText("Cargo sensor", { exact: true })).toBeVisible({ timeout: 5000 });
-  await page.clock.runFor(3100);
-  await expect(preview.getByText("Relaying reading", { exact: true })).toBeVisible();
-  await page.clock.runFor(3100);
-  await expect(preview.getByText("Shipment detail", { exact: true })).toBeVisible();
-  await page.clock.runFor(3100);
-  await expect(preview.getByRole("button", { name: "Mark as checked" })).toBeVisible();
-  await page.clock.runFor(6000);
-  await expect(preview.getByRole("button", { name: "Mark as checked" })).toBeVisible();
+  await expect(preview.getByText("A sensor unit rides with the mangoes.")).toBeVisible();
+  await page.clock.runFor(7000);
+  await expect(preview.getByText("A sensor unit rides with the mangoes.")).toBeVisible();
+  await preview.getByRole("button", { name: /Days left/ }).click();
+  await expect(preview.getByText("Each crate’s readings become days left.")).toBeVisible();
 });
 
 test("Meander walks through the real prototype screens and links to the Figma prototype", async ({ page }) => {

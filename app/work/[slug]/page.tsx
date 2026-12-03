@@ -90,7 +90,7 @@ export default async function ProjectPage({ params }: Props) {
         <StoryCard story={project.story} chips={project.chips} stats={project.stats} />
         {fieldPhoto && <StrideCaseStudy fieldPhoto={fieldPhoto} />}
         {project.slug === "restme" && <RestMeCaseStudy />}
-        {project.slug === "chaingo" && <ChainGOCaseStudy overview={project.gallery[0]} />}
+        {project.slug === "chaingo" && <ChainGOCaseStudy />}
         {project.slug === "meander" && <MeanderCaseStudy />}
         {project.slug === "badminkuy" && <BadminKuyCaseStudy comparison={project.gallery[0]} />}
         {project.slug === "trivoi" && <TriVoiCaseStudy animation={project.gallery[0]} />}

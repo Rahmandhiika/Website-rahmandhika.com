@@ -67,16 +67,19 @@ describe("project pages", () => {
     expect(within(gameplay).getByRole("link", { name: /view source on github/i })).toHaveAttribute("href", "https://github.com/Rahmandhiika/Restaurant-Tamer-RestMe-");
   });
 
-  test("shows ChainGO’s design comparison and qualifies the historical demo", async () => {
+  test("shows Chain-Go’s process, three decisions and evidence without naming the partner", async () => {
     render(await Page(params("chaingo")));
-    expect(screen.getByRole("img", { name: /KRT-03 marked overripe/i })).toBeInTheDocument();
-    const design = screen.getByRole("region", { name: /which shipment needs attention/i });
-    expect(within(design).getByRole("link", { name: /early dashboard/i })).toHaveAttribute("href", "/work/chaingo/dashboard-before.webp");
-    expect(within(design).getByRole("link", { name: /revised overview/i })).toHaveAttribute("href", "/work/chaingo/dashboard.webp");
-    const hardware = screen.getByRole("region", { name: /designing the hardware/i });
-    expect(within(hardware).getAllByRole("img")).toHaveLength(3);
-    expect(within(hardware).getByRole("link", { name: /simulated cargo setup/i })).toHaveAttribute("href", "/work/chaingo/iot-simulation.webp");
-    expect(screen.getByText(/original demo backend is now offline/i)).toBeInTheDocument();
+    expect(screen.getAllByRole("img", { name: /crates labelled by ripeness/i }).length).toBeGreaterThan(0);
+    const approach = screen.getByRole("region", { name: /which crate first/i });
+    expect(within(approach).getByRole("list", { name: "Research timeline" })).toBeInTheDocument();
+    expect(within(approach).getByRole("list", { name: "My notes from 30 July" })).toBeInTheDocument();
+    expect(within(approach).getByRole("link", { name: /lo-fi wireframe/i })).toHaveAttribute("href", "/work/chaingo/wireframe.webp");
+    const solution = screen.getByRole("region", { name: "Three decisions, from crate to truck" });
+    expect(within(solution).getAllByRole("group", { name: /earlier or revised design/ })).toHaveLength(2);
+    expect(within(solution).getByRole("heading", { name: "Put the most urgent shipment first" }).closest("#chaingo-design")).not.toBeNull();
+    expect(within(solution).getByRole("link", { name: /simulated|real mangoes/i })).toHaveAttribute("href", "/work/chaingo/iot-simulation.webp");
+    expect(screen.getByText(/the partner came to see it/i)).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/biki/i);
   });
 
   test("shows Meander’s research route and before-and-after decisions with real screens", async () => {

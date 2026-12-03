@@ -68,49 +68,49 @@ export const projects: Project[] = [
   },
   {
     "slug": "chaingo",
-    "title": "ChainGO",
+    "title": "Chain-Go",
     "subtitle": "Fruit delivery monitoring",
-    "oneLiner": "An IoT prototype and Mac dashboard that help logistics admins spot which mango crates need attention in transit.",
-    "story": "Our research pointed to a problem: mangoes could arrive overripe or damaged. Our team built a prototype that turned sensor readings into shelf-life estimates and crate-level warnings. I designed the macOS dashboard and the physical IoT units, assembled and secured their components, and helped build reusable SwiftUI components.",
+    "oneLiner": "Fruit distributors only find spoiled mangoes when the truck arrives. Chain-Go shows which crate to check on the road.",
+    "story": "Our partner, a fruit distributor, only learned a mango shipment had gone bad once it reached the store. In about 20 days, our team of six built sensors for the truck, a Mac dashboard and an iPhone app. I designed the macOS dashboard, designed and assembled the two IoT units, and helped build reusable SwiftUI components.",
     "chips": {
       "role": "Product Designer · macOS & IoT",
       "period": "Jul – Aug 2026",
       "tools": [
+        "Figma",
         "SwiftUI",
-        "Swift Charts",
-        "MapKit"
+        "ESP32"
       ]
     },
     "stats": [
       {
-        "value": "6",
-        "label": "Team members"
+        "value": "3 → 1",
+        "label": "Readings into days left"
       },
       {
-        "value": "20",
-        "label": "Days"
+        "value": "2",
+        "label": "IoT units I built"
       },
       {
-        "value": "3",
-        "label": "Readings tracked"
+        "value": "Live",
+        "label": "Demo for the distributor"
       }
     ],
     "footerLeft": "Product Design",
     "footerRight": "Apple Developer Academy",
     "accent": "green",
     "cover": {
-      "src": "/work/chaingo/truck-detail.webp",
+      "src": "/work/chaingo/shipment.webp",
       "width": 1512,
       "height": 1534,
-      "alt": "ChainGO truck detail showing crate KRT-03 marked overripe in red with three days remaining",
-      "caption": "Shipment detail with ripeness and estimated shelf life per crate"
+      "alt": "Chain-Go shipment detail with crates labelled by ripeness and days left: 13, 5 and 3 days, the last in red as overripe",
+      "caption": "Shipment detail: every crate shows days left and a ripeness label"
     },
     "gallery": [
       {
-        "src": "/work/chaingo/dashboard.webp",
-      "width": 1512,
+        "src": "/work/chaingo/home.webp",
+        "width": 1512,
         "height": 982,
-        "alt": "Revised ChainGO home screen showing a priority alert, active shipments, and crate ripeness across trucks"
+        "alt": "Revised Chain-Go home screen leading with the crate that runs out first, 13 days left, its cause, and a button to open its truck"
       }
     ],
     "featured": true,

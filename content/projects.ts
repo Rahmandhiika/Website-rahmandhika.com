@@ -6,7 +6,7 @@ export const projects: Project[] = [
     "slug": "stride",
     "title": "Stride",
     "subtitle": "Group ride companion app",
-    "oneLiner": "An iPhone app that helps motorcycle groups stay on route and talk offline.",
+    "oneLiner": "When group motorcycle riders get split up and lose signal, nobody can regroup. Stride keeps them on route and talking.",
     "story": "On a group motorcycle tour, riders can get split up and lose signal. Stride helps riders stay together and talk offline. I led the UI and design system. Our team interviewed eight people during research and spoke with two more at a BSD Bikers ride.",
     "appStoreUrl": "https://apps.apple.com/id/app/stride-touring-app/id6835531980",
     "chips": {
@@ -18,11 +18,11 @@ export const projects: Project[] = [
     },
     "stats": [
       {
-        "value": "6",
-        "label": "Team members"
+        "value": "10",
+        "label": "People interviewed"
       },
       {
-        "value": "1",
+        "value": "172 km",
         "label": "Real tour test"
       },
       {

@@ -1,143 +1,197 @@
 import Image from "next/image";
+import type { ReactNode } from "react";
 import type { Img } from "@/content/types";
+import { CaseSection, Decision, Evidence, Facts } from "./CaseStudyKit";
+import { StrideBeforeAfter } from "./StrideBeforeAfter";
 
-const navigation = [
-  {
-    src: "navigation-before",
-    width: 393,
-    height: 852,
-    label: "Early navigation",
-    alt: "Original dark Stride navigation with a combined directions and trip summary panel.",
-    detail: "The turn instruction and trip numbers competed inside the bottom card.",
-  },
-  {
-    src: "navigation-dark",
-    width: 402,
-    height: 874,
-    label: "Revised · Dark Mode",
-    alt: "Revised dark Stride navigation with the turn instruction above the map, voice controls at the side, and ETA below.",
-    detail: "Turn instruction above the map, voice controls at the side, ETA and distance below.",
-  },
-  {
-    src: "navigation-light",
-    width: 402,
-    height: 874,
-    label: "Revised · Light Mode",
-    alt: "The same revised navigation layout in Light Mode.",
-    detail: "The same layout in a lighter palette, with icons and text identifying key controls.",
-  },
-] as const;
-
-const alerts = [
-  {
-    src: "alert-before",
-    width: 393,
-    height: 852,
-    label: "Early · Manual request",
-    alt: "Early Stride Send alert menu with options to pull over or ask for help.",
-    detail: "A request to pull over took several steps: open the touring menu, choose Send alert, then select a reason.",
-  },
-  {
-    src: "alert-off-route",
-    width: 402,
-    height: 874,
-    label: "Revised · Automatic warning",
-    alt: "Revised Stride navigation showing the message You're off route below the map.",
-    detail: "Stride shows “You’re off route” to the rider who leaves the route. The alert for the group identifies that rider by name.",
-  },
-] as const;
+// Sources for every claim: Frontend-Stride/case-study/CASE-STUDY.md in the Stride repo.
+const screen = (src: string, alt: string, width = 402, height = 874) => ({ src: `/work/stride/${src}.webp`, width, height, alt });
 
 const observations = [
-  ["Rider leaves the route", "The off-route alert appeared on the test iPhones."],
+  ["A rider leaves the route", "The off-route alert appeared on the test iPhones."],
   ["Cellular connection is turned off", "The app prompted riders to switch to offline mode."],
   ["Motorcyclists try the group call", "Riders on motorcycles could use the call without a cellular connection during the test."],
+  ["A phone call comes in", "The rider dropped out of the group call, while navigation kept running."],
+  ["A stop is removed mid-tour", "The tour history lost the distance ridden before that stop. A bug we hadn’t seen before."],
 ] as const;
 
-const sectionClass = "scroll-mt-28 border-t border-ink/20 pt-8 sm:pt-10";
-const headingClass = "font-display text-2xl uppercase leading-tight sm:text-3xl";
+type Stop = { date: string; title: string; body: ReactNode; media?: ReactNode; finish?: boolean };
 
-function ScreenComparison({ screens }: { screens: readonly (typeof navigation[number] | typeof alerts[number])[] }) {
-  const columns = screens.length === 3 ? "sm:grid-cols-[0.86fr_1fr_1fr]" : "sm:grid-cols-[0.9fr_1.1fr]";
-
+// Stops sit on one route line, drawn as the visitor scrolls (CSS .stride-route).
+function Route({ label, stops }: { label: string; stops: Stop[] }) {
   return (
-    <div className={`mt-7 grid grid-cols-2 gap-3 rounded-[26px] bg-[#dcecff] p-2 sm:gap-4 sm:p-4 ${columns}`}>
-      {screens.map((screen) => (
-        <figure
-          key={screen.src}
-          className={`flex min-w-0 flex-col rounded-3xl border border-ink/15 bg-surface p-2 sm:p-4 ${screen.src === "navigation-light" ? "col-span-2 max-sm:grid max-sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] max-sm:items-center max-sm:gap-3 sm:col-span-1" : ""}`}
-        >
-          <a href={`/work/stride/${screen.src}.webp`} aria-label={`Open full-size screen: ${screen.label}`} className={`grid h-[clamp(12rem,56vw,17rem)] grid-rows-[minmax(0,1fr)] place-items-center rounded-[18px] px-2 py-2 focus-visible:outline-2 focus-visible:outline-ink sm:h-96 sm:px-3 sm:py-4 lg:h-[29rem] ${screen.src.endsWith("before") ? "bg-cream" : "bg-[#0e254e]"}`}>
-            <Image
-              src={`/work/stride/${screen.src}.webp`}
-              alt={screen.alt}
-              width={screen.width}
-              height={screen.height}
-              sizes="(min-width: 1024px) 200px, (min-width: 640px) 165px, 140px"
-              className="h-full w-auto max-w-full rounded-xl border border-ink/20 object-contain"
-            />
-          </a>
-          <figcaption className="px-1 pb-1 pt-3 sm:pt-4">
-            <p className="text-sm font-bold sm:text-base">{screen.label}</p>
-            <p className="mt-1 text-sm leading-relaxed text-muted">{screen.detail}</p>
-          </figcaption>
-        </figure>
+    <ol aria-label={label} className="stride-route">
+      {stops.map((stop) => (
+        <li key={stop.title} className="stride-stop" data-finish={stop.finish || undefined}>
+          <div className={stop.media ? "grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] md:items-start md:gap-8" : "max-w-3xl"}>
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-blue-ink">{stop.date}</p>
+              <h3 className="mt-1 text-2xl font-bold tracking-tight">{stop.title}</h3>
+              <div className="mt-2 flex flex-col gap-3 text-base leading-relaxed sm:text-lg">{stop.body}</div>
+            </div>
+            {stop.media}
+          </div>
+        </li>
       ))}
-    </div>
+    </ol>
+  );
+}
+
+function Photo({ img, caption, className = "" }: { img: Img; caption: string; className?: string }) {
+  return (
+    <figure className="min-w-0 rounded-3xl border border-ink/15 bg-surface p-2">
+      <a href={img.src} className="block rounded-[18px] focus-visible:outline-2 focus-visible:outline-ink">
+        <Image src={img.src} alt={img.alt} width={img.width} height={img.height}
+          sizes="(min-width: 1024px) 420px, (min-width: 768px) 40vw, 90vw" className={`w-full rounded-[18px] object-cover ${className}`} />
+      </a>
+      <figcaption className="px-2 pb-1 pt-2 text-sm text-muted">{caption}</figcaption>
+    </figure>
   );
 }
 
 export function StrideCaseStudy({ fieldPhoto }: { fieldPhoto: Img }) {
   return (
-    <div className="mt-12 space-y-12 sm:space-y-16">
-      <nav aria-label="In this case study" className="flex flex-wrap gap-x-5 gap-y-2 border-y border-ink/20 py-2 text-sm font-bold">
-        <a href="#stride-navigation" className="inline-flex min-h-11 items-center underline underline-offset-4">Navigation</a>
-        <a href="#stride-alerts" className="inline-flex min-h-11 items-center underline underline-offset-4">Alerts</a>
-        <a href="#stride-field-test" className="inline-flex min-h-11 items-center underline underline-offset-4">Field test</a>
-      </nav>
-      <section id="stride-navigation" aria-labelledby="stride-navigation-title" className="scroll-mt-28">
-        <h2 id="stride-navigation-title" className={headingClass}>Designing from a rider’s point of view</h2>
-        <div className="mt-4 grid max-w-5xl gap-4 text-lg leading-relaxed md:grid-cols-2 md:gap-10">
-          <p>I was responsible for the UI and design system, working with teammates who also contributed to the design. When touring organizer Pak Raviq reviewed our early navigation, he flagged two things: the dark navy screen would be hard to read on a ride, and the small buttons would be difficult to hit with gloves.</p>
-          <p>I gave turn directions their own space, grouped trip numbers in the trip sheet, and brought the audio controls together. I enlarged the controls and compared contrast across Light and Dark Mode. Labels and icons help distinguish key states alongside color.</p>
-        </div>
-        <ScreenComparison screens={navigation} />
-      </section>
-      <section id="stride-alerts" aria-labelledby="stride-alerts-title" className={sectionClass}>
-        <h2 id="stride-alerts-title" className={headingClass}>Bring warnings onto the map</h2>
-        <p className="mt-4 max-w-3xl text-lg leading-relaxed">I simplified how riders communicate during a trip. We removed manual presets for stopping and asking for help, leaving riders the group call to explain what they need. When Stride detects that someone is off route, the warning appears on the map without covering the turn directions.</p>
-        <ScreenComparison screens={alerts} />
-      </section>
-      <section id="stride-field-test" aria-labelledby="stride-field-test-title" className={sectionClass}>
-        <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.64fr)] lg:items-start lg:gap-12">
-          <div>
-            <h2 id="stride-field-test-title" className={headingClass}>What we tested on the road</h2>
-            <p className="mt-4 max-w-prose text-lg leading-relaxed">On our BSD–Anyer ride, we deliberately left the planned route and used Airplane Mode to test a loss of cellular connection. Here’s what we observed on the iPhones we tested.</p>
-            <dl className="mt-6 divide-y divide-white/20 rounded-3xl bg-[#0e254e] px-5 text-white sm:px-6">
-              {observations.map(([scenario, result]) => (
-                <div key={scenario} className="py-4">
-                  <dt className="font-bold">{scenario}</dt>
-                  <dd className="mt-1 text-[#dcecff]">{result}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-          <figure className="mx-auto w-full max-w-sm rounded-3xl border border-ink/15 bg-surface p-3">
-            <Image
-              src={fieldPhoto.src}
-              alt={fieldPhoto.alt}
-              width={fieldPhoto.width}
-              height={fieldPhoto.height}
-              sizes="(min-width: 640px) 360px, 85vw"
-              className="aspect-[4/5] w-full rounded-[18px] object-cover object-[center_65%]"
-            />
-            <figcaption className="px-2 pb-1 pt-3 text-sm text-muted">The Stride team on the BSD–Anyer test ride.</figcaption>
-          </figure>
-        </div>
-      </section>
-      <section aria-labelledby="stride-next-title" className="theme-light rounded-3xl border border-ink/15 bg-[#c6e7ff] p-6 sm:p-8">
-        <h2 id="stride-next-title" className={headingClass}>What I’d explore next</h2>
-        <p className="mt-3 max-w-2xl text-lg leading-relaxed">I’d explore post-ride gamification through a shared recap. Once they arrive, riders could revisit the trip and celebrate milestones they reached together.</p>
-      </section>
+    <div>
+      <CaseSection part="problem" title="Riders who fall behind lose the group, and often the signal too">
+        <p className="max-w-3xl">On a group motorcycle tour, a rider who falls behind or misses a turn is cut off from the group, and often doesn’t notice until it’s too late. Out of town the signal drops too, so a WhatsApp call no longer gets through and nobody knows where that rider last was. The group can’t regroup.</p>
+        <Facts items={[
+          { label: "My role", value: "Lead Product Designer. I owned and directed the UI and design system; Holy, a teammate, designed part of the UI." },
+          { label: "Team", value: "6 at Apple Developer Academy: a project manager, a tech lead, three engineers (one also designed, one also ran marketing), and me." },
+          { label: "Timeline", value: "Sep 2026 – now. Released on the App Store on 26 Nov 2026, and we plan to keep building it." },
+          { label: "Constraints", value: "About 10 weeks from first idea to release. Riders wear gloves and only glance at a phone on the handlebar. Without signal, the group call reaches only phones nearby, and phones must pair before the ride." },
+          { label: "AI use", value: "Claude for research, desk research and review." },
+        ]} />
+      </CaseSection>
+
+      <CaseSection part="approach" title="We listened first, then rode it ourselves">
+        <p className="max-w-3xl">We started from a shared interest in cars and road safety, and our first ideas were hardware that never got built. Talking to riders narrowed it down to one moment: a rider getting separated from a touring group.</p>
+        <Route label="Research timeline" stops={[
+          {
+            date: "23 Sep – 2 Oct",
+            title: "Listening before building",
+            body: <p>We interviewed 8 people: community leaders, a touring organizer, touring riders, a motorcycle vlogger, a lecturer and a journalist. One word kept coming up: touring.</p>,
+            media: <Photo img={{ src: "/work/stride/research-call.webp", width: 1200, height: 539, alt: "Video call with four people: a touring rider and three members of the Stride team." }} caption="An online interview with a rider from a Bandung motorcycle brotherhood." />,
+          },
+          {
+            date: "1 – 7 Oct",
+            title: "Finding the real problem",
+            body: (
+              <>
+                <p>We sorted what riders need against what goes wrong today. The gaps came down to three things:</p>
+                <ul className="flex list-disc flex-col gap-1 pl-5">
+                  <li>Talking depends on signal. WhatsApp calls drop and connections aren’t reliable.</li>
+                  <li>Nobody knows a missing rider’s latest location, and the rider often doesn’t notice they fell behind.</li>
+                  <li>Riders need information at a glance and hands-free. Opening the phone while riding is dangerous.</li>
+                </ul>
+              </>
+            ),
+            media: <Photo img={{ src: "/work/stride/research-whiteboard.webp", width: 2000, height: 960, alt: "Whiteboard with rider needs on the left, such as real-time positions and hands-free talking, and gaps on the right, such as depending on signal and not noticing you fell behind." }} caption="Needs on the left, gaps on the right, from our touring interviews." />,
+          },
+          {
+            date: "9 Oct",
+            title: "Riding it ourselves: Puncak",
+            body: <p>Before designing a single screen, our team rode to Puncak, a mountain route near Bogor, to feel the problem first-hand.</p>,
+            media: <Photo img={{ src: "/work/stride/puncak-ride.webp", width: 675, height: 1200, alt: "Selfie of a team member on a scooter, with other riders behind on a tree-lined road." }} caption="On the way up to Puncak." className="aspect-[4/5] object-[center_40%]" />,
+          },
+          {
+            date: "19 Oct",
+            title: "A touring organizer reviews our navigation",
+            body: <p>Pak Raviq, a touring organizer, reviewed our early navigation. He flagged that the dark navy screen would be hard to read on a ride and that the buttons were too small to hit with gloves. That review shaped the first decision below.</p>,
+          },
+        ]} />
+      </CaseSection>
+
+      <CaseSection part="solution" title="Two decisions that cut what riders have to do on the move">
+        <Decision
+          title="Make navigation readable on a moving bike"
+          chose="Turn instructions in their own space above the map, larger voice controls at the side, ETA and distance grouped in the trip sheet, and both Light and Dark Mode. Labels and icons back up color for key states."
+          alternatives="The early dark navy screen, where the turn instruction and trip numbers shared one bottom card."
+          why="Pak Raviq’s review: the navy screen would be hard to read on a ride, and small buttons are hard to hit with gloves."
+          tradeoff="Two themes to design and check for contrast, and bigger controls cover more of the map."
+        >
+          <StrideBeforeAfter
+            label="Navigation"
+            before={[screen("navigation-before", "Early dark navy navigation with directions and trip numbers combined in the bottom panel.", 393, 852)]}
+            after={[
+              screen("navigation-dark", "Revised navigation in Dark Mode: turn instruction above the map, voice controls at the side, ETA below."),
+              screen("navigation-light", "The same revised navigation in Light Mode."),
+            ]}
+            beforeNote="Early: the turn instruction and trip numbers competed inside the bottom card."
+            afterNote="Shipped: turn instruction above the map, voice controls at the side, ETA and distance below, in Dark and Light Mode."
+          />
+        </Decision>
+        <Decision
+          title="Let the app notice when a rider is lost"
+          chose="No manual alert presets. Stride detects when a rider leaves the route and shows the warning on the map without covering the turn directions; the group alert names that rider. For anything else, such as needing to stop, riders use the group call."
+          alternatives="A Send alert menu with presets to pull over or ask for help: open the touring menu, choose Send alert, then pick a reason."
+          why="Several taps with gloves while riding is too much, and a rider who fell behind often doesn’t know it yet, so the app has to notice for them."
+          tradeoff="Riders have to speak to ask for a stop instead of tapping, and the automatic warning only covers leaving the route."
+        >
+          <StrideBeforeAfter
+            label="Alerts"
+            before={[screen("alert-before", "Early Send alert menu with options to pull over or ask for help.", 393, 852)]}
+            after={[screen("alert-off-route", "Revised navigation with the message You’re off route below the map.")]}
+            beforeNote="Early: asking the group to stop took three steps through the touring menu."
+            afterNote="Shipped: the rider who leaves the route sees “You’re off route”, and the group sees who it is."
+          />
+        </Decision>
+      </CaseSection>
+
+      <CaseSection part="validation" title="What we tested on the road">
+        <Route label="Testing timeline" stops={[
+          {
+            date: "14 – 15 Nov",
+            title: "BSD → Anyer: testing the hard moments",
+            body: (
+              <>
+                <p>8 of us, our team of 6 and 2 mentors, rode to the coast on 4 motorcycles with a car behind. Stride ran on 6 iPhones: one on each motorcycle and two in the car. We deliberately left the planned route, turned on Airplane Mode to cut the cellular connection, and took incoming phone calls.</p>
+                <dl className="divide-y divide-white/20 rounded-3xl bg-[#0e254e] px-5 text-base text-white sm:px-6">
+                  {observations.map(([scenario, result]) => (
+                    <div key={scenario} className="py-3">
+                      <dt className="font-bold">{scenario}</dt>
+                      <dd className="mt-1 text-[#dcecff]">{result}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </>
+            ),
+            media: (
+              <div className="grid gap-3">
+                <Photo img={{ src: "/work/stride/tour-history.webp", width: 920, height: 780, alt: "Stride tour card for Anyer Tour, 14 Nov 2026, completed: 172 km in 7 h 51 min, with the route from Tangerang to the Anyer coast on a map." }}
+                  caption="Stride’s own record of the ride to Anyer." />
+                <Photo img={fieldPhoto} caption="The team at Anyer." className="aspect-[4/3] object-[center_65%]" />
+              </div>
+            ),
+          },
+          {
+            date: "22 Nov",
+            title: "Sunday ride with BSD Bikers",
+            body: <p>We joined a Sunday morning ride (Sunmori) with the BSD Bikers community, showed Stride to riders on the spot, and talked with 2 more people.</p>,
+            media: <Photo img={{ src: "/work/stride/sunmori-demo.webp", width: 675, height: 1200, alt: "A rider in a red jersey looks at a phone on a café table while others from the community watch." }} caption="Showing Stride to riders at the Sunmori stop." className="aspect-[4/5] object-[center_75%]" />,
+          },
+          {
+            date: "26 Nov",
+            title: "Live on the App Store",
+            body: <p>Released to the public, eleven days after the Anyer test.</p>,
+            finish: true,
+          },
+        ]} />
+        <Evidence
+          proven={[
+            "The off-route alert and the offline prompt appeared on the test iPhones.",
+            "Riders on motorcycles kept talking in the group call without a cellular connection.",
+            "Stride recorded the BSD–Anyer leg: 172 km in 7 h 51 min.",
+            "A mentor who doesn’t ride as a hobby said, after trying it, that touring without talking would be boring, and not knowing where friends are makes you afraid of getting lost (paraphrased from notes).",
+            "Released on the App Store on 26 Nov 2026.",
+          ]}
+          assumed={[
+            "How far apart riders can be before the offline call drops, and how much battery it uses. Not measured yet.",
+            "That the larger controls work with gloves. Based on guidelines and one organizer’s review, not tested with riders.",
+          ]}
+        />
+        <p className="max-w-3xl">Our tests were small: one internal ride and one community meet-up. The research didn’t include women riders, and only one non-hobbyist, a mentor, tried the app. Testing also turned up two issues: an incoming phone call drops the rider from the group call, and removing a stop loses the distance ridden before it.</p>
+        <p className="max-w-3xl">Next, I want to test on a full community tour and explore a shared recap after the ride, where riders revisit the trip and celebrate the milestones they reached together.</p>
+      </CaseSection>
     </div>
   );
 }

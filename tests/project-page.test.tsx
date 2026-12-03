@@ -50,8 +50,10 @@ describe("project pages", () => {
     expect(within(evidence).getByRole("img", { name: /test ride to Anyer/i })).toBeInTheDocument();
     expect(contribution.compareDocumentPosition(evidence) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(within(evidence).getByText(/could use the call without a cellular connection/)).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: /designing from a rider/i })).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: /bring warnings onto the map/i })).toBeInTheDocument();
+    const solution = screen.getByRole("region", { name: /two decisions/i });
+    expect(within(solution).getByRole("heading", { name: /make navigation readable/i })).toBeInTheDocument();
+    expect(within(solution).getAllByRole("button", { name: "After" })[0]).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("list", { name: "Research timeline" })).toBeInTheDocument();
   });
 
   test("shows RestMe gameplay and links to its source", async () => {

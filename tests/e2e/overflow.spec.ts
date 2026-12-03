@@ -214,7 +214,7 @@ test("Meander starts at the Academy pin and turns the three quest photos into a 
   const card = page.getByRole("article", { name: "Meander" });
   const preview = card.getByRole("region", { name: "Meander quest preview" });
   const prototype = preview.getByRole("link", { name: "Figma prototype" });
-  await expect(prototype).toHaveAttribute("href", /https:\/\/www\.figma\.com\/proto\/9ewKuUdZPBZ7qSvd6qEPG8\/Challenge-4\?node-id=2696-2947/);
+  await expect(prototype).toHaveAttribute("href", /https:\/\/www\.figma\.com\/proto\/9ewKuUdZPBZ7qSvd6qEPG8\/Challenge-4\?node-id=2633-2882/);
   await expect(prototype).toHaveAttribute("target", "_blank");
 
   const initialHeight = await preview.evaluate((element) => element.clientHeight);

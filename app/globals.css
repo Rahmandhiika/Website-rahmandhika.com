@@ -594,30 +594,17 @@
   background: #f27c7c;
 }
 
-/* Chain-Go: deep green from the dashboard hero, with its mango shape and the orange action color. */
-.chaingo-blob-mango,
-.chaingo-blob-leaf {
+/* Chain-Go: deep green from the dashboard hero, its mango shape, and the grid stage of the card demo. */
+.chaingo-blob-mango {
   position: absolute;
   z-index: -1;
   pointer-events: none;
-}
-
-.chaingo-blob-mango {
   width: 70%;
   aspect-ratio: 0.82;
   right: -26%;
   top: -12%;
   border-radius: 50% 50% 46% 54% / 58% 58% 42% 42%;
   background: radial-gradient(circle at 35% 35%, rgb(255 255 255 / 10%), rgb(255 255 255 / 4%) 70%);
-}
-
-.chaingo-blob-leaf {
-  width: 34%;
-  aspect-ratio: 1.6;
-  left: -12%;
-  bottom: 18%;
-  border-radius: 0 100% 0 100%;
-  background: rgb(255 174 115 / 16%);
 }
 
 .comparison-chaingo .comparison-control {
@@ -635,13 +622,25 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :root:not([data-motion="paused"]) .chaingo-preview-screen {
-    transition: opacity 180ms ease-out;
+  .chaingo-preview-scene {
+    animation: chaingo-scene-enter 200ms ease-out both;
   }
 
   .chaingo-signal {
     animation: chaingo-signal-pulse 1.3s ease-out 2;
   }
+}
+
+.chaingo-preview-stage {
+  background-color: #dce9da;
+  background-image: radial-gradient(circle at 50% 35%, #f4f7e9, transparent 68%),
+    linear-gradient(to right, rgb(38 84 63 / 10%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(38 84 63 / 10%) 1px, transparent 1px);
+  background-size: 100% 100%, 18px 18px, 18px 18px;
+}
+
+@keyframes chaingo-scene-enter {
+  from { opacity: 0.45; }
 }
 
 @keyframes chaingo-signal-pulse {
@@ -769,7 +768,7 @@
   animation-play-state: paused !important;
 }
 
-:root[data-motion="paused"] :is(.enter, .bg-floor, .preview-swap, .chaingo-signal, .badminkuy-pop, .badminkuy-win-crown) { animation: none; }
+:root[data-motion="paused"] :is(.enter, .bg-floor, .preview-swap, .chaingo-preview-scene, .chaingo-signal, .badminkuy-pop, .badminkuy-win-crown) { animation: none; }
 :root[data-motion="paused"] :is(.bg-blob, .depth, .tilt) { translate: none; transform: none; transition: none; }
 :root[data-motion="paused"] .bg-floor { transform: perspective(700px) rotateX(64deg); transition: none; }
 :root[data-motion="paused"] .bg-spot { --px: 0; --py: 0; }

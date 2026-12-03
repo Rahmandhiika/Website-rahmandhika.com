@@ -462,11 +462,11 @@ export const projects: Project[] = [
     "footerRight": "Coding Studio Bootcamp",
     "accent": "green",
     "cover": {
-      "src": "/work/k3mart/cover.webp",
+      "src": "/work/k3mart/shopping-flow.webp",
       "width": 1600,
       "height": 1200,
-      "alt": "K3Mart storefront, coffee product detail and delivery cart from the mobile prototype",
-      "caption": "Original Figma screens showing browsing, product details and the cart."
+      "alt": "Three K3Mart iPhone screens: a coffee product page, the delivery cart with the order total, and the order history with delivery statuses",
+      "caption": "From product to cart to order history in the Figma prototype."
     },
     "gallery": [],
     "featured": false,

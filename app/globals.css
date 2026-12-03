@@ -168,6 +168,7 @@
 }
 
 .project-art[data-project="k3mart"] {
+  aspect-ratio: 1600 / 1200;
   padding: 0;
 }
 

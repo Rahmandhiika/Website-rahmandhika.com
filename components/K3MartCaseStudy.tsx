@@ -1,5 +1,8 @@
 import Image from "next/image";
 import { CaseSection, Decision, Evidence, Facts } from "./CaseStudyKit";
+import { Icon } from "./Icon";
+
+const prototypeUrl = "https://www.figma.com/proto/D0PxA2UtgnRcL93m5UOydW/K3MART-Project?page-id=0%3A1&node-id=15-2821&p=f&viewport=8462%2C234%2C0.33&t=8MBboEzCcrJaFxUf-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=15%3A2819";
 
 const webSketches = [
   {
@@ -85,6 +88,19 @@ export function K3MartCaseStudy() {
             "The effect on shoppers’ ability to find groceries and follow orders remains unmeasured. The project ended at the design and prototype stage, and I have no documented shopper test results.",
           ]}
         />
+        <div className="flex flex-col gap-4 rounded-3xl bg-[#0f7f6a] p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="flex items-center gap-4">
+            <Image src="/work/k3mart/app-icon.webp" alt="K3Mart wordmark" width={192} height={192} sizes="64px" className="size-16 rounded-[22%] bg-white" />
+            <div>
+              <p className="text-xl font-bold tracking-tight">Try the prototype</p>
+              <p className="text-sm text-[#d4f5ec]">The mobile Figma prototype, from the welcome screen to order history.</p>
+            </div>
+          </div>
+          <a href={prototypeUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-white px-6 font-bold text-[#0f7f6a] transition hover:bg-[#fde68a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+            Open in Figma
+            <Icon name="arrowUpRight" size={16} className="transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5" />
+          </a>
+        </div>
         <p className="max-w-3xl">
           My recollection is that some color combinations needed better contrast, though I no longer have the review notes.
           I’d check the contrast of text and controls before asking shoppers to find a product, check out and locate their order status.

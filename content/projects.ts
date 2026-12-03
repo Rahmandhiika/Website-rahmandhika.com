@@ -441,12 +441,11 @@ export const projects: Project[] = [
     "order": 9
   },
   {
-    // PLACEHOLDER: problem framing, stats and case study wait for a K3Mart chat (see .agent/CURRENT_TASK.md).
     "slug": "k3mart",
     "title": "K3Mart",
-    "subtitle": "Bootcamp app · Case study coming soon",
-    "oneLiner": "An online shopping app for Korean food, designed with a six-person team at Coding Studio Bootcamp.",
-    "story": "For Coding Studio Bootcamp's final group project, I designed the wireframes, high-fidelity screens and interaction flow for a full shopping experience: browsing, cart, checkout and order tracking. The full case study is coming soon.",
+    "subtitle": "Bootcamp design prototype",
+    "oneLiner": "K3Mart shoppers looking for Korean groceries had no dedicated mobile app for ordering and tracking their purchases in 2024.",
+    "story": "I designed wireframes, high-fidelity screens and interactions for K3Mart across web and mobile, including browsing, cart, checkout and order tracking. Our three-person team researched the brand and put together the design proposal for a Coding Studio Bootcamp mentor review.",
     "chips": {
       "role": "UI/UX Designer",
       "period": "2024",
@@ -454,7 +453,11 @@ export const projects: Project[] = [
         "Figma"
       ]
     },
-    "stats": [],
+    "stats": [
+      { "value": "4", "label": "Shopping flows designed" },
+      { "value": "2", "label": "Formats: web and mobile" },
+      { "value": "Reviewed", "label": "By a bootcamp mentor" }
+    ],
     "footerLeft": "UI/UX Design",
     "footerRight": "Coding Studio Bootcamp",
     "accent": "green",
@@ -462,11 +465,11 @@ export const projects: Project[] = [
       "src": "/work/k3mart/cover.webp",
       "width": 780,
       "height": 703,
-      "alt": "Seven K3Mart phone screens: welcome, home, product, payment, cart, profile and order detail"
+      "alt": "Seven K3Mart prototype screens showing the storefront, product detail, cart, payment, profile and order detail",
+      "caption": "Mobile prototype, with example account and payment details masked."
     },
     "gallery": [],
     "featured": false,
-    "placeholder": true,
     "order": 10
   },
   {

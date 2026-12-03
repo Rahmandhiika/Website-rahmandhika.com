@@ -19,6 +19,7 @@ import { BadminKuyCaseStudy } from "@/components/BadminKuyCaseStudy";
 import { TriVoiCaseStudy } from "@/components/TriVoiCaseStudy";
 import { CashierSystemCaseStudy } from "@/components/CashierSystemCaseStudy";
 import { GymFrontDeskCaseStudy } from "@/components/GymFrontDeskCaseStudy";
+import { K3MartCaseStudy } from "@/components/K3MartCaseStudy";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -97,6 +98,7 @@ export default async function ProjectPage({ params }: Props) {
         {project.slug === "trivoi" && <TriVoiCaseStudy animation={project.gallery[0]} />}
         {project.slug === "cashier-system" && <CashierSystemCaseStudy />}
         {project.slug === "gym-front-desk" && <GymFrontDeskCaseStudy />}
+        {project.slug === "k3mart" && <K3MartCaseStudy />}
         {project.placeholder && (
           <section aria-labelledby="coming-soon" className="reveal mt-16 rounded-3xl border border-dashed border-ink/25 bg-surface px-6 py-10 text-center">
             <h2 id="coming-soon" className="text-3xl font-bold tracking-tight md:text-4xl">Case study coming soon</h2>

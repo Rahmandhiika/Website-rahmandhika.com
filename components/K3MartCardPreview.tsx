@@ -6,15 +6,13 @@ const prototypeUrl = "https://www.figma.com/proto/D0PxA2UtgnRcL93m5UOydW/K3MART-
 
 export function K3MartCardPreview({ project }: { project: Project }) {
   return (
-    <div className="flex flex-col items-end gap-2.5">
-      <div className="w-full">
-        <ProjectArtwork project={project} />
-      </div>
+    <div className="relative">
+      <ProjectArtwork project={project} />
       <a
         href={prototypeUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-4 text-sm font-bold text-cream motion-safe:transition-colors hover:bg-blue-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className="absolute right-3 top-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-4 text-sm font-bold text-cream shadow-[0_6px_16px_rgba(22,24,29,0.2)] motion-safe:transition-colors hover:bg-blue-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         Try the prototype <Icon name="arrowUpRight" size={16} />
       </a>

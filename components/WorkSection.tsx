@@ -48,10 +48,7 @@ export function WorkSection() {
       <p role="status" className="sr-only">{visible.length} projects shown</p>
       <div id="work-projects">
         <div className="grid gap-8 md:grid-cols-2">
-          {featured.map((project) => project.slug === "stride"
-            // Stride already spreads and lifts its phones on hover; a tilt on top would fight it.
-            ? <ProjectCard key={project.slug} project={project} />
-            : <Tilt key={project.slug}><ProjectCard project={project} /></Tilt>)}
+          {featured.map((project) => <Tilt key={project.slug}><ProjectCard project={project} /></Tilt>)}
         </div>
         {more.length > 0 && (
           <>

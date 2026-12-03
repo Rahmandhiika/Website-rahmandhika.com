@@ -3,6 +3,7 @@ import { Bowlby_One, Caveat_Brush, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { PointerAmbient } from "@/components/PointerAmbient";
+import { Reveal } from "@/components/Reveal";
 
 const bowlby = Bowlby_One({ variable: "--font-bowlby", weight: "400", subsets: ["latin"] });
 const hanken = Hanken_Grotesk({ variable: "--font-hanken", weight: ["400", "700"], subsets: ["latin"] });
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <div className="bg-blob bg-blob-b" />
         </div>
         <PointerAmbient />
+        <Reveal />
         {children}
       </body>
     </html>

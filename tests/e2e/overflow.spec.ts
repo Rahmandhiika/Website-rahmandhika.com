@@ -25,6 +25,10 @@ test("Stride lifts each screen individually after a subtle card hover", async ({
     return { x: phone.x + phone.width / 2 - card.x, y: phone.top - card.top };
   }));
 
+  // The card tilt shifts phones by a fraction of a pixel with the pointer, so compare to 1 px.
+  const near = (expected: { x: number; y: number }[]) => async () =>
+    (await positions()).every(({ x, y }, i) => Math.abs(x - expected[i].x) < 1 && Math.abs(y - expected[i].y) < 1);
+
   const resting = await positions();
   const heading = link.getByRole("heading", { name: "Stride" });
   await heading.hover();
@@ -46,14 +50,16 @@ test("Stride lifts each screen individually after a subtle card hover", async ({
         && current.every(({ y }, other) => other === index || Math.abs(y - spread[other].y) < 2);
     }).toBe(true);
     await heading.hover();
-    await expect.poll(positions).toEqual(spread);
+    await expect.poll(near(spread)).toBe(true);
   }
 
   await page.getByRole("button", { name: "All", exact: true }).hover();
-  await expect.poll(positions).toEqual(resting);
+  await expect.poll(near(resting)).toBe(true);
   await page.keyboard.press("Tab");
   await link.focus();
-  await expect.poll(positions).toEqual(spread);
+  // Focus spreads the phones like hover, without the pointer tilt.
+  await expect.poll(async () => (await positions()).every(({ y }, index) =>
+    resting[index].y - y > 4 && resting[index].y - y < 16)).toBe(true);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await link.locator('.stride-card-phone[data-position="center"]').hover();
@@ -451,6 +457,28 @@ test("reduced motion keeps the background, entrance and photo still", async ({ b
   for (const blob of await page.locator(".bg-floor, .enter, .reveal, .stride-live-prompt").all()) {
     expect(await blob.evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
   }
+  await ctx.close();
+});
+
+test("scroll reveals never leave a block faded once it is on screen", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForTimeout(500);
+  const footer = page.locator("footer .reveal");
+  expect(await footer.evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
+  await page.locator("footer").scrollIntoViewIfNeeded();
+  await expect.poll(() => footer.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+  for (const block of await page.locator(".reveal").all()) {
+    await block.scrollIntoViewIfNeeded();
+    await expect.poll(() => block.evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+  }
+});
+
+test("reduced motion shows every scroll block without a fade", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.goto("/");
+  await page.waitForTimeout(500);
+  expect(await page.locator("footer .reveal").evaluate((el) => el.getAnimations().length)).toBe(0);
   await ctx.close();
 });
 

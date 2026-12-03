@@ -163,8 +163,9 @@ export function RestMeCaseStudy() {
           alt="RestMe challenge slide: the challenge, choice and outcome, what AI helped with and what I decided, the tools, and three gameplay screenshots from the iPad simulator"
           caption="The one-slide summary I made at the end of the challenge." />
         <p className="max-w-3xl">
-          The biggest lesson was scope discipline. Next, I’d run a proper playtest and count Perfect, Good and Low
-          results, then add sound and more creatures before growing the ingredient system.
+          The biggest lesson was scope discipline. I’m continuing RestMe beyond the challenge, with a release on the
+          App Store as the goal. Before that, I’ll run a proper playtest and count Perfect, Good and Low results, then add
+          sound and more creatures before growing the ingredient system.
         </p>
         <div className="flex flex-col gap-4 rounded-3xl bg-[#a3271b] p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div className="flex items-center gap-4">

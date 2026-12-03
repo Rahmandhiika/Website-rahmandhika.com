@@ -167,6 +167,16 @@
   box-shadow: none;
 }
 
+.project-art[data-project="k3mart"] {
+  padding: 0;
+}
+
+.project-art[data-project="k3mart"] .project-art-item img {
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+}
+
 /* Stride card demo: the road captain's and Dika's phones side by side, sized in cqw of the stage.
    Overlay positions are percentages of the source screenshots (offline cards: y 495–621 of 656). */
 .stride-demo-stage {

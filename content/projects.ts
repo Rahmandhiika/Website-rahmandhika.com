@@ -463,10 +463,10 @@ export const projects: Project[] = [
     "accent": "green",
     "cover": {
       "src": "/work/k3mart/cover.webp",
-      "width": 780,
-      "height": 703,
-      "alt": "Seven K3Mart prototype screens showing the storefront, product detail, cart, payment, profile and order detail",
-      "caption": "Mobile prototype, with example account and payment details masked."
+      "width": 1600,
+      "height": 1200,
+      "alt": "K3Mart storefront, coffee product detail and delivery cart from the mobile prototype",
+      "caption": "Original Figma screens showing browsing, product details and the cart."
     },
     "gallery": [],
     "featured": false,

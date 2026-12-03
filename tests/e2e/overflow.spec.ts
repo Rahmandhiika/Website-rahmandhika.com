@@ -165,6 +165,29 @@ test("MazDu card loops the two-phone duel and opens a playable maze", async ({ p
   await expect(card.locator("video")).toBeVisible();
 });
 
+test("MazDu maze plays with taps and a held D-pad on a touch screen", async ({ browser }) => {
+  const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  try {
+    await phone.goto("/#work");
+    await phone.getByRole("button", { name: "MazDu", exact: true, expanded: false }).tap();
+    await phone.getByRole("article", { name: "MazDu" }).getByRole("button", { name: "Try it yourself" }).tap();
+    const game = phone.getByRole("group", { name: /MazDu playable preview/ });
+    await game.getByRole("button", { name: "Move right" }).tap();
+    await expect(game.getByText("Race down to the checkered tile.")).toBeVisible();
+    await game.getByRole("button", { name: "Move right" }).tap();
+    // Hold "down" with a mouse-style press: it keeps walking until the die at the end of the corridor.
+    const down = (await game.getByRole("button", { name: "Move down" }).boundingBox())!;
+    await phone.mouse.move(down.x + down.width / 2, down.y + down.height / 2);
+    await phone.mouse.down();
+    await expect(game.getByText("You have a die. Press ◆ to freeze the bot.")).toBeVisible();
+    await phone.mouse.up();
+    await game.getByRole("button", { name: /^Diamond/ }).tap();
+    await expect(game.getByText("Bot frozen! Keep going.")).toBeVisible();
+  } finally {
+    await phone.close();
+  }
+});
+
 test("RestMe can be served with a tap on a touch screen", async ({ browser }) => {
   const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   try {

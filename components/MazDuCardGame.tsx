@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useReducer, useState, type KeyboardEvent } from "react";
+import { useEffect, useReducer, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useMotionPaused } from "./motion";
 
 // A tiny, fixed version of MazDu's race: beat the bot to the checkered tile, grab the die to freeze it.
@@ -103,6 +103,26 @@ export function MazDuCardGame() {
 
   const bot = BOT_PATH[s.bot];
   const done = s.phase === "won" || s.phase === "lost";
+
+  // Holding a D-pad direction keeps walking, like the real game; touch and mouse share this path.
+  const hold = useRef<{ delay?: number; repeat?: number }>({});
+  const release = () => {
+    window.clearTimeout(hold.current.delay);
+    window.clearInterval(hold.current.repeat);
+    hold.current = {};
+  };
+  useEffect(() => { if (done) release(); }, [done]);
+  useEffect(() => release, []);
+  function press(event: PointerEvent<HTMLButtonElement>, dir: Dir) {
+    if (!event.isPrimary || event.button !== 0) return;
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    release();
+    dispatch({ type: "move", dir, turnBased });
+    hold.current.delay = window.setTimeout(() => {
+      hold.current.repeat = window.setInterval(() => dispatch({ type: "move", dir, turnBased }), 140);
+    }, 260);
+  }
   const status = s.phase === "won" ? "You win! The bot is still in the maze."
     : s.phase === "lost" ? "The bot reached the finish first."
     : s.frozen > 0 ? "Bot frozen! Keep going."
@@ -141,8 +161,11 @@ export function MazDuCardGame() {
           <div className="grid grid-cols-3 grid-rows-3">
             {pad.map((b) => (
               <button key={b.dir} type="button" aria-label={b.label} disabled={done}
-                onClick={() => dispatch({ type: "move", dir: b.dir, turnBased })}
-                className={`${b.area} grid size-11 cursor-pointer place-items-center bg-[#16181d] text-xs text-[#9bbc0f] active:bg-[#306230] disabled:cursor-default disabled:opacity-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#e0f8cf]`}>
+                onPointerDown={(event) => press(event, b.dir)} onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}
+                onContextMenu={(event) => event.preventDefault()}
+                // Keyboard activation (Enter/Space) arrives as a click with detail 0; pointers already moved on pointerdown.
+                onClick={(event) => { if (event.detail === 0) dispatch({ type: "move", dir: b.dir, turnBased }); }}
+                className={`${b.area} grid size-11 cursor-pointer touch-none select-none [-webkit-touch-callout:none] place-items-center bg-[#16181d] text-xs text-[#9bbc0f] active:bg-[#306230] disabled:cursor-default disabled:opacity-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#e0f8cf]`}>
                 {b.glyph}
               </button>
             ))}
@@ -151,12 +174,12 @@ export function MazDuCardGame() {
           <div className="flex items-center gap-2">
             <button type="button" onClick={() => dispatch({ type: "freeze" })} disabled={!s.hasDie || done}
               aria-label={s.hasDie ? "Diamond: freeze the bot" : "Diamond: grab the die first"}
-              className="grid size-11 cursor-pointer place-items-center disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e0f8cf]">
+              className="grid size-11 cursor-pointer touch-manipulation select-none place-items-center disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e0f8cf]">
               <span aria-hidden="true" className={`size-7 rotate-45 rounded-[3px] transition-colors ${s.hasDie && !done ? "bg-[#e0f8cf] motion-safe:animate-pulse" : "bg-[#16181d]"}`} />
             </button>
             {done && (
               <button type="button" onClick={() => dispatch({ type: "reset" })}
-                className="min-h-11 cursor-pointer rounded-full bg-[#9bbc0f] px-4 text-sm font-bold text-[#0f380f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e0f8cf]">
+                className="min-h-11 cursor-pointer touch-manipulation rounded-full bg-[#9bbc0f] px-4 text-sm font-bold text-[#0f380f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e0f8cf]">
                 Play again
               </button>
             )}

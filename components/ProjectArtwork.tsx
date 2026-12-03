@@ -52,16 +52,25 @@ export function ProjectArtwork({
   }
   if (project.slug === "stride") {
     const [tour, alert] = images;
+    const { src, width, height, alt: offlineAlt } = strideCardScreens[1];
+    const offline = { src: `/work/stride/${src}.webp`, width, height, alt: offlineAlt };
+    // Case study hero: two iPhones on the group's route, the off-route alert lifting out of the front screen.
     return (
-      <div className="relative isolate grid aspect-[4/3] grid-cols-[0.42fr_1fr_0.8fr] grid-rows-[minmax(0,1fr)] items-center gap-[4%] rounded-[20px] bg-[#0e254e] px-[7%] py-[5%]">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[inherit]">
-          <div className="absolute -left-[8%] top-[58%] h-[58%] w-[120%] -rotate-12 border-y border-white/15 bg-[#204f9b]" />
-        </div>
-        <Image src="/work/stride/app-icon.webp" alt="Stride app icon" width={192} height={192} sizes="(min-width: 1024px) 80px, 56px" className="self-start rounded-[23%] shadow-lg" />
-        {[alert, tour].map((shot, index) => (
-          <Image key={shot.src} src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(min-width: 1024px) 200px, 30vw"
-            loading={detail ? "eager" : undefined} fetchPriority={detail && index === 0 ? "high" : undefined}
-            className={`mx-auto w-auto max-w-full rounded-[9%] border-2 border-[#101827] object-contain shadow-xl sm:border-[3px] ${index === 0 ? "z-10 h-full" : "h-[80%] translate-y-[8%]"}`} />
+      <div className="stride-hero">
+        <svg aria-hidden="true" viewBox="0 0 400 300" className="stride-hero-route">
+          <path d="M-20 262 C70 250 110 196 196 214 S318 150 420 70" />
+          <path d="M-20 262 C70 250 110 196 196 214 S318 150 420 70" />
+        </svg>
+        <Image src="/work/stride/app-icon.webp" alt="Stride app icon" width={192} height={192} sizes="(min-width: 1024px) 80px, 13vw" className="stride-hero-icon" />
+        {([["left", offline], ["right", tour], ["front", alert]] as const).map(([position, shot]) => (
+          <div key={shot.src} className="stride-hero-phone" data-phone={position}>
+            <div className="relative">
+              <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes="(min-width: 1024px) 200px, 30vw"
+                loading={detail ? "eager" : undefined} fetchPriority={detail && position === "front" ? "high" : undefined} className="stride-hero-screen" />
+              <span aria-hidden="true" className="stride-hero-island" />
+              {position === "front" && <span aria-hidden="true" className="stride-hero-pop" />}
+            </div>
+          </div>
         ))}
       </div>
     );

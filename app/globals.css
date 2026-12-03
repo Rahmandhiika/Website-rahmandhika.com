@@ -538,6 +538,105 @@
   from { opacity: 0; translate: 0 8px; }
 }
 
+/* Stride case study hero. Sizes are cqw of the hero, so the iPhone frames scale as one drawing.
+   The pop-out reuses off-route.webp: its alert card sits at x 16–386, y 724–828 of 402 × 874. */
+.stride-hero {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 46% 46%, rgb(37 99 235 / 45%), transparent 46%),
+    linear-gradient(160deg, #13306a, #0b1d40 70%);
+}
+
+.stride-hero-route {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.stride-hero-route path:first-child { stroke: rgb(147 180 255 / 22%); stroke-width: 16; }
+.stride-hero-route path:last-child { stroke: #3b82f6; stroke-width: 6; }
+
+.stride-hero-icon {
+  position: absolute;
+  left: 4cqw;
+  top: 4cqw;
+  z-index: 3;
+  width: 10cqw;
+  height: auto;
+  border-radius: 23%;
+  rotate: -8deg;
+  box-shadow: 0 2cqw 4cqw rgb(0 0 0 / 35%);
+}
+
+.stride-hero-phone {
+  position: absolute;
+  padding: 1cqw;
+  border-radius: 5.4cqw;
+  background: linear-gradient(145deg, #5b6170, #1b1e25 35%, #2a2e37 70%, #121418);
+  box-shadow: inset 0 0 0 0.25cqw rgb(255 255 255 / 18%), 0 3cqw 6cqw rgb(3 10 30 / 55%);
+}
+
+.stride-hero-phone[data-phone="front"] { left: 36cqw; top: 5cqw; width: 29cqw; rotate: -3deg; z-index: 2; }
+.stride-hero-phone[data-phone="left"] { left: 9cqw; top: 15cqw; width: 24cqw; rotate: -10deg; }
+.stride-hero-phone[data-phone="right"] { left: 67cqw; top: 15cqw; width: 24cqw; rotate: 9deg; }
+.stride-hero-phone:not([data-phone="front"]) .stride-hero-screen { border-radius: 3.5cqw; filter: brightness(0.9); }
+
+.stride-hero-screen {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4.5cqw;
+}
+
+
+.stride-hero-island {
+  position: absolute;
+  left: 50%;
+  top: 2.2%;
+  width: 32%;
+  height: 4%;
+  border-radius: 999px;
+  background: #000;
+  translate: -50% 0;
+}
+
+.stride-hero-pop {
+  position: absolute;
+  left: 3.98%;
+  top: 82.84%;
+  width: 92.04%;
+  height: 11.9%;
+  border-radius: 6% / 21%;
+  background: url("/work/stride/off-route.webp") 50% 94.03% / 108.65% auto no-repeat;
+  box-shadow: 0 1.6cqw 3.4cqw rgb(3 10 30 / 45%);
+  transform: translate(-5%, -6%) scale(1.12);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stride-hero-route path { stroke-dasharray: 600; animation: stride-hero-draw 1.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .stride-hero-phone { animation: stride-hero-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .stride-hero-phone:not([data-phone="front"]) { animation-delay: 120ms; }
+  .stride-hero-pop { animation: stride-hero-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) 650ms both; }
+}
+
+/* One-shot entrance: when paused, show the finished state instead of freezing it hidden. */
+:root[data-motion="paused"] .stride-hero-route path,
+:root[data-motion="paused"] .stride-hero-phone,
+:root[data-motion="paused"] .stride-hero-pop { animation: none; }
+
+@keyframes stride-hero-draw { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+@keyframes stride-hero-rise { from { opacity: 0; translate: 0 6cqw; } }
+@keyframes stride-hero-pop { from { opacity: 0; transform: translate(0, 0) scale(1); } }
+
 @media (prefers-reduced-motion: no-preference) {
   .badminkuy-pop {
     animation: badminkuy-pop 260ms cubic-bezier(0.22, 1, 0.36, 1);

@@ -21,7 +21,7 @@ const screens = {
   },
   dika: {
     ride: { src: "/work/stride/navigation-light.webp", w: 402, h: 874, alt: "Dika’s navigation with the whole group on the route." },
-    off: { src: "/work/stride/alert-off-route.webp", w: 402, h: 874, alt: "Dika’s map with the alert You’re off route." },
+    off: { src: "/work/stride/demo-dika-off-route.webp", w: 402, h: 874, alt: "Dika’s map: Dika has left the route, with the alert You’re off route." },
     offline: { src: "/work/stride/navigation-light.webp", w: 402, h: 874, alt: "Dika’s navigation with Move closer to the rider ahead and Switch offline mode." },
   },
 } as const;

@@ -168,8 +168,8 @@ export const projects: Project[] = [
     "slug": "badminkuy",
     "title": "BadminKuy",
     "subtitle": "Hands-free badminton scoring",
-    "oneLiner": "Keep score on an iPhone during badminton using hand gestures.",
-    "story": "BadminKuy helps doubles players keep score with hand gestures. I handled project management and design in the team challenge. In a later solo Tech challenge, I built a SwiftUI feature that shows who serves next and from which side.",
+    "oneLiner": "Novice doubles players lose the score mid-game and argue over it. One iPhone tracks it from hand signs.",
+    "story": "Team challenge: I was project manager and designer in a team of six. We interviewed 7 players, tested two concepts with 8, and dropped a two-iPhone setup for one iPhone that reads hand signs. Tech challenge, solo: I built a SwiftUI screen that shows who serves next and from which side.",
     "chips": {
       "role": "Team PM & Designer · Solo SwiftUI",
       "period": "Apr – May 2026",
@@ -180,16 +180,16 @@ export const projects: Project[] = [
     },
     "stats": [
       {
-        "value": "6",
-        "label": "Team members"
+        "value": "7",
+        "label": "Players interviewed"
       },
       {
-        "value": "2",
-        "label": "User test rounds"
+        "value": "8",
+        "label": "Players in concept tests"
       },
       {
-        "value": "1",
-        "label": "iPhone needed"
+        "value": "2 → 1",
+        "label": "iPhones after testing"
       }
     ],
     "footerLeft": "Product Design",

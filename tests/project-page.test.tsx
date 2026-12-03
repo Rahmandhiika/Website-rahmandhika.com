@@ -57,14 +57,19 @@ describe("project pages", () => {
     expect(screen.getByRole("list", { name: "Research timeline" })).toBeInTheDocument();
   });
 
-  test("shows RestMe gameplay and links to its source", async () => {
+  test("RestMe follows the case study kit, with process before the final screens and links to its source", async () => {
     render(await Page(params("restme")));
-    const visuals = screen.getByRole("region", { name: "Project visuals" });
-    expect(within(visuals).getByRole("img", { name: /patty on the grill/i })).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Project visuals" })).toBeNull();
+    const titles = ["problem", "approach", "solution", "validation"].map((id) => document.getElementById(id));
+    expect(titles.every(Boolean)).toBe(true);
+    const approach = screen.getByRole("region", { name: /plan one loop/i });
+    expect(within(approach).getByRole("img", { name: /rough wireframe/i })).toBeInTheDocument();
+    expect(within(approach).getByRole("list", { name: "Midpoint feedback" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /watch gameplay/i })).toHaveAttribute("href", "#restme-gameplay");
     const gameplay = screen.getByRole("region", { name: /from tapping to dragging/i });
     expect(within(gameplay).getByLabelText("RestMe serving gameplay").querySelector("source")).toHaveAttribute("src", "/work/restme/serving-demo.mp4");
-    expect(within(gameplay).getByRole("link", { name: /view source on github/i })).toHaveAttribute("href", "https://github.com/Rahmandhiika/Restaurant-Tamer-RestMe-");
+    expect(screen.getByRole("link", { name: /view on github/i })).toHaveAttribute("href", "https://github.com/Rahmandhiika/Restaurant-Tamer-RestMe-");
+    expect(screen.getByRole("link", { name: "LinkedIn post" })).toHaveAttribute("href", expect.stringContaining("linkedin.com/posts/rahmandhika_"));
   });
 
   test("shows Chain-Go’s process, three decisions and evidence without naming the partner", async () => {

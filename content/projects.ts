@@ -217,11 +217,11 @@ export const projects: Project[] = [
     "slug": "restme",
     "title": "RestMe",
     "subtitle": "Pixel-art cooking game",
-    "oneLiner": "An iOS cooking game I built to learn SpriteKit. Time the grill, assemble a burger, and drag the plate to a hungry monster.",
-    "story": "For the Academy’s 10-day challenge, I chose to make a game so I could learn how iOS games work. I built RestMe solo and kept it to one recipe so I could focus on touch input, cooking timers, and the steps in an order.",
+    "oneLiner": "I had a full game concept but no game development foundation to turn it into something playable.",
+    "story": "For the Academy’s 10-day Foundation Challenge, I cut my restaurant-creature concept down to one feeding loop and built it solo in SwiftUI and SpriteKit. Halfway through, review feedback pointed out it was all taps, so I studied SpriteKit touch handling and made serving a drag.",
     "chips": {
       "role": "Solo: design + build",
-      "period": "Sep 2026",
+      "period": "Aug – Sep 2026",
       "tools": [
         "SwiftUI",
         "SpriteKit"
@@ -229,36 +229,29 @@ export const projects: Project[] = [
     },
     "stats": [
       {
-        "value": "10",
-        "label": "Days"
-      },
-      {
         "value": "1",
-        "label": "Person"
+        "label": "Complete loop, order to reaction"
       },
       {
         "value": "3",
-        "label": "Dish grades"
+        "label": "Grades the creature reacts to"
+      },
+      {
+        "value": "12",
+        "label": "Game logic checks passing"
       }
     ],
     "footerLeft": "Game Design",
     "footerRight": "Apple Developer Academy",
     "accent": "yellow",
     "cover": {
-      "src": "/work/restme/serve.webp",
-      "width": 1600,
-      "height": 900,
-      "alt": "A plated burger ready to serve to the hungry monster in RestMe"
+      "src": "/work/restme/ipad-order.webp",
+      "width": 1400,
+      "height": 987,
+      "alt": "RestMe on an iPad: a pixel-art fire creature orders a burger above the kitchen counter with ingredients, a pan and a serving plate",
+      "caption": "A hungry creature, one order and a timer"
     },
-    "gallery": [
-      {
-        "src": "/work/restme/grill.webp",
-      "width": 1600,
-      "height": 900,
-        "alt": "RestMe kitchen with a burger patty on the grill and the hungry monster",
-        "caption": "Timing the grill"
-      }
-    ],
+    "gallery": [],
     "featured": false,
     "order": 6
   },

@@ -31,12 +31,12 @@ export function Hero() {
             <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[#22a35a]" aria-hidden="true" />
             {site.status}
           </p>
-          <div className="enter" style={{ ["--d" as string]: "90ms" }}>
+          <div className="enter" style={{ ["--d" as string]: "50ms" }}>
             <h1 className="font-display text-[9vw] uppercase leading-[0.95] md:text-[4.5vw] xl:text-6xl">Rahmandhika</h1>
             <p className="mt-3 text-lg font-bold text-muted md:text-xl">{site.headline}</p>
           </div>
-          <p className="enter max-w-xl text-lg leading-relaxed md:text-xl" style={{ ["--d" as string]: "180ms" }}>{site.tagline}</p>
-          <div className="enter flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "270ms" }}>
+          <p className="enter max-w-xl text-lg leading-relaxed md:text-xl" style={{ ["--d" as string]: "100ms" }}>{site.tagline}</p>
+          <div className="enter flex flex-wrap items-center gap-3" style={{ ["--d" as string]: "150ms" }}>
             <a
               className={`${button} bg-ink text-cream shadow-[0_8px_20px_rgba(22,24,29,0.2)] hover:bg-blue`}
               href={site.cvHref}
@@ -63,7 +63,7 @@ export function Hero() {
             </ul>
           </div>
         </div>
-        <div className="enter relative mx-auto w-full max-w-sm md:-mt-12 md:max-w-md" style={{ ["--d" as string]: "150ms" }}>
+        <div className="enter relative mx-auto w-full max-w-sm md:-mt-12 md:max-w-md" style={{ ["--d" as string]: "80ms" }}>
           <div className="depth absolute inset-x-[6%] bottom-0 top-[12%] rounded-[32px] bg-blue" style={{ ["--depth" as string]: "-8px" }} aria-hidden="true" />
           <p className="depth absolute -top-1 left-0 z-10 -rotate-6 font-hand text-3xl" style={{ ["--depth" as string]: "22px" }}>hi, I&apos;m {site.shortName}!</p>
           <div className="depth relative" style={{ ["--depth" as string]: "12px" }}>

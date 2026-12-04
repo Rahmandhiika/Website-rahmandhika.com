@@ -12,8 +12,8 @@ export function ToolDock() {
   const centers = useRef<number[]>([]);
   const [active, setActive] = useState<number | null>(null);
 
-  // Magnify only on one-row desktop layouts; reduced motion keeps the labels without the growth.
-  const still = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || !window.matchMedia?.("(min-width: 1024px)").matches;
+  // Magnify only on one-row desktop layouts. Reduced motion still magnifies, just without the easing (see the li classes).
+  const still = () => !window.matchMedia?.("(min-width: 1024px)").matches;
 
   function scaleAll(x: number | null) {
     items.current.forEach((el, i) => {
@@ -25,14 +25,15 @@ export function ToolDock() {
     });
   }
 
-  function enter(e: PointerEvent<HTMLUListElement>) {
-    if (e.pointerType !== "mouse" || still()) return;
-    // Resting centers, measured before anything grows, keep the math stable while widths change.
+  // Resting centers, measured while every icon is at rest, keep the math stable while widths change.
+  function measure() {
     centers.current = items.current.map((el) => (el ? el.getBoundingClientRect().left + el.offsetWidth / 2 : 0));
   }
 
   function move(e: PointerEvent<HTMLUListElement>) {
-    if (e.pointerType !== "mouse" || still() || centers.current.length === 0) return;
+    if (e.pointerType !== "mouse" || still()) return;
+    // Safari skips pointerenter when the page scrolls the dock under a still cursor, so measure on the first move too.
+    if (centers.current.length === 0) measure();
     scaleAll(e.clientX);
     let nearest = 0;
     centers.current.forEach((c, i) => { if (Math.abs(e.clientX - c) < Math.abs(e.clientX - centers.current[nearest])) nearest = i; });
@@ -47,12 +48,12 @@ export function ToolDock() {
 
   return (
     <div className="enter mx-auto mt-16 flex w-full max-w-6xl flex-col items-center gap-4 px-6 md:mt-28 md:px-12" style={{ ["--d" as string]: "200ms" }}>
-      <ul aria-label="Tools I use" onPointerEnter={enter} onPointerMove={move} onPointerLeave={leave}
+      <ul aria-label="Tools I use" onPointerMove={move} onPointerLeave={leave}
         className="grid max-w-full grid-cols-6 items-end gap-2 rounded-[24px] [--base:clamp(32px,calc((100vw-128px)/6),48px)] lg:flex lg:h-[calc(var(--base)+1.5rem)] lg:[--base:56px] border border-ink/10 bg-surface/70 px-3.5 pt-3 pb-3 shadow-[0_12px_32px_rgba(22,24,29,0.08)] backdrop-blur lg:gap-2.5">
         {tools.map((tool, i) => (
           <li key={tool.name} ref={(el) => { items.current[i] = el; }} tabIndex={0} aria-label={tool.name}
             onFocus={() => setActive(i)} onBlur={() => setActive(null)}
-            className="group relative size-[calc(var(--base)*var(--s,1))] shrink-0 rounded-[22%] outline-none transition-[width,height] duration-150 ease-out focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2">
+            className="group relative size-[calc(var(--base)*var(--s,1))] shrink-0 rounded-[22%] outline-none transition-[width,height] duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2">
             <span aria-hidden="true" className={`pointer-events-none absolute -top-10 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 text-xs font-bold text-cream shadow-lg transition-opacity duration-150 group-hover:opacity-100 ${active === i ? "opacity-100" : "opacity-0"}`}>
               {tool.name}
             </span>

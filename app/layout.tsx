@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Bowlby_One, Caveat_Brush, Hanken_Grotesk } from "next/font/google";
+import { Caveat_Brush, Hanken_Grotesk, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { PointerAmbient } from "@/components/PointerAmbient";
 import { Reveal } from "@/components/Reveal";
 
-const bowlby = Bowlby_One({ variable: "--font-bowlby", weight: "400", subsets: ["latin"] });
+const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", weight: ["700", "800"], subsets: ["latin"] });
 const hanken = Hanken_Grotesk({ variable: "--font-hanken", weight: ["400", "700"], subsets: ["latin"] });
 const caveat = Caveat_Brush({ variable: "--font-caveat", weight: "400", subsets: ["latin"] });
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${bowlby.variable} ${hanken.variable} ${caveat.variable} antialiased`}>
+    <html lang="en" suppressHydrationWarning className={`${jakarta.variable} ${hanken.variable} ${caveat.variable} antialiased`}>
       <head>
         {/* Set the theme before first paint so dark mode never flashes light. shortcut: reads the system theme once per load, add a matchMedia listener if live following is wanted. */}
         <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t;if(localStorage.getItem("motion")==="paused")document.documentElement.dataset.motion="paused"}catch(e){}` }} />

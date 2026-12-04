@@ -32,7 +32,7 @@ export function Hero() {
             {site.status}
           </p>
           <div className="enter" style={{ ["--d" as string]: "50ms" }}>
-            <h1 className="font-display text-[9vw] uppercase leading-[0.95] md:text-[4.5vw] xl:text-6xl">Rahmandhika</h1>
+            <h1 className="font-display font-extrabold tracking-[-0.02em] text-[13vw] leading-[0.95] md:text-[5.5vw] xl:text-7xl">Rahmandhika</h1>
             <p className="mt-3 text-lg font-bold text-muted md:text-xl">{site.headline}</p>
           </div>
           <p className="enter max-w-xl text-lg leading-relaxed md:text-xl" style={{ ["--d" as string]: "100ms" }}>{site.tagline}</p>

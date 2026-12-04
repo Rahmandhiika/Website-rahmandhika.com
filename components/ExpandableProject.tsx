@@ -48,9 +48,9 @@ export function ExpandableProject({ project }: { project: Project }) {
         <Image src={project.cover.src} alt={project.cover.alt} width={64} height={64} className="h-16 w-16 shrink-0 rounded-2xl border border-ink/15 object-cover" />
       )}
       <div className="min-w-0 flex-1">
-        <h3 id={id} className="font-display text-xl uppercase leading-none">
+        <h3 id={id} className="font-display font-extrabold tracking-[-0.02em] text-xl leading-tight">
           <button ref={expandButton} type="button" onClick={toggle} aria-expanded="false" aria-describedby={`${id}-hint`}
-            className="cursor-pointer text-left uppercase after:absolute after:inset-0 after:rounded-[28px] focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-blue">
+            className="cursor-pointer text-left after:absolute after:inset-0 after:rounded-[28px] focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-blue">
             <ViewTransition name={`title-${project.slug}`} share="morph" default="none"><span className="inline-block">{project.title}</span></ViewTransition>
           </button>
         </h3>

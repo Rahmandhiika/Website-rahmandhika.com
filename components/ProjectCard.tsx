@@ -33,10 +33,10 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
       <div className="flex items-center gap-3">
         {hasIcon && <Image src={`/work/${project.slug}/app-icon.webp`} alt={`${project.title} app icon`} width={52} height={52} className="shrink-0 rounded-xl border border-ink/15" />}
         <div className="min-w-0">
-          <h3 id={id} className={`font-display uppercase leading-none ${large ? "text-[26px] sm:text-3xl md:text-4xl" : "text-2xl"}`}>
+          <h3 id={id} className={`font-display font-extrabold tracking-[-0.02em] leading-tight ${large ? "text-[26px] sm:text-3xl md:text-4xl" : "text-2xl"}`}>
             <ViewTransition name={`title-${project.slug}`} share="morph" default="none"><span className="inline-block">{project.title}</span></ViewTransition>
           </h3>
-          <p className={`${hasIcon ? "mt-2" : "mt-3"} text-sm font-bold uppercase tracking-wide text-rust`}>{project.subtitle}</p>
+          <p className={`${hasIcon ? "mt-1" : "mt-2"} text-sm font-bold uppercase tracking-wide text-rust`}>{project.subtitle}</p>
         </div>
       </div>
       <p className="leading-relaxed">{project.oneLiner}</p>

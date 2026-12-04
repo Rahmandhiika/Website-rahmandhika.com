@@ -50,7 +50,7 @@
   --color-rust: var(--rust);
   --color-yellow: #ffd23f;
   --color-muted: var(--muted);
-  --font-display: var(--font-bowlby);
+  --font-display: var(--font-jakarta);
   --font-body: var(--font-hanken);
   --font-hand: var(--font-caveat);
 }

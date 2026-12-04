@@ -17,7 +17,7 @@ export default function OgImage() {
           <span className="h-3 w-3 rounded-full bg-[#22a35a]" />
           {site.status}
         </p>
-        <h1 className="mt-7 font-display text-[68px] uppercase leading-[0.95]">Rahmandhika</h1>
+        <h1 className="mt-7 font-display font-extrabold tracking-[-0.02em] text-[76px] leading-[0.95]">Rahmandhika</h1>
         <p className="mt-4 text-[30px] font-bold text-muted">{site.headline}</p>
         <p className="mt-6 max-w-[560px] text-2xl leading-snug">Stride on the App Store · live web systems for a retail client</p>
         <p className="mt-10 text-xl font-bold text-blue-ink">rahmandhika.com</p>

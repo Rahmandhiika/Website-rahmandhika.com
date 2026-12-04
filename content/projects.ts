@@ -91,8 +91,8 @@ export const projects: Project[] = [
         "label": "IoT units I built"
       },
       {
-        "value": "Live",
-        "label": "Demo for the distributor"
+        "value": "4",
+        "label": "Devices in one demo"
       }
     ],
     "footerLeft": "Product Design",

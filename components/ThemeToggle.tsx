@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type MouseEvent } from "react";
 import { Icon } from "./Icon";
 
 type Theme = "light" | "dark";
@@ -19,7 +19,7 @@ function subscribe(onChange: () => void) {
 export function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, readTheme, () => null);
 
-  function toggle() {
+  function toggle(event: MouseEvent<HTMLButtonElement>) {
     const next: Theme = readTheme() === "dark" ? "light" : "dark";
     const apply = () => {
       document.documentElement.dataset.theme = next;
@@ -29,10 +29,15 @@ export function ThemeToggle() {
       || document.documentElement.dataset.motion === "paused"
       || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
 
+    // The new theme grows out of the button as a circle.
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
     document.startViewTransition(apply).ready.then(() => {
       document.documentElement.animate(
-        { opacity: [0, 1] },
-        { duration: 200, easing: "ease-out", pseudoElement: "::view-transition-new(root)" },
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 550, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)", pseudoElement: "::view-transition-new(root)" },
       );
     }, () => {});
   }

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { site } from "@/content/site";
+import { ToolDock } from "./ToolDock";
 import { Icon } from "./Icon";
 
 const socials = [
@@ -79,6 +80,7 @@ export function Hero() {
           </div>
         </div>
       </div>
+      <ToolDock />
     </section>
   );
 }

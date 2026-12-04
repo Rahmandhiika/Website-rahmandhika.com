@@ -49,3 +49,14 @@ describe("Hero", () => {
     expect(css).toMatch(/\.bg-floor\s*\{\s*animation: floor-travel linear both; animation-timeline: scroll\(root\)/);
   });
 });
+
+describe("ToolDock", () => {
+  test("lists every tool with a readable name", async () => {
+    const { ToolDock } = await import("@/components/ToolDock");
+    const { tools } = await import("@/content/tools");
+    render(<ToolDock />);
+    const list = screen.getByRole("list", { name: "Tools I use" });
+    expect(within(list).getAllByRole("listitem").map((li) => li.getAttribute("aria-label"))).toEqual(tools.map((t) => t.name));
+    expect(tools.every((t) => /^[0-9A-Za-z.,\- ]+$/.test(t.path))).toBe(true);
+  });
+});

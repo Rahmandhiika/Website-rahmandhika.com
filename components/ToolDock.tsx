@@ -1,49 +1,73 @@
 "use client";
 
-import { useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { tools } from "@/content/tools";
 
 // macOS-style dock: icons grow with the pointer's distance, so the row stays calm until someone explores it.
-const MAX_SCALE = 1.55;
-const RANGE = 140; // px from an icon's resting center where it still grows
+const MAX_SCALE = 1.6;
+const RANGE = 170; // px from an icon's resting center where it still grows
+const EASE = 0.18; // share of the remaining distance each frame covers: a soft, critically damped follow
 
 export function ToolDock() {
   const items = useRef<(HTMLLIElement | null)[]>([]);
-  const centers = useRef<number[]>([]);
+  const centers = useRef<number[]>([]); // resting centers, so growing icons never move the targets
+  const scales = useRef<number[]>(tools.map(() => 1));
+  const pointer = useRef<number | null>(null);
+  const frame = useRef(0);
+  const nearest = useRef<number | null>(null);
   const [active, setActive] = useState<number | null>(null);
 
-  // Magnify only on one-row desktop layouts. Reduced motion still magnifies, just without the easing (see the li classes).
-  const still = () => !window.matchMedia?.("(min-width: 1024px)").matches;
+  useEffect(() => () => cancelAnimationFrame(frame.current), []);
 
-  function scaleAll(x: number | null) {
+  const target = (i: number) => {
+    if (pointer.current === null) return 1;
+    const t = Math.max(0, 1 - Math.abs(pointer.current - centers.current[i]) / RANGE);
+    // Cosine falloff, like the real dock: neighbours lift a little, the hovered icon the most.
+    return 1 + (MAX_SCALE - 1) * (0.5 - 0.5 * Math.cos(Math.PI * t));
+  };
+
+  // One animation frame loop writes sizes straight to the DOM, with no React render per mouse move.
+  function tick() {
+    const instant = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    let moving = false;
     items.current.forEach((el, i) => {
       if (!el) return;
-      const d = x === null ? RANGE : Math.abs(x - centers.current[i]);
-      const t = Math.max(0, 1 - d / RANGE);
-      // Cosine falloff, like the real dock: neighbours lift a little, the hovered icon the most.
-      el.style.setProperty("--s", String(1 + (MAX_SCALE - 1) * (0.5 - 0.5 * Math.cos(Math.PI * t))));
+      const goal = target(i);
+      const next = instant ? goal : scales.current[i] + (goal - scales.current[i]) * EASE;
+      scales.current[i] = Math.abs(goal - next) < 0.001 ? goal : next;
+      if (scales.current[i] !== goal) moving = true;
+      el.style.setProperty("--s", scales.current[i].toFixed(4));
     });
+    frame.current = moving ? requestAnimationFrame(tick) : 0;
   }
-
-  // Resting centers, measured while every icon is at rest, keep the math stable while widths change.
-  function measure() {
-    centers.current = items.current.map((el) => (el ? el.getBoundingClientRect().left + el.offsetWidth / 2 : 0));
-  }
+  const run = () => { if (!frame.current) frame.current = requestAnimationFrame(tick); };
 
   function move(e: PointerEvent<HTMLUListElement>) {
-    if (e.pointerType !== "mouse" || still()) return;
-    // Safari skips pointerenter when the page scrolls the dock under a still cursor, so measure on the first move too.
-    if (centers.current.length === 0) measure();
-    scaleAll(e.clientX);
-    let nearest = 0;
-    centers.current.forEach((c, i) => { if (Math.abs(e.clientX - c) < Math.abs(e.clientX - centers.current[nearest])) nearest = i; });
-    setActive(nearest);
+    if (e.pointerType !== "mouse" || !window.matchMedia?.("(min-width: 1024px)").matches) return;
+    // Measure only at rest (Safari can skip pointerenter after a scroll, so this runs on the first move).
+    if (centers.current.length === 0 && scales.current.every((v) => v === 1)) {
+      centers.current = items.current.map((el) => (el ? el.getBoundingClientRect().left + el.offsetWidth / 2 : 0));
+    }
+    if (centers.current.length === 0) return;
+    pointer.current = e.clientX;
+    run();
+    let n = 0;
+    centers.current.forEach((c, i) => { if (Math.abs(e.clientX - c) < Math.abs(e.clientX - centers.current[n])) n = i; });
+    if (n !== nearest.current) { nearest.current = n; setActive(n); }
   }
 
   function leave() {
-    scaleAll(null);
-    centers.current = [];
+    pointer.current = null;
+    nearest.current = null;
     setActive(null);
+    run();
+    // Forget the centers once everything is back at rest, so a resized window is measured fresh.
+    const settle = () => {
+      if (pointer.current !== null) return; // back on the dock: keep the centers
+      if (scales.current.every((v) => v === 1)) centers.current = [];
+      else requestAnimationFrame(settle);
+    };
+    requestAnimationFrame(settle);
   }
 
   return (
@@ -53,7 +77,7 @@ export function ToolDock() {
         {tools.map((tool, i) => (
           <li key={tool.name} ref={(el) => { items.current[i] = el; }} tabIndex={0} aria-label={tool.name}
             onFocus={() => setActive(i)} onBlur={() => setActive(null)}
-            className="group relative size-[calc(var(--base)*var(--s,1))] shrink-0 rounded-[22%] outline-none transition-[width,height] duration-150 ease-out motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2">
+            className="group relative size-[calc(var(--base)*var(--s,1))] shrink-0 rounded-[22%] outline-none focus-visible:ring-2 focus-visible:ring-blue focus-visible:ring-offset-2">
             <span aria-hidden="true" className={`pointer-events-none absolute -top-10 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-lg bg-ink px-2.5 py-1 text-xs font-bold text-cream shadow-lg transition-opacity duration-150 group-hover:opacity-100 ${active === i ? "opacity-100" : "opacity-0"}`}>
               {tool.name}
             </span>

@@ -61,8 +61,11 @@ export function ExpandableProject({ project }: { project: Project }) {
         </Link>
       </div>
       <span id={`${id}-hint`} className="sr-only">Expand to see the {project.title} preview</span>
-      <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-ink/5 transition group-hover:bg-ink group-hover:text-cream">
-        <Icon name="chevronDown" size={18} />
+      <span aria-hidden="true" className="flex shrink-0 flex-col items-center gap-1">
+        <span className="grid h-11 w-11 place-items-center rounded-full bg-ink/5 transition group-hover:bg-ink group-hover:text-cream">
+          <Icon name="chevronDown" size={18} />
+        </span>
+        <span className="text-xs font-bold text-muted transition group-hover:text-ink">Preview</span>
       </span>
     </article>
   );

@@ -89,7 +89,6 @@ test("RestMe loops its serving cues at rest and reacts on hover", async ({ page 
   expect(barWidths[1]).toBeLessThan(1);
   expect(barWidths.slice(2)).toEqual([0, 1]);
   await card.getByTestId("restme-monster").hover();
-  await expect(heading).toHaveCSS("text-decoration-line", "underline");
   await expect(dish).toHaveCSS("animation-name", "restme-dish-float");
   await expect(progress).toHaveCSS("animation-name", "restme-order-drain");
   await burger.hover();

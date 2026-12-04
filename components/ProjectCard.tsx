@@ -12,6 +12,7 @@ import { BadminKuyCardPreview } from "./BadminKuyCardPreview";
 import { TriVoiCardPreview } from "./TriVoiCardPreview";
 import { K3MartCardPreview } from "./K3MartCardPreview";
 import { MazDuCardPreview } from "./MazDuCardPreview";
+import { Icon } from "./Icon";
 
 export function ProjectCard({ project, size = "large" }: { project: Project; size?: "large" | "small" }) {
   const id = `card-${project.slug}`;
@@ -50,23 +51,22 @@ export function ProjectCard({ project, size = "large" }: { project: Project; siz
       <ChipRow chips={project.chips} />
     </div>
   );
+  // Only the button opens the case study, so tapping the demo or the text never navigates by accident.
+  const cta = (
+    <Link href={`/work/${project.slug}`} transitionTypes={["nav-forward"]}
+      className="mt-auto inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-ink px-5 text-sm font-bold text-cream transition-transform motion-safe:hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+      Read case study<span className="sr-only">: {project.title}</span> <Icon name="arrowRight" size={16} />
+    </Link>
+  );
   return (
     <article aria-labelledby={id} className="reveal group h-full">
-      {interactive || k3mart ? (
-        <div className={`${restMe ? "restme-card" : ""} ${cardStyle} hover:[&_h3]:underline`}>
-          {k3mart ? <K3MartCardPreview project={project} /> : (
-            <div className="theme-light contents">{restMe ? <RestMeCardPreview /> : stride ? <StrideCardPreview /> : meander ? <MeanderCardPreview /> : chainGo ? <ChainGOCardPreview /> : badminKuy ? <BadminKuyCardPreview /> : mazdu ? <MazDuCardPreview /> : <TriVoiCardPreview />}</div>
-          )}
-          <Link href={`/work/${project.slug}`} transitionTypes={["nav-forward"]} className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink focus-visible:[&_h3]:underline">
-            {details}
-          </Link>
-        </div>
-      ) : (
-        <Link href={`/work/${project.slug}`} transitionTypes={["nav-forward"]} className={`project-card-link ${cardStyle} hover:[&_h3]:underline focus-visible:[&_h3]:underline`}>
-          <ProjectArtwork project={project} small={!large} />
-          {details}
-        </Link>
-      )}
+      <div className={`${restMe ? "restme-card" : ""} ${cardStyle}`}>
+        {k3mart ? <K3MartCardPreview project={project} /> : interactive ? (
+          <div className="theme-light contents">{restMe ? <RestMeCardPreview /> : stride ? <StrideCardPreview /> : meander ? <MeanderCardPreview /> : chainGo ? <ChainGOCardPreview /> : badminKuy ? <BadminKuyCardPreview /> : mazdu ? <MazDuCardPreview /> : <TriVoiCardPreview />}</div>
+        ) : <ProjectArtwork project={project} small={!large} />}
+        <div className="shrink-0">{details}</div>
+        {cta}
+      </div>
     </article>
   );
 }

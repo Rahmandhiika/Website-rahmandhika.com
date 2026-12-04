@@ -63,7 +63,7 @@ export function StrideCardDemo() {
   const current = moments.find((m) => m.id === moment)!;
 
   return (
-    <div role="group" aria-label="Stride playable preview" className="flex flex-1 flex-col overflow-hidden rounded-[20px] border border-ink/20 bg-[#0e254e]">
+    <div role="group" aria-label="Stride playable preview" className="flex flex-1 flex-col justify-center overflow-hidden rounded-[20px] border border-ink/20 bg-[#0e254e]">
       <div className="stride-demo-stage">
         <svg aria-hidden="true" viewBox="0 0 400 300" preserveAspectRatio="none" className="stride-hero-route">
           <path d="M-20 262 C70 250 110 196 196 214 S318 150 420 70" />

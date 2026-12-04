@@ -139,16 +139,16 @@ export function MazDuCardGame() {
 
   return (
     <div role="group" aria-label="MazDu playable preview. Use the arrow keys or the D-pad." tabIndex={0} onKeyDown={onKey}
-      className="flex flex-1 flex-col overflow-hidden rounded-[20px] border border-ink/20 bg-[#0f380f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+      className="theme-light flex flex-1 flex-col overflow-hidden rounded-[20px] border border-ink/20 bg-[#dfe8c4] text-[#16181d] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
       <div className="flex aspect-[1000/800] flex-1 items-center gap-3 p-3 sm:gap-4 sm:p-4">
-        <div aria-hidden="true" data-testid="mazdu-maze" className="grid h-full max-h-full w-[40%] shrink-0 content-center sm:w-[44%]"
+        <div aria-hidden="true" data-testid="mazdu-maze" className="grid h-fit max-h-full w-[46%] shrink-0 content-center rounded-xl bg-[#0f380f] p-1.5 shadow-[inset_0_0_0_3px_#306230,0_6px_14px_rgba(15,56,15,0.25)] sm:w-[48%] sm:p-2"
           style={{ gridTemplateColumns: `repeat(${COLS}, minmax(0, 1fr))` }}>
           {MAZE.flatMap((row, r) => [...row].map((ch, c) => {
             const here: Pos = [r, c];
             const isPlayer = same(here, s.player);
             const isBot = same(here, bot);
             return (
-              <div key={`${r}-${c}`} className={`relative aspect-square ${ch === "#" ? "bg-[#306230]" : "bg-[#9bbc0f]"}`}
+              <div key={`${r}-${c}`} className={`relative aspect-square ${ch === "#" ? "bg-[#0f380f]" : "bg-[#9bbc0f]"}`}
                 style={ch === "F" ? { background: "repeating-conic-gradient(#0f380f 0 25%, #e0f8cf 0 50%) 0 0 / 50% 50%" } : undefined}>
                 {s.dieOnMap && same(here, DIE) && <span className="absolute inset-[12%] grid place-items-center rounded-[2px] bg-[#e0f8cf] text-[0.5rem] font-black leading-none text-[#0f380f]">⚄</span>}
                 {isBot && <span className={`absolute inset-[8%] rounded-[3px] ${s.frozen > 0 ? "bg-[#8fd3ff]" : "bg-[#c0392b]"}`} />}
@@ -165,32 +165,35 @@ export function MazDuCardGame() {
                 onContextMenu={(event) => event.preventDefault()}
                 // Keyboard activation (Enter/Space) arrives as a click with detail 0; pointers already moved on pointerdown.
                 onClick={(event) => { if (event.detail === 0) dispatch({ type: "move", dir: b.dir, turnBased }); }}
-                className={`${b.area} grid size-11 cursor-pointer touch-none select-none [-webkit-touch-callout:none] place-items-center bg-[#16181d] text-xs text-[#9bbc0f] active:bg-[#306230] disabled:cursor-default disabled:opacity-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#e0f8cf]`}>
+                className={`${b.area} grid size-11 cursor-pointer touch-none select-none [-webkit-touch-callout:none] place-items-center bg-[#16181d] text-sm text-white active:bg-[#306230] disabled:cursor-default disabled:opacity-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#9bbc0f]`}>
                 {b.glyph}
               </button>
             ))}
             <span aria-hidden="true" className="col-start-2 row-start-2 bg-[#16181d]" />
           </div>
           <div className="flex items-center gap-2">
+            <div className="flex flex-col items-center">
             <button type="button" onClick={() => dispatch({ type: "freeze" })} disabled={!s.hasDie || done}
               aria-label={s.hasDie ? "Diamond: freeze the bot" : "Diamond: grab the die first"}
-              className="grid size-11 cursor-pointer touch-manipulation select-none place-items-center disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e0f8cf]">
-              <span aria-hidden="true" className={`size-7 rotate-45 rounded-[3px] transition-colors ${s.hasDie && !done ? "bg-[#e0f8cf] motion-safe:animate-pulse" : "bg-[#16181d]"}`} />
+              className="grid size-11 cursor-pointer touch-manipulation select-none place-items-center disabled:cursor-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16181d]">
+              <span aria-hidden="true" className={`size-7 rotate-45 rounded-[3px] transition-colors ${s.hasDie && !done ? "bg-[#c0392b] ring-2 ring-[#16181d] motion-safe:animate-pulse" : "bg-[#16181d]/25"}`} />
             </button>
+            <span aria-hidden="true" className="text-[11px] font-bold uppercase tracking-wide text-[#16181d]/70">Freeze</span>
+            </div>
             {done && (
               <button type="button" onClick={() => dispatch({ type: "reset" })}
-                className="min-h-11 cursor-pointer touch-manipulation rounded-full bg-[#9bbc0f] px-4 text-sm font-bold text-[#0f380f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e0f8cf]">
+                className="min-h-11 cursor-pointer touch-manipulation rounded-full bg-[#16181d] px-4 text-sm font-bold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#16181d]">
                 Play again
               </button>
             )}
           </div>
-          <p aria-hidden="true" className="flex gap-3 text-xs font-bold text-[#e0f8cf]">
-            <span className="flex items-center gap-1"><span className="size-2.5 rounded-[2px] border-2 border-[#0f380f] bg-[#e0f8cf] ring-1 ring-[#e0f8cf]" />You</span>
+          <p aria-hidden="true" className="flex gap-3 text-xs font-bold text-[#16181d]">
+            <span className="flex items-center gap-1"><span className="size-2.5 rounded-[2px] border-2 border-[#0f380f] bg-[#e0f8cf]" />You</span>
             <span className="flex items-center gap-1"><span className="size-2.5 rounded-[2px] bg-[#c0392b]" />Bot</span>
           </p>
         </div>
       </div>
-      <p aria-live="polite" className="px-3 py-2.5 text-center text-sm font-bold text-[#e0f8cf]">{status}</p>
+      <p aria-live="polite" className="border-t border-[#16181d]/10 bg-[#0f380f] px-3 py-2.5 text-center text-sm font-bold text-[#e0f8cf]">{status}</p>
     </div>
   );
 }

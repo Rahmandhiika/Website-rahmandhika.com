@@ -17,8 +17,8 @@ export const services: Service[] = [
   {
     number: "03",
     title: "iOS prototypes in SwiftUI",
-    body: "I build prototypes people can try on an iPhone before the team commits to what to build.",
-    proof: { label: "See it in BadminKuy", href: "/work/badminkuy" },
+    body: "I design and code iPhone apps on my own, from game logic to a public TestFlight build people can try.",
+    proof: { label: "See it in MazDu", href: "/work/mazdu" },
   },
   {
     number: "04",

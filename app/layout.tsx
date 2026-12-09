@@ -5,6 +5,7 @@ import { site } from "@/content/site";
 import { PointerAmbient } from "@/components/PointerAmbient";
 import { Reveal } from "@/components/Reveal";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", weight: ["700", "800"], subsets: ["latin"] });
 const hanken = Hanken_Grotesk({ variable: "--font-hanken", weight: ["400", "700"], subsets: ["latin"] });
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Reveal />
         {children}
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

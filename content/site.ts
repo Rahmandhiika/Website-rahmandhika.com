@@ -3,7 +3,7 @@ export const site = {
   shortName: "Dika",
   headline: "UI/UX Designer & Full-Stack Developer",
   tagline: "I design apps and build interfaces. I led product design for Stride, now on the App Store, and worked on two live systems for a retail client.",
-  status: "Open to full-time, part-time & freelance · Remote or Jakarta area",
+  status: "Open to internship, full-time, part-time & freelance · Remote or Jakarta area",
   email: "rahmandhika19@gmail.com",
   linkedin: "https://www.linkedin.com/in/rahmandhika",
   github: "https://github.com/Rahmandhiika",

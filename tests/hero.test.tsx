@@ -26,7 +26,7 @@ describe("Hero", () => {
   test("shows headline, status and the two calls to action", () => {
     render(<Hero />);
     expect(screen.getByText("UI/UX Designer & Full-Stack Developer")).toBeInTheDocument();
-    expect(screen.getByText(/Open to full-time, part-time & freelance/)).toBeInTheDocument();
+    expect(screen.getByText(/Open to internship, full-time, part-time & freelance/)).toBeInTheDocument();
     const dl = screen.getByRole("link", { name: /download cv/i });
     expect(dl).toHaveAttribute("href", "/Rahmandhika-CV.pdf");
     expect(dl).toHaveAttribute("download", "Rahmandhika-CV.pdf");

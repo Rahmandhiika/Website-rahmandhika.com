@@ -27,7 +27,7 @@ export const projects: Project[] = [
     "stats": [
       {
         "value": "10",
-        "label": "People interviewed"
+        "label": "People we talked to"
       },
       {
         "value": "172 km",

@@ -7,7 +7,7 @@ import { privateFileWords } from "./private-strings";
 const pub = (p: string) => join(process.cwd(), "public", p);
 const images = [
   ...projects.flatMap((p) => [p.cover.src, ...p.gallery.map((g) => g.src)]),
-  "/me/sticker.webp",
+  "/me/portrait.webp",
   "/me/photo.webp",
 ];
 

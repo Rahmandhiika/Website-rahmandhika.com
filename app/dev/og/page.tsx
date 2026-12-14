@@ -23,8 +23,7 @@ export default function OgImage() {
         <p className="mt-10 text-xl font-bold text-blue-ink">rahmandhika.com</p>
       </div>
       <div className="relative w-[380px]">
-        <div className="absolute inset-x-[6%] bottom-0 top-[12%] rounded-[32px] bg-blue" />
-        <Image src="/me/sticker.webp" alt="" width={1000} height={1000} priority className="relative" />
+        <Image src="/me/portrait.webp" alt="" width={900} height={1229} priority className="h-[500px] w-full rounded-[32px] object-cover object-top" />
       </div>
     </div>
   );
